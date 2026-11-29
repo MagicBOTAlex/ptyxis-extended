@@ -93,6 +93,7 @@ if not get_option('buildtype').startswith('debug')
 endif
 
 config_h = configuration_data()
+config_h.set('HAVE_MALLOC_TRIM', cc.has_function('malloc_trim', prefix: '#include <malloc.h>'))
 config_h.set_quoted('APP_ID', app_id)
 config_h.set_quoted('APP_SCHEMA_ID', app_schema_id)
 config_h.set_quoted('APP_SCHEMA_PATH', app_schema_path)

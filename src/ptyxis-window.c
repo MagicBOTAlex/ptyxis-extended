@@ -29,6 +29,7 @@
 #include "ptyxis-gated-list-model.h"
 #include "ptyxis-menu-row.h"
 #include "ptyxis-menu-view.h"
+#include "ptyxis-memory-private.h"
 #include "ptyxis-parking-lot.h"
 #include "ptyxis-preferences-window.h"
 #include "ptyxis-profiles-menu.h"
@@ -2331,6 +2332,8 @@ ptyxis_window_finalize (GObject *object)
   g_clear_object (&self->selected_page_signals);
 
   G_OBJECT_CLASS (ptyxis_window_parent_class)->finalize (object);
+
+  _ptyxis_memory_queue_trim ();
 }
 
 static void

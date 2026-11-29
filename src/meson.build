@@ -37,6 +37,7 @@ ptyxis_sources = [
   'ptyxis-fullscreen-box.c',
   'ptyxis-gated-list-model.c',
   'ptyxis-inspector.c',
+  'ptyxis-memory.c',
   'ptyxis-menu-row.c',
   'ptyxis-menu-view.c',
   'ptyxis-palette.c',

@@ -21,6 +21,7 @@
 
 #include "config.h"
 
+#include "ptyxis-memory-private.h"
 #include "ptyxis-process-private.h"
 
 #include <glib/gi18n.h>
@@ -1251,6 +1252,8 @@ ptyxis_tab_finalize (GObject *object)
   g_clear_pointer (&self->uuid, g_free);
 
   G_OBJECT_CLASS (ptyxis_tab_parent_class)->finalize (object);
+
+  _ptyxis_memory_queue_trim ();
 }
 
 static void

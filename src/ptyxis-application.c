@@ -34,6 +34,7 @@
 #include "ptyxis-client-private.h"
 #include "ptyxis-command-plan-private.h"
 #include "ptyxis-dbus-util.h"
+#include "ptyxis-memory-private.h"
 #include "ptyxis-palette.h"
 #include "ptyxis-preferences-window.h"
 #include "ptyxis-session.h"
@@ -834,6 +835,8 @@ ptyxis_application_startup (GApplication *application)
 
   G_APPLICATION_CLASS (ptyxis_application_parent_class)->startup (application);
 
+  _ptyxis_memory_init ();
+
   ptyxis_application_add_actions (self);
 
   if (self->xdg_terminals_list_monitor != NULL)
@@ -882,6 +885,14 @@ ptyxis_application_startup (GApplication *application)
   self->portal_work = ptyxis_dbus_initialize_portal (G_OBJECT (self),
                                                      ptyxis_application_portal_proxy_ready,
                                                      ptyxis_application_portal_settings_ready);
+}
+
+static void
+ptyxis_application_shutdown (GApplication *application)
+{
+  _ptyxis_memory_shutdown ();
+
+  G_APPLICATION_CLASS (ptyxis_application_parent_class)->shutdown (application);
 }
 
 static void
@@ -1000,6 +1011,7 @@ ptyxis_application_class_init (PtyxisApplicationClass *klass)
 
   app_class->activate = ptyxis_application_activate;
   app_class->startup = ptyxis_application_startup;
+  app_class->shutdown = ptyxis_application_shutdown;
   app_class->command_line = ptyxis_application_command_line;
   app_class->handle_local_options = ptyxis_application_handle_local_options;
   app_class->open = ptyxis_application_open;
