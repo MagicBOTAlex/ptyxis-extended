@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ptyxis main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/chergert/ptyxis/issues\n"
-"POT-Creation-Date: 2026-11-19 18:51+0000\n"
-"PO-Revision-Date: 2026-11-20 19:01+0200\n"
+"POT-Creation-Date: 2026-12-01 06:07+0000\n"
+"PO-Revision-Date: 2026-12-03 20:11+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -29,7 +29,7 @@ msgid "A container-oriented terminal for GNOME"
 msgstr "Орієнтований на контейнери термінал для GNOME"
 
 #: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:686
-#: src/ptyxis-tab.c:1698 src/ptyxis-util.c:328
+#: src/ptyxis-tab.c:1701 src/ptyxis-util.c:328
 msgid "Terminal"
 msgstr "Термінал"
 
@@ -562,7 +562,8 @@ msgstr "Палітра"
 msgid "The color palette to use for the profile, by name"
 msgstr "Палітра кольорів, якою слід скористатися для профілю, за назвою"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:371
+#: src/org.gnome.Ptyxis.gschema.xml.in:371 src/ptyxis-preferences-window.ui:72
+#: src/ptyxis-profile-editor.ui:74
 msgid "Opacity"
 msgstr "Непрозорість"
 
@@ -677,7 +678,7 @@ msgid "The shortcut to show the keyboard shortcuts configuration"
 msgstr "Скорочення для показу вікна налаштовування клавіатурних скорочень"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:467 src/ptyxis-preferences-window.ui:953
-#: src/ptyxis-window.c:1751 src/ptyxis-window.c:1759
+#: src/ptyxis-window.c:1752 src/ptyxis-window.c:1760
 msgid "Zoom Out"
 msgstr "Зменшити"
 
@@ -686,7 +687,7 @@ msgid "The shortcut to zoom out"
 msgstr "Клавіатурне скорочення для зменшення масштабу"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:473 src/ptyxis-preferences-window.ui:959
-#: src/ptyxis-window.c:1768
+#: src/ptyxis-window.c:1769
 msgid "Reset Zoom"
 msgstr "Відновити масштаб"
 
@@ -695,7 +696,7 @@ msgid "The shortcut to reset zoom"
 msgstr "Клавіатурне скорочення для відновлення типового масштабу"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:479 src/ptyxis-preferences-window.ui:947
-#: src/ptyxis-window.c:1736 src/ptyxis-window.c:1744
+#: src/ptyxis-window.c:1737 src/ptyxis-window.c:1745
 msgid "Zoom In"
 msgstr "Збільшити"
 
@@ -857,7 +858,7 @@ msgid "Shortcut to close the current window"
 msgstr "Клавіатурне скорочення для закриття поточного вікна"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:592 src/ptyxis-preferences-window.ui:777
-#: src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1397 src/ptyxis-window.ui:921
+#: src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1398 src/ptyxis-window.ui:921
 msgid "Set Title"
 msgstr "Встановити заголовок"
 
@@ -961,27 +962,27 @@ msgstr "Скасувати закриття вкладки"
 msgid "Undo closing of last tab"
 msgstr "Скасувати закриття останньої вкладки"
 
-#: src/ptyxis-application.c:1051
+#: src/ptyxis-application.c:1063
 msgid "Examples:"
 msgstr "Приклади:"
 
-#: src/ptyxis-application.c:1054
+#: src/ptyxis-application.c:1066
 msgid "Show the application preferences"
 msgstr "Показати налаштування програми"
 
 #. Used for new tabs/windows/etc when specified
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "Use DIR for --tab, --tab-with-profile, --new-window, or -x"
 msgstr "Використати DIR для --tab, --tab-with-profile, --new-window або -x"
 
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "DIR"
 msgstr "КАТАЛОГ"
 
 #. By default, this implies a new ptyxis instance unless the options
 #. * below are provided to override that.
 #.
-#: src/ptyxis-application.c:1062
+#: src/ptyxis-application.c:1074
 msgid "Command to execute in new window"
 msgstr "Команда, яку слід виконати у новому вікні"
 
@@ -989,69 +990,69 @@ msgstr "Команда, яку слід виконати у новому вік�
 #. * short command options for these to make it easier to sniff them in early args
 #. * checking from `main.c`.
 #.
-#: src/ptyxis-application.c:1068
+#: src/ptyxis-application.c:1080
 msgid "New terminal window"
 msgstr "Нове вікно термінала"
 
-#: src/ptyxis-application.c:1069
+#: src/ptyxis-application.c:1081
 msgid "New terminal tab in active window"
 msgstr "Нова вкладка термінала в активному вікні з використанням ПРОФІЛЮ"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "New terminal tab in active window using the profile UUID"
 msgstr "Нова вкладка термінала в активному вікні з використанням UUID профілю"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "PROFILE_UUID"
 msgstr "UUID_ПРОФІЛЮ"
 
 #. Standalone (single instance mode)
-#: src/ptyxis-application.c:1073
+#: src/ptyxis-application.c:1085
 msgid "Start a new instance, ignoring existing instances"
 msgstr "Запустити новий екземпляр, ігноруючи наявні екземпляри"
 
-#: src/ptyxis-application.c:1075
+#: src/ptyxis-application.c:1087
 msgid "Set title for new tab"
 msgstr "Встановити заголовок для нової вкладки"
 
-#: src/ptyxis-application.c:1076
+#: src/ptyxis-application.c:1088
 msgid "Maximize a newly created window"
 msgstr "Максимізувати новостворене вікно"
 
-#: src/ptyxis-application.c:1077
+#: src/ptyxis-application.c:1089
 msgid "Fullscreen a newly created window"
 msgstr "Розгортати на увесь екран новостворене вікно"
 
 #. Import a custom .palette file. This works like dragging the file onto preferences
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "Import a Ptyxis palette file"
 msgstr "Імпортувати файл палітри Ptyxis"
 
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "FILE"
 msgstr "ФАЙЛ"
 
-#: src/ptyxis-application.c:1087
+#: src/ptyxis-application.c:1099
 msgid "Run Separate Instance"
 msgstr "Запустити окремий екземпляр"
 
-#: src/ptyxis-application.c:1091
+#: src/ptyxis-application.c:1103
 msgid "Open Preferences"
 msgstr "Відкрити налаштування"
 
-#: src/ptyxis-application.c:1095
+#: src/ptyxis-application.c:1107
 msgid "Run Custom Command in New Window"
 msgstr "Виконати нетипову команду у новому вікні"
 
-#: src/ptyxis-application.c:1100
+#: src/ptyxis-application.c:1112
 msgid "Import a custom palette"
 msgstr "Імпортувати нетипову палітру"
 
-#: src/ptyxis-application.c:1103
+#: src/ptyxis-application.c:1115
 msgid "[-- COMMAND ARGUMENTS]"
 msgstr "[-- КОМАНДА АРГУМЕНТИ]"
 
-#: src/ptyxis-application.c:1349
+#: src/ptyxis-application.c:1361
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>, 2024"
 
@@ -1296,7 +1297,7 @@ msgid "Hyperlink"
 msgstr "Гіперпосилання"
 
 #: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:213
-#: src/ptyxis-window.c:2107
+#: src/ptyxis-window.c:2108
 msgid "My Computer"
 msgstr "Мій комп'ютер"
 
@@ -1337,13 +1338,10 @@ msgstr "Додати профіль"
 msgid "Add Link"
 msgstr "Додати посилання"
 
-#: src/ptyxis-preferences-window.ui:72 src/ptyxis-profile-editor.ui:74
-msgid "Transparency"
-msgstr "Прозорість"
-
 #: src/ptyxis-preferences-window.ui:73 src/ptyxis-profile-editor.ui:75
-msgid "Reduces the opacity of the background window"
-msgstr "Зменшує непрозорість фонового вікна"
+#| msgid "Reduces the opacity of the background window"
+msgid "Sets the opacity of the background window"
+msgstr "Встановлює непрозорість фонового вікна"
 
 #: src/ptyxis-preferences-window.ui:129
 msgid "Blurs what is visible behind transparent windows"
@@ -1714,7 +1712,7 @@ msgid "Show the keyboard shortcuts configuration"
 msgstr "Показати налаштування клавіатурних скорочень"
 
 #: src/ptyxis-preferences-window.ui:1013 src/ptyxis-preferences-window.ui:1017
-#: src/ptyxis-window.c:2081 src/ptyxis-window.c:2243
+#: src/ptyxis-window.c:2082 src/ptyxis-window.c:2244
 msgid "Profiles"
 msgstr "Профілі"
 
@@ -1764,7 +1762,7 @@ msgstr "Скопійовано до буфера обміну"
 msgid "Removed profile “%s”"
 msgstr "Вилучено профіль «%s»"
 
-#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:547 src/ptyxis-tab.c:597
+#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:548 src/ptyxis-tab.c:598
 msgid "Edit Profile"
 msgstr "Змінити профіль"
 
@@ -1844,16 +1842,16 @@ msgstr "Встановити скорочення"
 msgid "disabled"
 msgstr "вимкнено"
 
-#: src/ptyxis-tab.c:346
+#: src/ptyxis-tab.c:347
 msgid "A foreground process is running"
 msgstr "Запущено основний процес"
 
-#: src/ptyxis-tab.c:395
+#: src/ptyxis-tab.c:396
 #, c-format
 msgid "Process Exited from Signal %d"
 msgstr "Процес завершив роботу від сигналу %d"
 
-#: src/ptyxis-tab.c:398 src/ptyxis-tab.c:424
+#: src/ptyxis-tab.c:399 src/ptyxis-tab.c:425
 msgid "_Restart"
 msgstr "_Перезапустити"
 
@@ -1861,32 +1859,32 @@ msgstr "_Перезапустити"
 #. * display it again if the tab is removed from the parking lot and
 #. * restored into the window.
 #.
-#: src/ptyxis-tab.c:423
+#: src/ptyxis-tab.c:424
 msgid "Process Exited"
 msgstr "Процес завершився"
 
-#: src/ptyxis-tab.c:505
+#: src/ptyxis-tab.c:506
 msgid "Failed to create pseudo terminal device"
 msgstr "Не вдалося створити пристрій псевдотермінала"
 
-#: src/ptyxis-tab.c:546
+#: src/ptyxis-tab.c:547
 msgid "Failed to launch terminal"
 msgstr "Не вдалося запустити термінал"
 
-#: src/ptyxis-tab.c:593
+#: src/ptyxis-tab.c:594
 #, c-format
 msgid "Cannot locate container “%s”"
 msgstr "Не вдалося знайти контейнер «%s»"
 
-#: src/ptyxis-tab.c:1701
+#: src/ptyxis-tab.c:1704
 msgid "Exited"
 msgstr "Вийшов"
 
-#: src/ptyxis-tab.c:1703
+#: src/ptyxis-tab.c:1706
 msgid "Failed"
 msgstr "Помилка"
 
-#: src/ptyxis-tab.c:2295
+#: src/ptyxis-tab.c:2298
 msgid "Failed to open link"
 msgstr "Не вдалося відкрити посилання"
 
@@ -1995,15 +1993,15 @@ msgstr "Термінал «Будівника»"
 msgid "Ptyxis"
 msgstr "Ptyxis"
 
-#: src/ptyxis-window.c:1747
+#: src/ptyxis-window.c:1748
 msgid "Zoom in"
 msgstr "Збільшити"
 
-#: src/ptyxis-window.c:1762
+#: src/ptyxis-window.c:1763
 msgid "Zoom out"
 msgstr "Зменшити"
 
-#: src/ptyxis-window.c:2075 src/ptyxis-window.c:2247
+#: src/ptyxis-window.c:2076 src/ptyxis-window.c:2248
 msgid "Containers"
 msgstr "Контейнери"
 
@@ -2082,6 +2080,9 @@ msgstr "Закрити _інші вкладки"
 #: src/ptyxis-window.ui:933
 msgid "_Close Tab"
 msgstr "_Закрити вкладку"
+
+#~ msgid "Transparency"
+#~ msgstr "Прозорість"
 
 #~ msgid "Christian Hergert"
 #~ msgstr "Christian Hergert"
