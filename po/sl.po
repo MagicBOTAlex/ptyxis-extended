@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ptyxis main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/chergert/ptyxis/issues\n"
-"POT-Creation-Date: 2026-11-18 23:07+0000\n"
-"PO-Revision-Date: 2026-11-19 18:07+0100\n"
+"POT-Creation-Date: 2026-12-01 06:07+0000\n"
+"PO-Revision-Date: 2026-12-03 22:29+0100\n"
 "Last-Translator: Martin Srebotnjak <miles@filmsi.net>\n"
 "Language-Team: Slovenian <gnome-si@googlegroups.com>\n"
 "Language: sl\n"
@@ -26,7 +26,7 @@ msgstr "Ptyxis"
 msgid "A container-oriented terminal for GNOME"
 msgstr "Zabojnikom posvečen terminal za GNOME"
 
-#: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:686 src/ptyxis-tab.c:1698 src/ptyxis-util.c:328
+#: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:686 src/ptyxis-tab.c:1701 src/ptyxis-util.c:328
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -491,7 +491,7 @@ msgstr "Paleta"
 msgid "The color palette to use for the profile, by name"
 msgstr "Barvna paleta za profil, poimensko"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:371
+#: src/org.gnome.Ptyxis.gschema.xml.in:371 src/ptyxis-preferences-window.ui:72 src/ptyxis-profile-editor.ui:74
 msgid "Opacity"
 msgstr "Prekrivnost"
 
@@ -591,7 +591,7 @@ msgstr "Tipke za bližnjice"
 msgid "The shortcut to show the keyboard shortcuts configuration"
 msgstr "Bližnjica za prikaz nastavitev bližnjic na tipkovnici"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:467 src/ptyxis-preferences-window.ui:953 src/ptyxis-window.c:1751 src/ptyxis-window.c:1759
+#: src/org.gnome.Ptyxis.gschema.xml.in:467 src/ptyxis-preferences-window.ui:953 src/ptyxis-window.c:1752 src/ptyxis-window.c:1760
 msgid "Zoom Out"
 msgstr "Oddalji"
 
@@ -599,7 +599,7 @@ msgstr "Oddalji"
 msgid "The shortcut to zoom out"
 msgstr "Bližnjica za pomanjšavo"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:473 src/ptyxis-preferences-window.ui:959 src/ptyxis-window.c:1768
+#: src/org.gnome.Ptyxis.gschema.xml.in:473 src/ptyxis-preferences-window.ui:959 src/ptyxis-window.c:1769
 msgid "Reset Zoom"
 msgstr "Ponastavi povečavo"
 
@@ -607,7 +607,7 @@ msgstr "Ponastavi povečavo"
 msgid "The shortcut to reset zoom"
 msgstr "Bližnjica za ponastavitev povečave"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:479 src/ptyxis-preferences-window.ui:947 src/ptyxis-window.c:1736 src/ptyxis-window.c:1744
+#: src/org.gnome.Ptyxis.gschema.xml.in:479 src/ptyxis-preferences-window.ui:947 src/ptyxis-window.c:1737 src/ptyxis-window.c:1745
 msgid "Zoom In"
 msgstr "Približaj"
 
@@ -756,7 +756,7 @@ msgstr "Zapri okno"
 msgid "Shortcut to close the current window"
 msgstr "Bližnjica za zapiranje trenutnega okna"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:592 src/ptyxis-preferences-window.ui:777 src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1397
+#: src/org.gnome.Ptyxis.gschema.xml.in:592 src/ptyxis-preferences-window.ui:777 src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1398
 #: src/ptyxis-window.ui:921
 msgid "Set Title"
 msgstr "Določi naslov"
@@ -861,27 +861,27 @@ msgstr "Razveljavi zaprtje zavihka"
 msgid "Undo closing of last tab"
 msgstr "Razveljavi zapirtje zadnjega zavihka"
 
-#: src/ptyxis-application.c:1051
+#: src/ptyxis-application.c:1063
 msgid "Examples:"
 msgstr "Primeri:"
 
-#: src/ptyxis-application.c:1054
+#: src/ptyxis-application.c:1066
 msgid "Show the application preferences"
 msgstr "Pokaži lastnosti programa"
 
 #. Used for new tabs/windows/etc when specified
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "Use DIR for --tab, --tab-with-profile, --new-window, or -x"
 msgstr "Uporabite DIR za --tab, --tab-with-profile, --new-window ali -x"
 
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "DIR"
 msgstr "DIR"
 
 #. By default, this implies a new ptyxis instance unless the options
 #. * below are provided to override that.
 #.
-#: src/ptyxis-application.c:1062
+#: src/ptyxis-application.c:1074
 msgid "Command to execute in new window"
 msgstr "Ukaz za izvedbo v novem oknu"
 
@@ -889,69 +889,69 @@ msgstr "Ukaz za izvedbo v novem oknu"
 #. * short command options for these to make it easier to sniff them in early args
 #. * checking from `main.c`.
 #.
-#: src/ptyxis-application.c:1068
+#: src/ptyxis-application.c:1080
 msgid "New terminal window"
 msgstr "Novo okno terminala"
 
-#: src/ptyxis-application.c:1069
+#: src/ptyxis-application.c:1081
 msgid "New terminal tab in active window"
 msgstr "Nov zavihek terminala v dejavnem oknu"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "New terminal tab in active window using the profile UUID"
 msgstr "Nov zavihek terminala v dejavnem oknu z uporabo UUID profila"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "PROFILE_UUID"
 msgstr "PROFIL_UUID"
 
 #. Standalone (single instance mode)
-#: src/ptyxis-application.c:1073
+#: src/ptyxis-application.c:1085
 msgid "Start a new instance, ignoring existing instances"
 msgstr "Zaženi nov primerek, prezri obstoječe primerke"
 
-#: src/ptyxis-application.c:1075
+#: src/ptyxis-application.c:1087
 msgid "Set title for new tab"
 msgstr "Določi naslov za nov zavihek"
 
-#: src/ptyxis-application.c:1076
+#: src/ptyxis-application.c:1088
 msgid "Maximize a newly created window"
 msgstr "Razpni na novo ustvarjeno okno"
 
-#: src/ptyxis-application.c:1077
+#: src/ptyxis-application.c:1089
 msgid "Fullscreen a newly created window"
 msgstr "Celozaslonsko novo ustvarjeno okno"
 
 #. Import a custom .palette file. This works like dragging the file onto preferences
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "Import a Ptyxis palette file"
 msgstr "Uvozite datoteko palete Ptyxis"
 
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "FILE"
 msgstr "DATOTEKA"
 
-#: src/ptyxis-application.c:1087
+#: src/ptyxis-application.c:1099
 msgid "Run Separate Instance"
 msgstr "Zaženi ločen primerek"
 
-#: src/ptyxis-application.c:1091
+#: src/ptyxis-application.c:1103
 msgid "Open Preferences"
 msgstr "Odpri nastavitve"
 
-#: src/ptyxis-application.c:1095
+#: src/ptyxis-application.c:1107
 msgid "Run Custom Command in New Window"
 msgstr "Zaženi ukaz po meri v novem oknu"
 
-#: src/ptyxis-application.c:1100
+#: src/ptyxis-application.c:1112
 msgid "Import a custom palette"
 msgstr "Uvozite paleto po meri"
 
-#: src/ptyxis-application.c:1103
+#: src/ptyxis-application.c:1115
 msgid "[-- COMMAND ARGUMENTS]"
 msgstr "[-- UKAZ ARGUMENTI]"
 
-#: src/ptyxis-application.c:1349
+#: src/ptyxis-application.c:1361
 msgid "translator-credits"
 msgstr "Martin Srebotnjak  <miles@filmsi.net>"
 
@@ -1038,16 +1038,16 @@ msgstr "_Uredi ..."
 msgid "_Remove"
 msgstr "_Odstrani"
 
-#: src/ptyxis-early-options.c:108 src/ptyxis-early-options.c:175
+#: src/ptyxis-early-options.c:114 src/ptyxis-early-options.c:181
 #, c-format
 msgid "%s requires an argument"
 msgstr "%s zahteva argument"
 
-#: src/ptyxis-early-options.c:141
+#: src/ptyxis-early-options.c:147
 msgid "--import-palette requires a filename"
 msgstr "--import-palette zahteva ime datoteke"
 
-#: src/ptyxis-early-options.c:158
+#: src/ptyxis-early-options.c:164
 msgid "--execute requires a command"
 msgstr "--execute zahteva ukaz"
 
@@ -1187,7 +1187,7 @@ msgstr "Miška"
 msgid "Hyperlink"
 msgstr "Hiperpovezava"
 
-#: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:213 src/ptyxis-window.c:2107
+#: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:213 src/ptyxis-window.c:2108
 msgid "My Computer"
 msgstr "Moj računalnik"
 
@@ -1228,13 +1228,9 @@ msgstr "Dodaj profil"
 msgid "Add Link"
 msgstr "Dodaj povezavo"
 
-#: src/ptyxis-preferences-window.ui:72 src/ptyxis-profile-editor.ui:74
-msgid "Transparency"
-msgstr "Prosojnost"
-
 #: src/ptyxis-preferences-window.ui:73 src/ptyxis-profile-editor.ui:75
-msgid "Reduces the opacity of the background window"
-msgstr "Zmanjša prekrivnost okna ozadja"
+msgid "Sets the opacity of the background window"
+msgstr "Nastavi prekrivnost okna v ozadju"
 
 #: src/ptyxis-preferences-window.ui:129
 msgid "Blurs what is visible behind transparent windows"
@@ -1598,7 +1594,7 @@ msgstr "Pokaži to okno z nastavitvami"
 msgid "Show the keyboard shortcuts configuration"
 msgstr "Pokaži nastavitve bližnjic na tipkovnici"
 
-#: src/ptyxis-preferences-window.ui:1013 src/ptyxis-preferences-window.ui:1017 src/ptyxis-window.c:2081 src/ptyxis-window.c:2243
+#: src/ptyxis-preferences-window.ui:1013 src/ptyxis-preferences-window.ui:1017 src/ptyxis-window.c:2082 src/ptyxis-window.c:2244
 msgid "Profiles"
 msgstr "Profili"
 
@@ -1647,7 +1643,7 @@ msgstr "Kopirano na odložišče"
 msgid "Removed profile “%s”"
 msgstr "Odstranjeni profil »%s«"
 
-#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:547 src/ptyxis-tab.c:597
+#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:548 src/ptyxis-tab.c:598
 msgid "Edit Profile"
 msgstr "Uredi profil"
 
@@ -1727,16 +1723,16 @@ msgstr "Nastavi tipkovno bližnjico"
 msgid "disabled"
 msgstr "onemogočeno"
 
-#: src/ptyxis-tab.c:346
+#: src/ptyxis-tab.c:347
 msgid "A foreground process is running"
 msgstr "Poteka proces v ospredju"
 
-#: src/ptyxis-tab.c:395
+#: src/ptyxis-tab.c:396
 #, c-format
 msgid "Process Exited from Signal %d"
 msgstr "Proces, ki je izstopil s signala %d"
 
-#: src/ptyxis-tab.c:398 src/ptyxis-tab.c:424
+#: src/ptyxis-tab.c:399 src/ptyxis-tab.c:425
 msgid "_Restart"
 msgstr "_Znova zaženi"
 
@@ -1744,32 +1740,32 @@ msgstr "_Znova zaženi"
 #. * display it again if the tab is removed from the parking lot and
 #. * restored into the window.
 #.
-#: src/ptyxis-tab.c:423
+#: src/ptyxis-tab.c:424
 msgid "Process Exited"
 msgstr "Proces je izstopil"
 
-#: src/ptyxis-tab.c:505
+#: src/ptyxis-tab.c:506
 msgid "Failed to create pseudo terminal device"
 msgstr "Ni bilo mogoče ustvariti psevdo terminalske naprave"
 
-#: src/ptyxis-tab.c:546
+#: src/ptyxis-tab.c:547
 msgid "Failed to launch terminal"
 msgstr "Terminala ni bilo mogoče zagnati"
 
-#: src/ptyxis-tab.c:593
+#: src/ptyxis-tab.c:594
 #, c-format
 msgid "Cannot locate container “%s”"
 msgstr "Vsebnika »%s« ni mogoče najti"
 
-#: src/ptyxis-tab.c:1701
+#: src/ptyxis-tab.c:1704
 msgid "Exited"
 msgstr "Program je končan"
 
-#: src/ptyxis-tab.c:1703
+#: src/ptyxis-tab.c:1706
 msgid "Failed"
 msgstr "Neuspešno"
 
-#: src/ptyxis-tab.c:2295
+#: src/ptyxis-tab.c:2298
 msgid "Failed to open link"
 msgstr "Odpiranje povezave je spodletelo"
 
@@ -1878,15 +1874,15 @@ msgstr "Terminal gradnje"
 msgid "Ptyxis"
 msgstr "Ptyxis"
 
-#: src/ptyxis-window.c:1747
+#: src/ptyxis-window.c:1748
 msgid "Zoom in"
 msgstr "Približaj"
 
-#: src/ptyxis-window.c:1762
+#: src/ptyxis-window.c:1763
 msgid "Zoom out"
 msgstr "Oddalji"
 
-#: src/ptyxis-window.c:2075 src/ptyxis-window.c:2247
+#: src/ptyxis-window.c:2076 src/ptyxis-window.c:2248
 msgid "Containers"
 msgstr "Zabojniki"
 
