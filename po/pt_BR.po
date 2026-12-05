@@ -2,16 +2,16 @@
 # Copyright (C) 2026 THE ptyxis'S COPYRIGHT HOLDER
 # This file is distributed under the same license as the ptyxis package.
 # Rafael Fontenelle <rafaelff@gnome.org>, 2023-2026.
-# Álvaro Burns <(null)>, 2025-2026.
 # Juliano de Souza Camargo <julianosc@pm.me>, 2024-2026.
+# Álvaro Burns <(null)>, 2025-2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: ptyxis\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/chergert/ptyxis/issues\n"
-"POT-Creation-Date: 2026-11-19 18:51+0000\n"
-"PO-Revision-Date: 2026-11-22 07:28-0300\n"
-"Last-Translator: Juliano de Souza Camargo <julianosc@pm.me>\n"
+"POT-Creation-Date: 2026-12-01 06:07+0000\n"
+"PO-Revision-Date: 2026-12-01 19:21-0300\n"
+"Last-Translator: Álvaro Burns <\n"
 "Language-Team: Brazilian Portuguese <https://br.gnome.org/traducao/>\n"
 "Language: pt_BR\n"
 "MIME-Version: 1.0\n"
@@ -30,7 +30,7 @@ msgid "A container-oriented terminal for GNOME"
 msgstr "Um terminal orientado a contêineres para GNOME"
 
 #: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:686
-#: src/ptyxis-tab.c:1698 src/ptyxis-util.c:328
+#: src/ptyxis-tab.c:1701 src/ptyxis-util.c:328
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -554,7 +554,8 @@ msgstr "Paleta"
 msgid "The color palette to use for the profile, by name"
 msgstr "A paleta de cores a ser usada no perfil, por nome"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:371
+#: src/org.gnome.Ptyxis.gschema.xml.in:371 src/ptyxis-preferences-window.ui:72
+#: src/ptyxis-profile-editor.ui:74
 msgid "Opacity"
 msgstr "Opacidade"
 
@@ -669,7 +670,7 @@ msgid "The shortcut to show the keyboard shortcuts configuration"
 msgstr "O atalho para mostrar a configuração de atalhos de teclado"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:467 src/ptyxis-preferences-window.ui:953
-#: src/ptyxis-window.c:1751 src/ptyxis-window.c:1759
+#: src/ptyxis-window.c:1752 src/ptyxis-window.c:1760
 msgid "Zoom Out"
 msgstr "Reduzir a ampliação"
 
@@ -678,7 +679,7 @@ msgid "The shortcut to zoom out"
 msgstr "O atalho para diminuir a ampliação"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:473 src/ptyxis-preferences-window.ui:959
-#: src/ptyxis-window.c:1768
+#: src/ptyxis-window.c:1769
 msgid "Reset Zoom"
 msgstr "Redefinir a ampliação"
 
@@ -687,7 +688,7 @@ msgid "The shortcut to reset zoom"
 msgstr "O atalho para redefinir a ampliação"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:479 src/ptyxis-preferences-window.ui:947
-#: src/ptyxis-window.c:1736 src/ptyxis-window.c:1744
+#: src/ptyxis-window.c:1737 src/ptyxis-window.c:1745
 msgid "Zoom In"
 msgstr "Aumentar ampliação"
 
@@ -841,7 +842,7 @@ msgid "Shortcut to close the current window"
 msgstr "Atalho para fechar a janela atual"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:592 src/ptyxis-preferences-window.ui:777
-#: src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1397 src/ptyxis-window.ui:921
+#: src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1398 src/ptyxis-window.ui:921
 msgid "Set Title"
 msgstr "Definir título"
 
@@ -945,27 +946,27 @@ msgstr "Desfazer fechar aba"
 msgid "Undo closing of last tab"
 msgstr "Desfaz o fechamento da última aba"
 
-#: src/ptyxis-application.c:1051
+#: src/ptyxis-application.c:1063
 msgid "Examples:"
 msgstr "Exemplos:"
 
-#: src/ptyxis-application.c:1054
+#: src/ptyxis-application.c:1066
 msgid "Show the application preferences"
 msgstr "Mostra as preferências do aplicativo"
 
 #. Used for new tabs/windows/etc when specified
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "Use DIR for --tab, --tab-with-profile, --new-window, or -x"
 msgstr "Usa DIR para --tab, --tab-with-profile, --new-window ou -x"
 
-#: src/ptyxis-application.c:1057
+#: src/ptyxis-application.c:1069
 msgid "DIR"
 msgstr "DIR"
 
 #. By default, this implies a new ptyxis instance unless the options
 #. * below are provided to override that.
 #.
-#: src/ptyxis-application.c:1062
+#: src/ptyxis-application.c:1074
 msgid "Command to execute in new window"
 msgstr "Comando para executar em uma nova janela"
 
@@ -973,69 +974,69 @@ msgstr "Comando para executar em uma nova janela"
 #. * short command options for these to make it easier to sniff them in early args
 #. * checking from `main.c`.
 #.
-#: src/ptyxis-application.c:1068
+#: src/ptyxis-application.c:1080
 msgid "New terminal window"
 msgstr "Nova janela de terminal"
 
-#: src/ptyxis-application.c:1069
+#: src/ptyxis-application.c:1081
 msgid "New terminal tab in active window"
 msgstr "Nova aba de terminal na janela ativa"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "New terminal tab in active window using the profile UUID"
 msgstr "Nova aba de terminal na janela ativa usando o UUID do perfil"
 
-#: src/ptyxis-application.c:1070
+#: src/ptyxis-application.c:1082
 msgid "PROFILE_UUID"
 msgstr "UUID_DO_PERFIL"
 
 #. Standalone (single instance mode)
-#: src/ptyxis-application.c:1073
+#: src/ptyxis-application.c:1085
 msgid "Start a new instance, ignoring existing instances"
 msgstr "Inicie uma nova instância ignorando instâncias existentes"
 
-#: src/ptyxis-application.c:1075
+#: src/ptyxis-application.c:1087
 msgid "Set title for new tab"
 msgstr "Define o título da nova aba"
 
-#: src/ptyxis-application.c:1076
+#: src/ptyxis-application.c:1088
 msgid "Maximize a newly created window"
 msgstr "Maximizar uma janela recém-criada"
 
-#: src/ptyxis-application.c:1077
+#: src/ptyxis-application.c:1089
 msgid "Fullscreen a newly created window"
 msgstr "Maximizar uma janela recém-criada"
 
 #. Import a custom .palette file. This works like dragging the file onto preferences
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "Import a Ptyxis palette file"
 msgstr "Importar um arquivo de paleta do Ptyxis"
 
-#: src/ptyxis-application.c:1080
+#: src/ptyxis-application.c:1092
 msgid "FILE"
 msgstr "ARQUIVO"
 
-#: src/ptyxis-application.c:1087
+#: src/ptyxis-application.c:1099
 msgid "Run Separate Instance"
 msgstr "Executa uma instância separada"
 
-#: src/ptyxis-application.c:1091
+#: src/ptyxis-application.c:1103
 msgid "Open Preferences"
 msgstr "Abre as preferências"
 
-#: src/ptyxis-application.c:1095
+#: src/ptyxis-application.c:1107
 msgid "Run Custom Command in New Window"
 msgstr "Executa um comando personalizado em uma nova janela"
 
-#: src/ptyxis-application.c:1100
+#: src/ptyxis-application.c:1112
 msgid "Import a custom palette"
 msgstr "Importar uma paleta personalizada"
 
-#: src/ptyxis-application.c:1103
+#: src/ptyxis-application.c:1115
 msgid "[-- COMMAND ARGUMENTS]"
 msgstr "[-- ARGUMENTOS DO COMANDO]"
 
-#: src/ptyxis-application.c:1349
+#: src/ptyxis-application.c:1361
 msgid "translator-credits"
 msgstr ""
 "Rafael Fontenelle <rafaelff@gnome.org>\n"
@@ -1280,7 +1281,7 @@ msgid "Hyperlink"
 msgstr "Hiperlink"
 
 #: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:213
-#: src/ptyxis-window.c:2107
+#: src/ptyxis-window.c:2108
 msgid "My Computer"
 msgstr "Meu computador"
 
@@ -1321,13 +1322,9 @@ msgstr "Adicionar perfil"
 msgid "Add Link"
 msgstr "Adicionar link"
 
-#: src/ptyxis-preferences-window.ui:72 src/ptyxis-profile-editor.ui:74
-msgid "Transparency"
-msgstr "Transparência"
-
 #: src/ptyxis-preferences-window.ui:73 src/ptyxis-profile-editor.ui:75
-msgid "Reduces the opacity of the background window"
-msgstr "Reduz a opacidade da janela de fundo"
+msgid "Sets the opacity of the background window"
+msgstr "Define a opacidade da janela de fundo"
 
 #: src/ptyxis-preferences-window.ui:129
 msgid "Blurs what is visible behind transparent windows"
@@ -1699,7 +1696,7 @@ msgid "Show the keyboard shortcuts configuration"
 msgstr "Mostra a configuração dos atalhos de teclado"
 
 #: src/ptyxis-preferences-window.ui:1013 src/ptyxis-preferences-window.ui:1017
-#: src/ptyxis-window.c:2081 src/ptyxis-window.c:2243
+#: src/ptyxis-window.c:2082 src/ptyxis-window.c:2244
 msgid "Profiles"
 msgstr "Perfis"
 
@@ -1749,7 +1746,7 @@ msgstr "Copiado para área de transferência"
 msgid "Removed profile “%s”"
 msgstr "O perfil “%s” foi removido"
 
-#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:547 src/ptyxis-tab.c:597
+#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:548 src/ptyxis-tab.c:598
 msgid "Edit Profile"
 msgstr "Editar perfil"
 
@@ -1829,16 +1826,16 @@ msgstr "Definir atalho"
 msgid "disabled"
 msgstr "desabilitado"
 
-#: src/ptyxis-tab.c:346
+#: src/ptyxis-tab.c:347
 msgid "A foreground process is running"
 msgstr "Um processo em primeiro plano está em execução"
 
-#: src/ptyxis-tab.c:395
+#: src/ptyxis-tab.c:396
 #, c-format
 msgid "Process Exited from Signal %d"
 msgstr "O processo foi encerrado com sinal %d"
 
-#: src/ptyxis-tab.c:398 src/ptyxis-tab.c:424
+#: src/ptyxis-tab.c:399 src/ptyxis-tab.c:425
 msgid "_Restart"
 msgstr "_Reiniciar"
 
@@ -1846,32 +1843,32 @@ msgstr "_Reiniciar"
 #. * display it again if the tab is removed from the parking lot and
 #. * restored into the window.
 #.
-#: src/ptyxis-tab.c:423
+#: src/ptyxis-tab.c:424
 msgid "Process Exited"
 msgstr "Processo encerrado"
 
-#: src/ptyxis-tab.c:505
+#: src/ptyxis-tab.c:506
 msgid "Failed to create pseudo terminal device"
 msgstr "Falha ao criar o dispositivo de pseudoterminal"
 
-#: src/ptyxis-tab.c:546
+#: src/ptyxis-tab.c:547
 msgid "Failed to launch terminal"
 msgstr "Falha ao iniciar o terminal"
 
-#: src/ptyxis-tab.c:593
+#: src/ptyxis-tab.c:594
 #, c-format
 msgid "Cannot locate container “%s”"
 msgstr "Não foi possível localizar o contêiner “%s”"
 
-#: src/ptyxis-tab.c:1701
+#: src/ptyxis-tab.c:1704
 msgid "Exited"
 msgstr "Encerrado"
 
-#: src/ptyxis-tab.c:1703
+#: src/ptyxis-tab.c:1706
 msgid "Failed"
 msgstr "Falhou"
 
-#: src/ptyxis-tab.c:2295
+#: src/ptyxis-tab.c:2298
 msgid "Failed to open link"
 msgstr "Falha ao abrir link"
 
@@ -1981,15 +1978,15 @@ msgstr "Terminal do Builder"
 msgid "Ptyxis"
 msgstr "Ptyxis"
 
-#: src/ptyxis-window.c:1747
+#: src/ptyxis-window.c:1748
 msgid "Zoom in"
 msgstr "Ampliar"
 
-#: src/ptyxis-window.c:1762
+#: src/ptyxis-window.c:1763
 msgid "Zoom out"
 msgstr "Reduz"
 
-#: src/ptyxis-window.c:2075 src/ptyxis-window.c:2247
+#: src/ptyxis-window.c:2076 src/ptyxis-window.c:2248
 msgid "Containers"
 msgstr "Contêineres"
 
@@ -2068,6 +2065,9 @@ msgstr "Fechar _outras abas"
 #: src/ptyxis-window.ui:933
 msgid "_Close Tab"
 msgstr "_Fechar aba"
+
+#~ msgid "Transparency"
+#~ msgstr "Transparência"
 
 #~ msgid "Christian Hergert"
 #~ msgstr "Christian Hergert"
