@@ -28,8 +28,11 @@
 #include "ptyxis-fullscreen-box.h"
 #include "ptyxis-gated-list-model.h"
 #include "ptyxis-menu-row.h"
+#include "ptyxis-menu-view.h"
+#include "ptyxis-memory-private.h"
 #include "ptyxis-parking-lot.h"
 #include "ptyxis-preferences-window.h"
+#include "ptyxis-profiles-menu.h"
 #include "ptyxis-settings.h"
 #include "ptyxis-shrinker.h"
 #include "ptyxis-tab-monitor.h"
@@ -39,6 +42,7 @@
 #include "ptyxis-profile-dialog.h"
 #include "ptyxis-util.h"
 #include "ptyxis-window.h"
+#include "ptyxis-window-private.h"
 #include "ptyxis-window-dressing.h"
 
 #ifdef GDK_WINDOWING_X11
@@ -55,18 +59,25 @@ struct _PtyxisWindow
   GtkButton             *new_terminal_button;
   GtkMenuButton         *new_terminal_menu_button;
   GtkSeparator          *new_terminal_separator;
+  GtkBox                *new_tab_box;
+  PtyxisProfilesMenu    *profiles_menu_content;
+  GtkPopover            *profiles_popover;
+  AdwBottomSheet        *profiles_bottom_sheet;
+  GtkWidget             *narrow_bottom_bar;
+  GtkWidget             *narrow_new_terminal_button;
+  GtkWidget             *narrow_tab_button;
   PtyxisFindBar         *find_bar;
   GtkRevealer           *find_bar_revealer;
   AdwHeaderBar          *header_bar;
   GMenu                 *primary_menu;
   GtkMenuButton         *primary_menu_button;
+  PtyxisMenuView        *primary_menu_view;
+  AdwBottomSheet        *primary_menu_bottom_sheet;
   AdwTabBar             *tab_bar;
   GMenu                 *tab_menu;
   AdwTabOverview        *tab_overview;
   AdwTabView            *tab_view;
-  GtkWidget             *zoom_label;
   GtkWidget             *tab_overview_button;
-  GtkWidget             *new_tab_box;
   PtyxisFullscreenBox   *fullscreen_box;
   GtkStack              *menu_search_stack;
   GtkSearchEntry        *menu_search;
@@ -80,19 +91,28 @@ struct _PtyxisWindow
   GBindingGroup         *active_tab_bindings;
   GSignalGroup          *active_tab_signals;
   GSignalGroup          *selected_page_signals;
+  AdwAnimation          *overview_transition_animation;
+  GtkCssProvider        *overview_shade_provider;
   PtyxisWindowDressing  *dressing;
   GtkBox                *visual_bell;
   GPropertyAction       *interface_style_action;
 
   guint                  visual_bell_source;
   guint                  focus_active_tab_source;
+  int                    allocated_height;
 
   guint                  tab_overview_animating : 1;
   guint                  disposed : 1;
   guint                  single_terminal_mode : 1;
   guint                  is_maximized : 1;
   guint                  is_fullscreen : 1;
+
+  DexFuture             *close_operation;
+  GHashTable            *closing_pages;
   guint                  in_close_request : 1;
+
+  guint                  changing_breakpoint : 1;
+  guint                  narrow : 1;
   guint                  reset_nonvisible_from_size_allocate : 1;
 };
 
@@ -125,77 +145,122 @@ ptyxis_window_save_size (PtyxisWindow *self)
     }
 }
 
-static void
-ptyxis_window_close_page_dialog_cb (GObject      *object,
-                                    GAsyncResult *result,
-                                    gpointer      user_data)
-{
-  g_autoptr(PtyxisTab) tab = user_data;
-  g_autoptr(GError) error = NULL;
-  PtyxisWindow *self;
-  AdwTabPage *page;
+DEX_DEFINE_CLOSURE_TYPE (ClosePage, close_page,
+                         DEX_DEFINE_CLOSURE_VALUE_WITH_CLEAR (GWeakRef, window, g_weak_ref_clear),
+                         DEX_DEFINE_CLOSURE_OBJECT (AdwTabPage, page))
 
-  g_assert (G_IS_ASYNC_RESULT (result));
+static gboolean
+ptyxis_window_tab_may_be_running (PtyxisTab *tab)
+{
+  gboolean refreshed;
+
   g_assert (PTYXIS_IS_TAB (tab));
 
-  self = PTYXIS_WINDOW (gtk_widget_get_ancestor (GTK_WIDGET (tab), PTYXIS_TYPE_WINDOW));
-  page = adw_tab_view_get_page (self->tab_view, GTK_WIDGET (tab));
+  refreshed = dex_await (ptyxis_tab_poll_agent (tab), NULL);
 
-  if (!_ptyxis_close_dialog_run_finish (result, &error))
+  return !refreshed || ptyxis_tab_is_running (tab, NULL);
+}
+
+static gboolean
+ptyxis_window_contains_page (PtyxisWindow *self,
+                             AdwTabPage  *page)
+{
+  GtkWidget *child;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+  g_assert (ADW_IS_TAB_PAGE (page));
+
+  child = adw_tab_page_get_child (page);
+
+  return gtk_widget_get_ancestor (child, PTYXIS_TYPE_WINDOW) == GTK_WIDGET (self) &&
+         adw_tab_view_get_page (self->tab_view, child) == page;
+}
+
+static DexFuture *
+ptyxis_window_close_page (gpointer data)
+{
+  ClosePage *close = data;
+  g_autoptr(PtyxisWindow) self = NULL;
+  g_autoptr(PtyxisTab) tab = g_object_ref (PTYXIS_TAB (adw_tab_page_get_child (close->page)));
+  g_autoptr(GPtrArray) possibly_running = g_ptr_array_new_with_free_func (g_object_unref);
+  g_autoptr(DexFuture) confirmation = NULL;
+  gboolean may_be_running;
+  gboolean confirmed = TRUE;
+
+  may_be_running = ptyxis_window_tab_may_be_running (tab);
+
+  self = g_weak_ref_get (&close->window);
+  if (self == NULL || self->disposed)
+    return dex_future_new_false ();
+  if (!ptyxis_window_contains_page (self, close->page))
     {
-      adw_tab_view_close_page_finish (self->tab_view, page, FALSE);
-      return;
+      g_hash_table_remove (self->closing_pages, close->page);
+      return dex_future_new_false ();
     }
 
-  ptyxis_parking_lot_push (self->parking_lot, tab);
+  if (may_be_running &&
+      ptyxis_settings_get_prompt_on_close (ptyxis_application_get_settings (PTYXIS_APPLICATION_DEFAULT)))
+    {
+      g_ptr_array_add (possibly_running, g_object_ref (tab));
+      confirmation = _ptyxis_close_dialog_run (GTK_WINDOW (self), possibly_running);
+      g_clear_object (&self);
+      confirmed = dex_await_boolean (g_steal_pointer (&confirmation), NULL);
+      self = g_weak_ref_get (&close->window);
+    }
 
-  /* Ignore snapshot because libadwaita will try to snapshot this when
-   * calling adw_tab_view_close_page_finish(). This just skips past it
-   * until we maybe get re-added to a view later.
-   */
-  _ptyxis_tab_ignore_snapshot (tab);
+  if (self == NULL || self->disposed)
+    return dex_future_new_false ();
 
-  adw_tab_view_close_page_finish (self->tab_view, page, TRUE);
+  if (ptyxis_window_contains_page (self, close->page))
+    {
+      if (confirmed)
+        {
+          if (possibly_running->len > 0)
+            ptyxis_tab_force_quit (tab);
+
+          ptyxis_parking_lot_push (self->parking_lot, tab);
+          _ptyxis_tab_ignore_snapshot (tab);
+        }
+
+      adw_tab_view_close_page_finish (self->tab_view, close->page, confirmed);
+
+      if (confirmed && adw_tab_view_get_n_pages (self->tab_view) == 1)
+        gtk_window_set_default_size (GTK_WINDOW (self), -1, -1);
+    }
+
+  g_hash_table_remove (self->closing_pages, close->page);
+
+  return dex_future_new_for_boolean (confirmed);
 }
 
 static gboolean
 ptyxis_window_close_page_cb (PtyxisWindow *self,
-                             AdwTabPage   *tab_page,
-                             AdwTabView   *tab_view)
+                             AdwTabPage   *page,
+                             AdwTabView   *view)
 {
-  g_autoptr(GPtrArray) tabs = NULL;
-  PtyxisSettings *settings;
-  PtyxisTab *tab;
+  ClosePage *close;
 
   g_assert (PTYXIS_IS_WINDOW (self));
-  g_assert (ADW_IS_TAB_PAGE (tab_page));
-  g_assert (ADW_IS_TAB_VIEW (tab_view));
+  g_assert (ADW_IS_TAB_PAGE (page));
+  g_assert (ADW_IS_TAB_VIEW (view));
 
-  ptyxis_window_save_size (self);
-
-  tab = PTYXIS_TAB (adw_tab_page_get_child (tab_page));
-  settings = ptyxis_application_get_settings (PTYXIS_APPLICATION_DEFAULT);
-
-  /* If we are disposed, allow closing immediately */
   if (self->disposed)
     return GDK_EVENT_PROPAGATE;
 
-  if (!ptyxis_tab_is_running (tab, NULL) ||
-      !ptyxis_settings_get_prompt_on_close (settings))
-    {
-      ptyxis_parking_lot_push (self->parking_lot, tab);
-      return GDK_EVENT_PROPAGATE;
-    }
+  if (g_hash_table_contains (self->closing_pages, page))
+    return GDK_EVENT_STOP;
 
-  tabs = g_ptr_array_new_with_free_func (g_object_unref);
-  g_ptr_array_add (tabs, g_object_ref (tab));
-
-  _ptyxis_close_dialog_run_async (GTK_WINDOW (self),
-                                  tabs,
-                                  NULL,
-                                  ptyxis_window_close_page_dialog_cb,
-                                  g_object_ref (tab));
-
+  ptyxis_window_save_size (self);
+  close = close_page_new ();
+  g_weak_ref_init (&close->window, self);
+  close->page = g_object_ref (page);
+  g_hash_table_insert (self->closing_pages,
+                       page,
+                       dex_scheduler_spawn (NULL,
+                                            8 * 1024 * 1024,
+                                            ptyxis_window_close_page,
+                                            close,
+                                            (GDestroyNotify)close_page_free));
   return GDK_EVENT_STOP;
 }
 
@@ -294,6 +359,43 @@ ptyxis_window_focus_active_tab_cb (gpointer data)
 }
 
 static void
+ptyxis_window_set_overview_opacity (PtyxisWindow *self,
+                                    double        opacity)
+{
+  GtkWidget *child;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  for (child = gtk_widget_get_first_child (GTK_WIDGET (self->tab_overview));
+       child != NULL;
+       child = gtk_widget_get_next_sibling (child))
+    {
+      if (gtk_widget_has_css_class (child, "overview"))
+        {
+          gtk_widget_set_opacity (child, opacity);
+          return;
+        }
+    }
+}
+
+static void
+ptyxis_window_overview_transition_animation_cb (double        value,
+                                                PtyxisWindow *self)
+{
+  PtyxisTab *active_tab;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  if (!gtk_widget_has_css_class (GTK_WIDGET (self), "transparent-background"))
+    return;
+
+  ptyxis_window_set_overview_opacity (self, value);
+
+  if ((active_tab = ptyxis_window_get_active_tab (self)))
+    gtk_widget_queue_draw (GTK_WIDGET (active_tab));
+}
+
+static void
 ptyxis_window_tab_overview_notify_open_cb (PtyxisWindow   *self,
                                            GParamSpec     *pspec,
                                            AdwTabOverview *tab_overview)
@@ -310,6 +412,12 @@ ptyxis_window_tab_overview_notify_open_cb (PtyxisWindow   *self,
    */
 
   g_clear_handle_id (&self->focus_active_tab_source, g_source_remove);
+
+  adw_timed_animation_set_value_from (ADW_TIMED_ANIMATION (self->overview_transition_animation),
+                                      adw_animation_get_value (self->overview_transition_animation));
+  adw_timed_animation_set_value_to (ADW_TIMED_ANIMATION (self->overview_transition_animation),
+                                    adw_tab_overview_get_open (tab_overview) ? 1. : 0.);
+  adw_animation_play (self->overview_transition_animation);
 
   if (!adw_tab_overview_get_open (tab_overview))
     {
@@ -390,28 +498,99 @@ update_visible_and_maybe_close (PtyxisWindow *self)
     }
 
   was_visible = gtk_widget_get_visible (GTK_WIDGET (self->tab_bar));
-  visible = !self->single_terminal_mode && n_pages > 1;
+  visible = !self->single_terminal_mode && !self->narrow && n_pages > 1;
 
   if (visible != was_visible)
     {
-      GtkWidget *widget = GTK_WIDGET (self);
-      int width = gtk_widget_get_width (widget);
-      int height = gtk_widget_get_height (widget);
-
       gtk_widget_set_visible (GTK_WIDGET (self->tab_bar), visible);
-
-      /* Keep the window the same size across the transition; the terminal
-       * just gains or loses a row instead of the window moving around. */
-      if (width > 0 && height > 0)
-        gtk_window_set_default_size (GTK_WINDOW (self), width, height);
-      else
+      if (!self->changing_breakpoint)
         gtk_window_set_default_size (GTK_WINDOW (self), -1, -1);
 
       if (visible)
-        gtk_widget_add_css_class (widget, "has-tab-bar");
+        gtk_widget_add_css_class (GTK_WIDGET (self), "has-tab-bar");
       else
-        gtk_widget_remove_css_class (widget, "has-tab-bar");
+        gtk_widget_remove_css_class (GTK_WIDGET (self), "has-tab-bar");
     }
+}
+
+static void
+ptyxis_window_set_narrow (PtyxisWindow *self,
+                          gboolean      narrow)
+{
+  GtkWidget *content;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  if (self->narrow == narrow)
+    return;
+
+  gtk_menu_button_popdown (self->new_terminal_menu_button);
+  adw_bottom_sheet_set_open (self->profiles_bottom_sheet, FALSE);
+  content = GTK_WIDGET (self->profiles_menu_content);
+
+  g_object_ref (content);
+
+  if (narrow)
+    {
+      gtk_popover_set_child (self->profiles_popover, NULL);
+      adw_bottom_sheet_set_sheet (self->profiles_bottom_sheet, content);
+      ptyxis_profiles_menu_set_narrow (self->profiles_menu_content, TRUE);
+      gtk_widget_add_css_class (content, "bottom-sheet-menu");
+    }
+  else
+    {
+      ptyxis_profiles_menu_set_narrow (self->profiles_menu_content, FALSE);
+      gtk_widget_remove_css_class (content, "bottom-sheet-menu");
+      adw_bottom_sheet_set_sheet (self->profiles_bottom_sheet, NULL);
+      gtk_popover_set_child (self->profiles_popover, content);
+    }
+
+  g_object_unref (content);
+
+  self->narrow = narrow;
+
+  if (!narrow)
+    adw_bottom_sheet_set_open (self->primary_menu_bottom_sheet, FALSE);
+
+  self->changing_breakpoint = TRUE;
+  if (adw_tab_view_get_n_pages (self->tab_view) > 0)
+    update_visible_and_maybe_close (self);
+  self->changing_breakpoint = FALSE;
+}
+
+static void
+ptyxis_window_profiles_bottom_sheet_notify_open_cb (PtyxisWindow   *self,
+                                                    GParamSpec     *pspec,
+                                                    AdwBottomSheet *sheet)
+{
+  g_assert (PTYXIS_IS_WINDOW (self));
+  g_assert (ADW_IS_BOTTOM_SHEET (sheet));
+
+  if (adw_bottom_sheet_get_open (sheet))
+    gtk_widget_grab_focus (GTK_WIDGET (self->menu_search));
+}
+
+static void
+ptyxis_window_close_profiles_menu (PtyxisWindow *self)
+{
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  if (self->narrow)
+    adw_bottom_sheet_set_open (self->profiles_bottom_sheet, FALSE);
+  else
+    gtk_menu_button_popdown (self->new_terminal_menu_button);
+}
+
+static void
+ptyxis_window_narrow_apply_cb (PtyxisWindow *self)
+{
+  ptyxis_window_set_narrow (self, TRUE);
+}
+
+static void
+ptyxis_window_narrow_unapply_cb (PtyxisWindow *self)
+{
+  ptyxis_window_set_narrow (self, FALSE);
 }
 
 static void
@@ -1108,7 +1287,11 @@ ptyxis_window_notify_is_active_cb (PtyxisWindow *self,
         GdkSurface *surface = gtk_native_get_surface (GTK_NATIVE (self));
 
         if (GDK_IS_X11_SURFACE (surface))
-          gdk_x11_surface_set_urgency_hint (surface, FALSE);
+          {
+            G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+            gdk_x11_surface_set_urgency_hint (surface, FALSE);
+            G_GNUC_END_IGNORE_DEPRECATIONS
+          }
       }
 #endif
     }
@@ -1280,29 +1463,9 @@ ptyxis_window_preferences_action (GtkWidget  *widget,
                                   GVariant   *param)
 {
   PtyxisWindow *self = (PtyxisWindow *)widget;
-  PtyxisApplication *app;
-  const GList *windows;
-  GtkWindow *window;
-
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  app = PTYXIS_APPLICATION_DEFAULT;
-  windows = gtk_application_get_windows (GTK_APPLICATION (app));
-
-  for (const GList *iter = windows; iter != NULL; iter = iter->next)
-    {
-      if (PTYXIS_IS_PREFERENCES_WINDOW (iter->data))
-        {
-          gtk_window_present (GTK_WINDOW (iter->data));
-          return;
-        }
-    }
-
-  window = ptyxis_preferences_window_new (GTK_APPLICATION (app));
-  gtk_application_add_window (GTK_APPLICATION (app), GTK_WINDOW (window));
-  gtk_window_set_transient_for (window, GTK_WINDOW (self));
-  gtk_window_set_modal (window, FALSE);
-  gtk_window_present (window);
+  ptyxis_preferences_window_present (GTK_WIDGET (self), self->narrow);
 }
 
 static void
@@ -1311,13 +1474,12 @@ ptyxis_window_show_keyboard_shortcuts_action (GtkWidget  *widget,
                                               GVariant   *param)
 {
   PtyxisWindow *self = (PtyxisWindow *)widget;
-  PtyxisPreferencesWindow *window;
+  PtyxisPreferencesWindow *dialog;
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  window = ptyxis_preferences_window_get_default ();
-  ptyxis_preferences_window_edit_shortcuts (window);
-  gtk_window_present (GTK_WINDOW (window));
+  dialog = ptyxis_preferences_window_present (GTK_WIDGET (self), self->narrow);
+  ptyxis_preferences_window_edit_shortcuts (dialog);
 }
 
 static void
@@ -1329,7 +1491,15 @@ ptyxis_window_primary_menu_action (GtkWidget  *widget,
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  gtk_menu_button_popup (self->primary_menu_button);
+  if (self->narrow)
+    {
+      adw_bottom_sheet_set_open (self->profiles_bottom_sheet, FALSE);
+      adw_bottom_sheet_set_open (self->primary_menu_bottom_sheet, TRUE);
+    }
+  else
+    {
+      gtk_menu_button_popup (self->primary_menu_button);
+    }
 }
 
 static void
@@ -1341,24 +1511,15 @@ ptyxis_window_tab_menu_action (GtkWidget  *widget,
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  gtk_menu_button_popup (self->new_terminal_menu_button);
-}
-
-static void
-ptyxis_window_close_request_cb (GObject      *object,
-                                GAsyncResult *result,
-                                gpointer      user_data)
-{
-  g_autoptr(PtyxisWindow) self = user_data;
-  g_autoptr(GError) error = NULL;
-
-  g_assert (G_IS_ASYNC_RESULT (result));
-  g_assert (PTYXIS_IS_WINDOW (self));
-
-  if (_ptyxis_close_dialog_run_finish (result, &error))
-    gtk_window_destroy (GTK_WINDOW (self));
-
-  self->in_close_request = FALSE;
+  if (self->narrow)
+    {
+      adw_bottom_sheet_set_open (self->primary_menu_bottom_sheet, FALSE);
+      adw_bottom_sheet_set_open (self->profiles_bottom_sheet, TRUE);
+    }
+  else
+    {
+      gtk_menu_button_popup (self->new_terminal_menu_button);
+    }
 }
 
 static gboolean
@@ -1378,51 +1539,118 @@ is_last_window (PtyxisWindow *self)
 }
 
 static gboolean
+ptyxis_window_contains_tabs (PtyxisWindow *self,
+                             GPtrArray    *tabs)
+{
+  g_assert (PTYXIS_IS_WINDOW (self));
+  g_assert (tabs != NULL);
+
+  if (adw_tab_view_get_n_pages (self->tab_view) != tabs->len)
+    return FALSE;
+
+  for (guint i = 0; i < tabs->len; i++)
+    {
+      GtkWidget *tab = g_ptr_array_index (tabs, i);
+
+      if (gtk_widget_get_ancestor (tab, PTYXIS_TYPE_WINDOW) != GTK_WIDGET (self))
+        return FALSE;
+    }
+
+  return TRUE;
+}
+
+DEX_DEFINE_CLOSURE_TYPE (CloseWindow, close_window,
+                         DEX_DEFINE_CLOSURE_VALUE_WITH_CLEAR (GWeakRef, window, g_weak_ref_clear))
+
+static DexFuture *
+ptyxis_window_close (gpointer data)
+{
+  CloseWindow *close = data;
+  g_autoptr(PtyxisWindow) self = g_weak_ref_get (&close->window);
+  g_autoptr(GPtrArray) tabs = g_ptr_array_new_with_free_func (g_object_unref);
+  g_autoptr(GPtrArray) possibly_running = g_ptr_array_new_with_free_func (g_object_unref);
+  g_autoptr(DexFuture) confirmation = NULL;
+  gboolean confirmed = TRUE;
+
+  if (self == NULL || self->disposed)
+    return dex_future_new_false ();
+
+  for (guint i = 0; i < adw_tab_view_get_n_pages (self->tab_view); i++)
+    {
+      AdwTabPage *page = adw_tab_view_get_nth_page (self->tab_view, i);
+
+      g_ptr_array_add (tabs, g_object_ref (adw_tab_page_get_child (page)));
+    }
+
+  g_clear_object (&self);
+
+  for (guint i = 0; i < tabs->len; i++)
+    {
+      PtyxisTab *tab = g_ptr_array_index (tabs, i);
+
+      if (ptyxis_window_tab_may_be_running (tab))
+        g_ptr_array_add (possibly_running, g_object_ref (tab));
+    }
+
+  self = g_weak_ref_get (&close->window);
+  if (self == NULL || self->disposed)
+    return dex_future_new_false ();
+
+  if (possibly_running->len > 0 &&
+      ptyxis_settings_get_prompt_on_close (ptyxis_application_get_settings (PTYXIS_APPLICATION_DEFAULT)))
+    {
+      confirmation = _ptyxis_close_dialog_run (GTK_WINDOW (self), possibly_running);
+      g_clear_object (&self);
+      confirmed = dex_await_boolean (g_steal_pointer (&confirmation), NULL);
+      self = g_weak_ref_get (&close->window);
+    }
+
+  if (self == NULL || self->disposed)
+    return dex_future_new_false ();
+
+  if (!ptyxis_window_contains_tabs (self, tabs))
+    confirmed = FALSE;
+
+  self->in_close_request = FALSE;
+
+  if (confirmed)
+    {
+      if (!self->single_terminal_mode && is_last_window (self))
+        ptyxis_application_save_session (PTYXIS_APPLICATION_DEFAULT);
+
+      gtk_window_destroy (GTK_WINDOW (self));
+    }
+
+  return dex_future_new_for_boolean (confirmed);
+}
+
+static gboolean
 ptyxis_window_close_request (GtkWindow *window)
 {
-  PtyxisWindow *self = (PtyxisWindow *)window;
-  g_autoptr(GPtrArray) tabs = NULL;
-  PtyxisSettings *settings;
-  guint n_pages;
+  PtyxisWindow *self = PTYXIS_WINDOW (window);
+  CloseWindow *close;
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  ptyxis_window_save_size (self);
-
-  if (!self->single_terminal_mode && is_last_window (self))
-    ptyxis_application_save_session (PTYXIS_APPLICATION_DEFAULT);
-
-  /* Short-circuit if user dismissed guard rails */
-  settings = ptyxis_application_get_settings (PTYXIS_APPLICATION_DEFAULT);
-  if (!ptyxis_settings_get_prompt_on_close (settings))
+  if (self->disposed)
     return GDK_EVENT_PROPAGATE;
 
-  tabs = g_ptr_array_new_with_free_func (g_object_unref);
-  n_pages = adw_tab_view_get_n_pages (self->tab_view);
+  if (self->in_close_request)
+    return GDK_EVENT_STOP;
 
+  ptyxis_window_save_size (self);
   self->in_close_request = TRUE;
 
-  for (guint i = n_pages; i > 0; i--)
-    {
-      AdwTabPage *page = adw_tab_view_get_nth_page (self->tab_view, i - 1);
-      PtyxisTab *tab = PTYXIS_TAB (adw_tab_page_get_child (page));
+  close = close_window_new ();
+  g_weak_ref_init (&close->window, self);
 
-      if (ptyxis_tab_is_running (tab, NULL))
-        g_ptr_array_add (tabs, g_object_ref (tab));
-      else
-        adw_tab_view_close_page (self->tab_view, page);
-    }
-
-  if (tabs->len > 0)
-    _ptyxis_close_dialog_run_async (GTK_WINDOW (self),
-                                    tabs,
-                                    NULL,
-                                    ptyxis_window_close_request_cb,
-                                    g_object_ref (self));
-  else
-    self->in_close_request = FALSE;
-
-  return tabs->len > 0;
+  dex_clear (&self->close_operation);
+  self->close_operation = dex_scheduler_spawn (NULL,
+                                               8 * 1024 * 1024,
+                                               ptyxis_window_close,
+                                               close,
+                                               (GDestroyNotify)close_window_free);
+  return GDK_EVENT_STOP;
 }
 
 static void
@@ -1488,19 +1716,16 @@ ptyxis_window_active_tab_bind_cb (PtyxisWindow *self,
   ptyxis_window_notify_zoom_cb (self, NULL, tab);
 }
 
-static void
-ptyxis_window_add_zoom_controls (PtyxisWindow *self)
+static GtkWidget *
+ptyxis_window_create_zoom_controls (PtyxisWindow *self)
 {
-  GtkPopover *popover;
   GtkWidget *zoom_box;
   GtkWidget *zoom_out;
   GtkWidget *zoom_in;
+  GtkWidget *zoom_label;
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
-  popover = gtk_menu_button_get_popover (self->primary_menu_button);
-
-  /* Add zoom controls */
   zoom_box = g_object_new (GTK_TYPE_BOX,
                            "spacing", 12,
                            "margin-start", 18,
@@ -1536,19 +1761,52 @@ ptyxis_window_add_zoom_controls (PtyxisWindow *self)
   gtk_accessible_update_property (GTK_ACCESSIBLE (zoom_out),
                                   GTK_ACCESSIBLE_PROPERTY_LABEL,
                                   _("Zoom out"), -1);
-  self->zoom_label = g_object_new (GTK_TYPE_BUTTON,
-                                   "css-classes", (const char * const[]) {"flat", "pill", NULL},
-                                   "action-name", "win.zoom-one",
-                                   "action-target", g_variant_new_boolean (FALSE),
-                                   "hexpand", TRUE,
-                                   "tooltip-text", _("Reset Zoom"),
-                                   "label", "100%",
-                                   NULL);
-  g_binding_group_bind (self->active_tab_bindings, "zoom-label", self->zoom_label, "label", 0);
+  zoom_label = g_object_new (GTK_TYPE_BUTTON,
+                             "css-classes", (const char * const[]) {"flat", "pill", NULL},
+                             "action-name", "win.zoom-one",
+                             "action-target", g_variant_new_boolean (FALSE),
+                             "hexpand", TRUE,
+                             "tooltip-text", _("Reset Zoom"),
+                             "label", "100%",
+                             NULL);
+  g_binding_group_bind (self->active_tab_bindings, "zoom-label", zoom_label, "label", 0);
   gtk_box_append (GTK_BOX (zoom_box), zoom_out);
-  gtk_box_append (GTK_BOX (zoom_box), self->zoom_label);
+  gtk_box_append (GTK_BOX (zoom_box), zoom_label);
   gtk_box_append (GTK_BOX (zoom_box), zoom_in);
+
+  return zoom_box;
+}
+
+static void
+ptyxis_window_add_zoom_controls (PtyxisWindow *self)
+{
+  GtkPopover *popover;
+  GtkWidget *zoom_box;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  popover = gtk_menu_button_get_popover (self->primary_menu_button);
+  zoom_box = ptyxis_window_create_zoom_controls (self);
   gtk_popover_menu_add_child (GTK_POPOVER_MENU (popover), zoom_box, "zoom");
+}
+
+static GtkWidget *
+ptyxis_window_create_custom_menu_widget (const char *id,
+                                         gpointer    user_data)
+{
+  PtyxisWindow *self = user_data;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+
+  if (g_strcmp0 (id, "zoom") == 0)
+    return ptyxis_window_create_zoom_controls (self);
+
+  if (g_strcmp0 (id, "interface-style") == 0)
+    return g_object_new (PTYXIS_TYPE_THEME_SELECTOR,
+                         "action-name", "win.interface-style",
+                         NULL);
+
+  return NULL;
 }
 
 static void
@@ -1626,15 +1884,90 @@ notify_decoration_layout_cb (PtyxisWindow *self,
 }
 
 static void
+ptyxis_window_opacity_changed_cb (PtyxisWindow         *self,
+                                  GParamSpec           *pspec,
+                                  PtyxisWindowDressing *dressing)
+{
+  PtyxisTab *active_tab;
+  gboolean transparent;
+
+  g_assert (PTYXIS_IS_WINDOW (self));
+  g_assert (PTYXIS_IS_WINDOW_DRESSING (dressing));
+
+  transparent = ptyxis_window_dressing_get_opacity (dressing) < 1.;
+
+  if (transparent == gtk_widget_has_css_class (GTK_WIDGET (self), "transparent-background"))
+    return;
+
+  if (transparent)
+    gtk_widget_add_css_class (GTK_WIDGET (self), "transparent-background");
+  else
+    gtk_widget_remove_css_class (GTK_WIDGET (self), "transparent-background");
+
+  gtk_css_provider_load_from_string (self->overview_shade_provider,
+                                     transparent
+                                       ? "@define-color shade_color transparent;"
+                                       : "");
+
+  ptyxis_window_set_overview_opacity (self,
+                                      transparent
+                                        ? adw_animation_get_value (self->overview_transition_animation)
+                                        : 1.);
+
+  if ((active_tab = ptyxis_window_get_active_tab (self)))
+    gtk_widget_queue_draw (GTK_WIDGET (active_tab));
+}
+
+static void
+ptyxis_window_blur_background_changed_cb (PtyxisWindow *self,
+                                          const char   *key,
+                                          GSettings    *gsettings)
+{
+  g_assert (PTYXIS_IS_WINDOW (self));
+  g_assert (G_IS_SETTINGS (gsettings));
+
+  if (g_settings_get_boolean (gsettings, PTYXIS_SETTING_KEY_BLUR_BACKGROUND))
+    gtk_widget_add_css_class (GTK_WIDGET (self), "blur-background");
+  else
+    gtk_widget_remove_css_class (GTK_WIDGET (self), "blur-background");
+}
+
+static void
 ptyxis_window_constructed (GObject *object)
 {
   PtyxisWindow *self = (PtyxisWindow *)object;
+  g_autoptr(AdwAnimationTarget) target = NULL;
+  PtyxisSettings *settings = ptyxis_application_get_settings (PTYXIS_APPLICATION_DEFAULT);
+  GSettings *gsettings = ptyxis_settings_get_settings (settings);
   g_autoptr(GListModel) profiles = NULL;
   g_autoptr(GListModel) containers = NULL;
   g_autoptr(GMenu) menu = NULL;
   GtkSettings *gtk_settings;
 
   G_OBJECT_CLASS (ptyxis_window_parent_class)->constructed (object);
+
+  target = adw_callback_animation_target_new ((AdwAnimationTargetFunc)
+                                              ptyxis_window_overview_transition_animation_cb,
+                                              self, NULL);
+  self->overview_transition_animation = adw_timed_animation_new (GTK_WIDGET (self->tab_overview),
+                                                                 0, 0, 400,
+                                                                 g_steal_pointer (&target));
+  adw_timed_animation_set_easing (ADW_TIMED_ANIMATION (self->overview_transition_animation),
+                                  ADW_EASE);
+
+  self->overview_shade_provider = gtk_css_provider_new ();
+  G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+  gtk_style_context_add_provider (gtk_widget_get_style_context (GTK_WIDGET (self->tab_overview)),
+                                  GTK_STYLE_PROVIDER (self->overview_shade_provider),
+                                  GTK_STYLE_PROVIDER_PRIORITY_USER + 2);
+  G_GNUC_END_IGNORE_DEPRECATIONS
+
+  g_signal_connect_object (gsettings,
+                           "changed::" PTYXIS_SETTING_KEY_BLUR_BACKGROUND,
+                           G_CALLBACK (ptyxis_window_blur_background_changed_cb),
+                           self,
+                           G_CONNECT_SWAPPED);
+  ptyxis_window_blur_background_changed_cb (self, NULL, gsettings);
 
   self->dressing = ptyxis_window_dressing_new (self);
   g_binding_group_bind (self->profile_bindings, "palette",
@@ -1643,11 +1976,20 @@ ptyxis_window_constructed (GObject *object)
   g_binding_group_bind (self->profile_bindings, "opacity",
                         self->dressing, "opacity",
                         G_BINDING_SYNC_CREATE);
+  g_signal_connect_object (self->dressing,
+                           "notify::opacity",
+                           G_CALLBACK (ptyxis_window_opacity_changed_cb),
+                           self,
+                           G_CONNECT_SWAPPED);
+  ptyxis_window_opacity_changed_cb (self, NULL, self->dressing);
 
   gtk_widget_action_set_enabled (GTK_WIDGET (self), "win.unfullscreen", FALSE);
 
   ptyxis_window_add_theme_controls (self);
   ptyxis_window_add_zoom_controls (self);
+  ptyxis_menu_view_set_create_custom_func (self->primary_menu_view,
+                                           ptyxis_window_create_custom_menu_widget,
+                                           self);
 
   containers = ptyxis_application_list_containers (PTYXIS_APPLICATION_DEFAULT);
   g_signal_connect_object (containers,
@@ -1776,7 +2118,7 @@ ptyxis_window_menu_stop_search (PtyxisWindow   *self,
   g_assert (GTK_IS_SEARCH_ENTRY (entry));
 
   gtk_editable_set_text (GTK_EDITABLE (entry), "");
-  gtk_menu_button_popdown (self->new_terminal_menu_button);
+  ptyxis_window_close_profiles_menu (self);
 
   if ((tab = ptyxis_window_get_active_tab (self)))
     ptyxis_tab_grab_focus (tab);
@@ -1797,7 +2139,7 @@ ptyxis_window_menu_activate_cb (PtyxisWindow *self,
   model = gtk_list_view_get_model (list_view);
   item = g_list_model_get_item (G_LIST_MODEL (model), position);
 
-  gtk_menu_button_popdown (self->new_terminal_menu_button);
+  ptyxis_window_close_profiles_menu (self);
   gtk_editable_set_text (GTK_EDITABLE (self->menu_search), "");
 
   /* First return focus before we make changes so that if we
@@ -1917,10 +2259,15 @@ ptyxis_window_size_allocate (GtkWidget *widget,
                              int        baseline)
 {
   PtyxisWindow *self = (PtyxisWindow *)widget;
+  gboolean height_changed = self->allocated_height != height;
 
   g_assert (PTYXIS_IS_WINDOW (self));
 
+  self->allocated_height = height;
   GTK_WIDGET_CLASS (ptyxis_window_parent_class)->size_allocate (widget, width, height, baseline);
+
+  if (height_changed)
+    gtk_widget_queue_resize (GTK_WIDGET (self->profiles_menu_content));
 
   if (self->reset_nonvisible_from_size_allocate)
     {
@@ -1949,6 +2296,15 @@ ptyxis_window_dispose (GObject *object)
   PtyxisWindow *self = (PtyxisWindow *)object;
 
   self->disposed = TRUE;
+  dex_clear (&self->close_operation);
+  g_clear_pointer (&self->closing_pages, g_hash_table_unref);
+
+  g_clear_object (&self->overview_transition_animation);
+  G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+  gtk_style_context_remove_provider (gtk_widget_get_style_context (GTK_WIDGET (self->tab_overview)),
+                                     GTK_STYLE_PROVIDER (self->overview_shade_provider));
+  G_GNUC_END_IGNORE_DEPRECATIONS
+  g_clear_object (&self->overview_shade_provider);
 
   g_action_map_remove_action (G_ACTION_MAP (self), "interface-style");
 
@@ -1976,6 +2332,8 @@ ptyxis_window_finalize (GObject *object)
   g_clear_object (&self->selected_page_signals);
 
   G_OBJECT_CLASS (ptyxis_window_parent_class)->finalize (object);
+
+  _ptyxis_memory_queue_trim ();
 }
 
 static void
@@ -2064,6 +2422,9 @@ ptyxis_window_class_init (PtyxisWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, menu_list_view);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, menu_search);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, menu_search_stack);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, narrow_bottom_bar);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, narrow_new_terminal_button);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, narrow_tab_button);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, new_tab_box);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, new_terminal_button);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, new_terminal_menu_button);
@@ -2072,6 +2433,11 @@ ptyxis_window_class_init (PtyxisWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, not_containers_filter);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, primary_menu);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, primary_menu_button);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, primary_menu_bottom_sheet);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, primary_menu_view);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, profiles_bottom_sheet);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, profiles_menu_content);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, profiles_popover);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, tab_bar);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, tab_menu);
   gtk_widget_class_bind_template_child (widget_class, PtyxisWindow, tab_overview);
@@ -2087,6 +2453,9 @@ ptyxis_window_class_init (PtyxisWindowClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_menu_search_activate_cb);
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_menu_stop_search);
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_notify_menu_n_items_cb);
+  gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_profiles_bottom_sheet_notify_open_cb);
+  gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_narrow_apply_cb);
+  gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_narrow_unapply_cb);
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_page_attached_cb);
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_page_detached_cb);
   gtk_widget_class_bind_template_callback (widget_class, ptyxis_window_notify_selected_page_cb);
@@ -2131,6 +2500,8 @@ ptyxis_window_class_init (PtyxisWindowClass *klass)
   g_type_ensure (PTYXIS_TYPE_FULLSCREEN_BOX);
   g_type_ensure (PTYXIS_TYPE_GATED_LIST_MODEL);
   g_type_ensure (PTYXIS_TYPE_MENU_ROW);
+  g_type_ensure (PTYXIS_TYPE_MENU_VIEW);
+  g_type_ensure (PTYXIS_TYPE_PROFILES_MENU);
   g_type_ensure (PTYXIS_TYPE_SHRINKER);
 }
 
@@ -2140,6 +2511,10 @@ ptyxis_window_init (PtyxisWindow *self)
   g_autoptr(GIcon) default_icon = NULL;
   GtkGestureClick *click;
 
+  self->closing_pages = g_hash_table_new_full (g_direct_hash,
+                                               g_direct_equal,
+                                               NULL,
+                                               dex_unref);
   self->active_tab_bindings = g_binding_group_new ();
   self->profile_bindings = g_binding_group_new ();
 
@@ -2398,7 +2773,9 @@ ptyxis_window_new_for_command (PtyxisProfile      *profile,
       gtk_widget_action_set_enabled (GTK_WIDGET (self), "my-computer", FALSE);
 
       gtk_widget_set_visible (GTK_WIDGET (self->tab_bar), FALSE);
-      gtk_widget_set_visible (self->new_tab_box, FALSE);
+      gtk_widget_set_visible (GTK_WIDGET (self->new_tab_box), FALSE);
+      gtk_widget_set_visible (self->narrow_new_terminal_button, FALSE);
+      gtk_widget_set_visible (self->narrow_tab_button, FALSE);
       gtk_widget_set_visible (self->tab_overview_button, FALSE);
     }
 
@@ -2450,6 +2827,10 @@ ptyxis_window_add_tab (PtyxisWindow *self,
   page = adw_tab_view_insert (self->tab_view, GTK_WIDGET (tab), position);
 
   ptyxis_window_setup_page (self, tab, page);
+
+  /* Resize if we are going from 1->2 tabs */
+  if (adw_tab_view_get_n_pages (self->tab_view) == 2)
+    gtk_window_set_default_size (GTK_WINDOW (self), -1, -1);
 }
 
 void
@@ -2466,6 +2847,10 @@ ptyxis_window_add_tab_at_end (PtyxisWindow *self,
   page = adw_tab_view_insert (self->tab_view, GTK_WIDGET (tab), position);
 
   ptyxis_window_setup_page (self, tab, page);
+
+  /* Resize if we are going from 1->2 tabs */
+  if (adw_tab_view_get_n_pages (self->tab_view) == 2)
+    gtk_window_set_default_size (GTK_WINDOW (self), -1, -1);
 }
 
 PtyxisTab *
@@ -2616,4 +3001,22 @@ ptyxis_window_is_animating (PtyxisWindow *self)
   g_return_val_if_fail (PTYXIS_IS_WINDOW (self), FALSE);
 
   return self->tab_overview_animating;
+}
+
+double
+_ptyxis_window_get_overview_background_opacity (PtyxisWindow *self)
+{
+  AdwTimedAnimation *animation;
+  double progress;
+
+  g_return_val_if_fail (PTYXIS_IS_WINDOW (self), 0.);
+
+  animation = ADW_TIMED_ANIMATION (self->overview_transition_animation);
+  progress = adw_animation_get_value (ADW_ANIMATION (animation));
+
+  if (adw_timed_animation_get_value_to (animation) == 0.)
+    return adw_easing_ease (ADW_EASE_OUT_SINE,
+                            CLAMP ((progress - 0.2) / 0.8, 0., 1.));
+
+  return adw_easing_ease (ADW_EASE_OUT_QUAD, progress);
 }

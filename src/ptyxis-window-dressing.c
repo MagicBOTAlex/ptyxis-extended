@@ -1,7 +1,7 @@
 /*
  * ptyxis-window-dressing.c
  *
- * Copyright 2023 Christian Hergert <chergert@redhat.com>
+ * Copyright 2023 Christian Hergert <christian@sourceandstack.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -125,8 +125,9 @@ ptyxis_window_dressing_update (PtyxisWindowDressing *self)
                               "window.%s .window-contents popover > arrow { background-color: alpha(%s, %s); }\n",
                               self->css_class, titlebar_bg, popover_alpha_str);
       g_string_append_printf (string,
-                              "window.%s .window-contents vte-terminal > revealer.size label { color: %s; background-color: %s; }\n",
-                              self->css_class, titlebar_fg, revealer_bg);
+                              "window.%s .window-contents vte-terminal > revealer.size label,"
+                              "window.%s .window-contents vte-terminal > revealer.hover-uri label { color: %s; background-color: %s; }\n",
+                              self->css_class, self->css_class, titlebar_fg, revealer_bg);
       /* It would be super if we could make these match the color of the
        * actual tab contents rather than the active tab profile.
        */
@@ -139,6 +140,12 @@ ptyxis_window_dressing_update (PtyxisWindowDressing *self)
       g_string_append_printf (string,
                               "window.%s .window-contents toolbarview.overview { background-color: %s; color: %s; }\n",
                               self->css_class, titlebar_bg, titlebar_fg);
+      g_string_append_printf (string,
+                              "window.%s.transparent-background .window-contents toolbarview.overview { background-color: transparent; }\n",
+                              self->css_class);
+      g_string_append_printf (string,
+                              "window.%s.transparent-background taboverview.window-contents > .background { background-color: transparent; }\n",
+                              self->css_class);
       g_string_append_printf (string,
                               "window.%s .window-contents revealer.raised.top-bar { background-color: %s; color: %s; }\n",
                               self->css_class, titlebar_bg, titlebar_fg);
@@ -161,6 +168,33 @@ ptyxis_window_dressing_update (PtyxisWindowDressing *self)
                               self->css_class, fg,
                               self->css_class, fg);
 
+      if (face->has_selected_tab_background)
+        {
+          g_autofree char *color = gdk_rgba_to_string (&face->selected_tab_background);
+
+          g_string_append_printf (string,
+                                  "window.%s tabbar tab:selected { background-color: %s; }\n",
+                                  self->css_class, color);
+        }
+
+      if (face->has_selected_tab_hover_background)
+        {
+          g_autofree char *color = gdk_rgba_to_string (&face->selected_tab_hover_background);
+
+          g_string_append_printf (string,
+                                  "window.%s tabbar tab:selected:hover { background-color: %s; }\n",
+                                  self->css_class, color);
+        }
+
+      if (face->has_selected_tab_active_background)
+        {
+          g_autofree char *color = gdk_rgba_to_string (&face->selected_tab_active_background);
+
+          g_string_append_printf (string,
+                                  "window.%s tabbar tab:selected:active { background-color: %s; }\n",
+                                  self->css_class, color);
+        }
+
       visual_process_leader = ptyxis_settings_get_visual_process_leader (settings);
 
       g_string_append_printf (string,
@@ -169,6 +203,9 @@ ptyxis_window_dressing_update (PtyxisWindowDressing *self)
       g_string_append_printf (string,
                               "window.%s:backdrop .window-contents revealer > windowhandle { color: mix(%s,%s,.025); background-color: mix(%s,%s,.99); }\n",
                               self->css_class, fg, bg, fg, bg);
+      g_string_append_printf (string,
+                              "window.%s.transparent-background:backdrop taboverview.window-contents toolbarview.overview > revealer.top-bar > windowhandle { background-color: transparent; }\n",
+                              self->css_class);
 
       if (visual_process_leader)
         {

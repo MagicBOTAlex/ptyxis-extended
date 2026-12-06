@@ -1,7 +1,7 @@
 /*
  * ptyxis-preferences-window.c
  *
- * Copyright 2023 Christian Hergert <chergert@redhat.com>
+ * Copyright 2023 Christian Hergert <christian@sourceandstack.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,6 +30,7 @@
 #include "ptyxis-application.h"
 #include "ptyxis-custom-link-editor.h"
 #include "ptyxis-custom-link-row.h"
+#include "ptyxis-gtk.h"
 #include "ptyxis-palette-preview.h"
 #include "ptyxis-preferences-list-item.h"
 #include "ptyxis-preferences-window.h"
@@ -39,16 +40,11 @@
 #include "ptyxis-util.h"
 
 
-/* This will not transition to AdwDialog until there is a way for
- * toplevel windows _with_ transient-for set to maintain window
- * group ordering.
- */
-G_GNUC_BEGIN_IGNORE_DEPRECATIONS
-
 struct _PtyxisPreferencesWindow
 {
-  AdwPreferencesWindow  parent_instance;
+  AdwPreferencesDialog  parent_instance;
 
+  DexFuture            *font_operation;
   char                 *default_palette_id;
   GtkCustomFilter      *filter;
   GtkFilterListModel   *filter_palettes;
@@ -56,6 +52,7 @@ struct _PtyxisPreferencesWindow
 
   AdwSwitchRow         *audible_bell;
   AdwComboRow          *backspace_binding;
+  AdwSwitchRow         *blur_background;
   AdwSpinRow           *cell_height_scale;
   AdwSpinRow           *cell_width_scale;
   AdwComboRow          *cjk_ambiguous_width;
@@ -65,6 +62,7 @@ struct _PtyxisPreferencesWindow
   AdwComboRow          *cursor_shape;
   GListModel           *cursor_shapes;
   AdwComboRow          *delete_binding;
+  AdwSwitchRow         *disable_dynamic_title;
   AdwSwitchRow         *enable_a11y;
   GListModel           *erase_bindings;
   AdwComboRow          *exit_action;
@@ -74,7 +72,6 @@ struct _PtyxisPreferencesWindow
   AdwSwitchRow         *limit_scrollback;
   AdwSwitchRow         *login_shell;
   GtkAdjustment        *opacity_adjustment;
-  AdwPreferencesGroup  *opacity_group;
   GtkLabel             *opacity_label;
   GtkFlowBox           *palette_previews;
   AdwComboRow          *preserve_directory;
@@ -139,7 +136,7 @@ struct _PtyxisPreferencesWindow
   GtkListBox           *custom_links_list_box;
 };
 
-G_DEFINE_FINAL_TYPE (PtyxisPreferencesWindow, ptyxis_preferences_window, ADW_TYPE_PREFERENCES_WINDOW)
+G_DEFINE_FINAL_TYPE (PtyxisPreferencesWindow, ptyxis_preferences_window, ADW_TYPE_PREFERENCES_DIALOG)
 
 enum {
   PROP_0,
@@ -226,27 +223,17 @@ monospace_filter (gpointer item,
   return family ? pango_font_family_is_monospace (family) : FALSE;
 }
 
-static void
-ptyxis_preferences_window_select_custom_font_cb (GObject      *object,
-                                                 GAsyncResult *result,
-                                                 gpointer      user_data)
+static DexFuture *
+ptyxis_preferences_window_apply_font (DexFuture *future,
+                                      gpointer   data)
 {
-  GtkFontDialog *dialog = GTK_FONT_DIALOG (object);
-  g_autoptr(PangoFontDescription) font_desc = NULL;
-  g_autoptr(PtyxisSettings) settings = user_data;
-  g_autoptr(GError) error = NULL;
+  const PangoFontDescription *font = g_value_get_boxed (dex_future_get_value (future, NULL));
+  g_autofree char *name = pango_font_description_to_string (font);
 
-  g_assert (GTK_IS_FONT_DIALOG (dialog));
-  g_assert (G_IS_ASYNC_RESULT (result));
-  g_assert (PTYXIS_IS_SETTINGS (settings));
+  if (!ptyxis_str_empty0 (name))
+    ptyxis_settings_set_font_name (data, name);
 
-  if ((font_desc = gtk_font_dialog_choose_font_finish (dialog, result, &error)))
-    {
-      g_autofree char *font_name = pango_font_description_to_string (font_desc);
-
-      if (!ptyxis_str_empty0 (font_name))
-        ptyxis_settings_set_font_name (settings, font_name);
-    }
+  return NULL;
 }
 
 static void
@@ -273,17 +260,20 @@ ptyxis_preferences_window_select_custom_font (GtkWidget  *widget,
   font_desc = pango_font_description_from_string (font_name);
 
   filter = gtk_custom_filter_new (monospace_filter, NULL, NULL);
-  dialog = (GtkFontDialog *)g_object_new (GTK_TYPE_FONT_DIALOG,
-                                          "title", _("Select Font"),
-                                          "filter", filter,
-                                          NULL);
+  dialog = g_object_new (GTK_TYPE_FONT_DIALOG,
+                         "title", _("Select Font"),
+                         "filter", filter,
+                         NULL);
 
-  gtk_font_dialog_choose_font (dialog,
-                               GTK_WINDOW (gtk_widget_get_root (widget)),
-                               font_desc,
-                               NULL,
-                               ptyxis_preferences_window_select_custom_font_cb,
-                               g_object_ref (settings));
+  dex_clear (&PTYXIS_PREFERENCES_WINDOW (widget)->font_operation);
+
+  PTYXIS_PREFERENCES_WINDOW (widget)->font_operation =
+    dex_future_then (ptyxis_gtk_font_dialog_choose_font (dialog,
+                                                         GTK_WINDOW (gtk_widget_get_root (widget)),
+                                                         font_desc),
+                     ptyxis_preferences_window_apply_font,
+                     g_object_ref (settings),
+                     g_object_unref);
 }
 
 static void
@@ -321,7 +311,17 @@ ptyxis_preferences_window_add_toast (GtkWidget  *widget,
                         "timeout", timeout,
                         NULL);
 
-  adw_preferences_window_add_toast (ADW_PREFERENCES_WINDOW (self), toast);
+  adw_preferences_dialog_add_toast (ADW_PREFERENCES_DIALOG (self), toast);
+}
+
+static void
+ptyxis_preferences_window_close (GtkWidget  *widget,
+                                 const char *action_name,
+                                 GVariant   *param)
+{
+  g_assert (PTYXIS_IS_PREFERENCES_WINDOW (widget));
+
+  adw_dialog_close (ADW_DIALOG (widget));
 }
 
 static void
@@ -511,13 +511,6 @@ ptyxis_preferences_window_notify_default_profile_cb (PtyxisPreferencesWindow *se
                            self,
                            G_CONNECT_SWAPPED);
 
-  /* If the user changed things in gsettings, show the toggle. This
-   * also helps on installations where the distributor may have changed
-   * the default value for the opacity gsetting.
-   */
-  gtk_widget_set_visible (GTK_WIDGET (self->opacity_group),
-                          ptyxis_profile_get_opacity (profile) < 1.);
-
   invalidate_filter (self);
 
   for (GtkWidget *child = gtk_widget_get_first_child (GTK_WIDGET (self->palette_previews));
@@ -641,7 +634,7 @@ ptyxis_preferences_window_drop_palette_cb (PtyxisPreferencesWindow *self,
 
   if (G_VALUE_HOLDS (value, GDK_TYPE_FILE_LIST))
     {
-      const GSList *files = g_value_get_boxed (value);
+      const GSList *files = gdk_file_list_get_files (g_value_get_boxed (value));
 
       for (const GSList *iter = files; iter; iter = iter->next)
         {
@@ -655,11 +648,10 @@ ptyxis_preferences_window_drop_palette_cb (PtyxisPreferencesWindow *self,
           dest = g_file_new_build_filename (g_get_user_data_dir (),
                                             APP_ID, "palettes", name,
                                             NULL);
-          g_file_copy_async (file,
-                             dest,
-                             G_FILE_COPY_OVERWRITE,
-                             G_PRIORITY_DEFAULT,
-                             NULL, NULL, NULL, NULL, NULL);
+          dex_future_disown (dex_file_copy (file,
+                                            dest,
+                                            G_FILE_COPY_OVERWRITE,
+                                            G_PRIORITY_DEFAULT));
         }
 
       return TRUE;
@@ -750,45 +742,17 @@ ptyxis_preferences_window_add_custom_link (GtkWidget  *widget,
   ptyxis_profile_add_custom_link (default_profile, custom_link);
 
   editor = ptyxis_custom_link_editor_new (default_profile, custom_link);
-  adw_preferences_window_push_subpage (ADW_PREFERENCES_WINDOW (self),
+  adw_preferences_dialog_push_subpage (ADW_PREFERENCES_DIALOG (self),
                                        ADW_NAVIGATION_PAGE (editor));
 }
 
-static gboolean
-dispose_in_idle (gpointer data)
+static void
+ptyxis_preferences_window_closed (PtyxisPreferencesWindow *self)
 {
-  g_object_run_dispose (data);
-  return G_SOURCE_REMOVE;
-}
+  g_assert (PTYXIS_IS_PREFERENCES_WINDOW (self));
 
-static gboolean
-ptyxis_preferences_window_close_request (GtkWindow *window)
-{
-  GtkWindowGroup *group;
-
-  g_assert (PTYXIS_IS_PREFERENCES_WINDOW (window));
-
-  if (instance == PTYXIS_PREFERENCES_WINDOW (window))
-    {
-      instance = NULL;
-
-      /* We use a single window group for the preferences window
-       * so that it can stack appropriately above other windows.
-       * Clear it so that we release the group too.
-       */
-      if ((group = gtk_window_get_group (window)))
-        gtk_window_group_remove_window (group, window);
-
-      /* Dispose in idle to force cleanup. This wasn't seeming to
-       * happen automatically on close-request.
-       */
-      g_idle_add_full (G_PRIORITY_LOW,
-                       dispose_in_idle,
-                       g_object_ref (window),
-                       g_object_unref);
-    }
-
-  return GTK_WINDOW_CLASS (ptyxis_preferences_window_parent_class)->close_request (window);
+  if (instance == self)
+    instance = NULL;
 }
 
 static void
@@ -804,6 +768,12 @@ ptyxis_preferences_window_constructed (GObject *object)
   g_autoptr(PtyxisAddButtonListModel) profiles_list_model = NULL;
 
   G_OBJECT_CLASS (ptyxis_preferences_window_parent_class)->constructed (object);
+
+  g_settings_bind (gsettings,
+                   PTYXIS_SETTING_KEY_BLUR_BACKGROUND,
+                   self->blur_background,
+                   "active",
+                   G_SETTINGS_BIND_DEFAULT);
 
   self->filter = gtk_custom_filter_new (do_filter_palettes, self, NULL);
   self->filter_palettes = gtk_filter_list_model_new (g_object_ref (ptyxis_palette_get_all ()),
@@ -890,6 +860,9 @@ ptyxis_preferences_window_constructed (GObject *object)
                           G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
   g_object_bind_property (settings, "visual-bell",
                           self->visual_bell, "active",
+                          G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
+  g_object_bind_property (settings, "disable-dynamic-title",
+                          self->disable_dynamic_title, "active",
                           G_BINDING_SYNC_CREATE | G_BINDING_BIDIRECTIONAL);
   g_object_bind_property (settings, "restore-session",
                           self->restore_session, "active",
@@ -1060,7 +1033,12 @@ ptyxis_preferences_window_dispose (GObject *object)
 {
   PtyxisPreferencesWindow *self = (PtyxisPreferencesWindow *)object;
 
+  if (instance == self)
+    instance = NULL;
+
   gtk_widget_dispose_template (GTK_WIDGET (self), PTYXIS_TYPE_PREFERENCES_WINDOW);
+
+  dex_clear (&self->font_operation);
 
   g_clear_pointer (&self->default_palette_id, g_free);
   g_clear_object (&self->filter);
@@ -1116,14 +1094,11 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
 {
   GObjectClass *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
-  GtkWindowClass *window_class = GTK_WINDOW_CLASS (klass);
 
   object_class->constructed = ptyxis_preferences_window_constructed;
   object_class->dispose = ptyxis_preferences_window_dispose;
   object_class->get_property = ptyxis_preferences_window_get_property;
   object_class->set_property = ptyxis_preferences_window_set_property;
-
-  window_class->close_request = ptyxis_preferences_window_close_request;
 
   properties[PROP_DEFAULT_PALETTE_ID] =
     g_param_spec_string ("default-palette-id", NULL, NULL,
@@ -1138,6 +1113,7 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
 
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, audible_bell);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, backspace_binding);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, blur_background);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, cell_height_scale);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, cell_width_scale);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, cjk_ambiguous_width);
@@ -1148,6 +1124,7 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, cursor_shapes);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, custom_links_list_box);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, delete_binding);
+  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, disable_dynamic_title);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, enable_a11y);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, erase_bindings);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, exit_action);
@@ -1157,7 +1134,6 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, limit_scrollback);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, login_shell);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, opacity_adjustment);
-  gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, opacity_group);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, opacity_label);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, palette_previews);
   gtk_widget_class_bind_template_child (widget_class, PtyxisPreferencesWindow, preserve_directories);
@@ -1240,6 +1216,10 @@ ptyxis_preferences_window_class_init (PtyxisPreferencesWindowClass *klass)
                                    "toast.add",
                                    NULL,
                                    ptyxis_preferences_window_add_toast);
+  gtk_widget_class_install_action (widget_class,
+                                   "dialog.close",
+                                   NULL,
+                                   ptyxis_preferences_window_close);
 
   g_type_ensure (PTYXIS_TYPE_PREFERENCES_LIST_ITEM);
   g_type_ensure (PTYXIS_TYPE_PROFILE_EDITOR);
@@ -1264,13 +1244,6 @@ ptyxis_preferences_window_init (PtyxisPreferencesWindow *self)
                              GTK_EVENT_CONTROLLER (drop_target));
 }
 
-GtkWindow *
-ptyxis_preferences_window_new (GtkApplication* application)
-{
-  return g_object_new (PTYXIS_TYPE_PREFERENCES_WINDOW,
-                       NULL);
-}
-
 void
 ptyxis_preferences_window_edit_profile (PtyxisPreferencesWindow *self,
                                         PtyxisProfile           *profile)
@@ -1282,29 +1255,55 @@ ptyxis_preferences_window_edit_profile (PtyxisPreferencesWindow *self,
 
   editor = ptyxis_profile_editor_new (profile);
 
-  adw_preferences_window_pop_subpage (ADW_PREFERENCES_WINDOW (self));
-  adw_preferences_window_push_subpage (ADW_PREFERENCES_WINDOW (self),
+  adw_preferences_dialog_pop_subpage (ADW_PREFERENCES_DIALOG (self));
+  adw_preferences_dialog_push_subpage (ADW_PREFERENCES_DIALOG (self),
                                        ADW_NAVIGATION_PAGE (editor));
 }
 
-/**
- * ptyxis_preferences_window_get_default:
- *
- * Gets the default preferences window for the process.
- *
- * Returns: (transfer none): a #PtyxisPreferencesWindow
- */
 PtyxisPreferencesWindow *
-ptyxis_preferences_window_get_default (void)
+ptyxis_preferences_window_present (GtkWidget *parent,
+                                   gboolean   narrow)
 {
-  if (instance == NULL)
-    {
-      g_autoptr(GtkWindowGroup) sole_group = gtk_window_group_new ();
+  GtkWindow *window;
 
-      instance = g_object_new (PTYXIS_TYPE_PREFERENCES_WINDOW,
-                               "modal", FALSE,
-                               NULL);
-      gtk_window_group_add_window (sole_group, GTK_WINDOW (instance));
+  g_return_val_if_fail (parent == NULL || GTK_IS_WIDGET (parent), NULL);
+
+  if (instance != NULL)
+    {
+      window = GTK_WINDOW (gtk_widget_get_root (GTK_WIDGET (instance)));
+
+      if (gtk_widget_get_parent (GTK_WIDGET (instance)) == GTK_WIDGET (window))
+        {
+          gtk_window_present (window);
+        }
+      else
+        {
+          gtk_window_present (window);
+          adw_dialog_present (ADW_DIALOG (instance), GTK_WIDGET (window));
+        }
+
+      return instance;
+    }
+
+  instance = g_object_new (PTYXIS_TYPE_PREFERENCES_WINDOW, NULL);
+  g_signal_connect (instance, "closed",
+                    G_CALLBACK (ptyxis_preferences_window_closed), NULL);
+
+  if (parent != NULL && narrow)
+    {
+      adw_dialog_set_presentation_mode (ADW_DIALOG (instance), ADW_DIALOG_BOTTOM_SHEET);
+      adw_dialog_present (ADW_DIALOG (instance), parent);
+    }
+  else
+    {
+      adw_dialog_present (ADW_DIALOG (instance), NULL);
+      window = GTK_WINDOW (gtk_widget_get_root (GTK_WIDGET (instance)));
+      gtk_window_set_modal (window, FALSE);
+
+      if (parent != NULL)
+        gtk_window_set_transient_for (window, GTK_WINDOW (gtk_widget_get_root (parent)));
+
+      gtk_application_add_window (GTK_APPLICATION (PTYXIS_APPLICATION_DEFAULT), window);
     }
 
   return instance;
@@ -1315,8 +1314,6 @@ ptyxis_preferences_window_edit_shortcuts (PtyxisPreferencesWindow *self)
 {
   g_return_if_fail (PTYXIS_IS_PREFERENCES_WINDOW (self));
 
-  adw_preferences_window_pop_subpage (ADW_PREFERENCES_WINDOW (self));
-  adw_preferences_window_set_visible_page_name (ADW_PREFERENCES_WINDOW (self), "shortcuts");
+  adw_preferences_dialog_pop_subpage (ADW_PREFERENCES_DIALOG (self));
+  adw_preferences_dialog_set_visible_page_name (ADW_PREFERENCES_DIALOG (self), "shortcuts");
 }
-
-G_GNUC_END_IGNORE_DEPRECATIONS

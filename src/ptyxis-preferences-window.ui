@@ -17,18 +17,19 @@
  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 -->
 <interface>
-  <template class="PtyxisPreferencesWindow" parent="AdwPreferencesWindow">
+  <template class="PtyxisPreferencesWindow" parent="AdwPreferencesDialog">
     <child>
       <object class="GtkShortcutController">
         <child>
           <object class="GtkShortcut">
             <property name="trigger">&lt;control&gt;w</property>
-            <property name="action">action(window.close)</property>
+            <property name="action">action(dialog.close)</property>
           </object>
         </child>
       </object>
     </child>
-    <property name="default-height">700</property>
+    <property name="content-height">700</property>
+    <property name="search-enabled">true</property>
     <property name="height-request">294</property>
     <property name="width-request">360</property>
     <child>
@@ -65,12 +66,11 @@
           </object>
         </child>
         <child>
-          <object class="AdwPreferencesGroup" id="opacity_group">
-            <property name="visible">false</property>
+          <object class="AdwPreferencesGroup">
             <child>
               <object class="AdwActionRow">
-                <property name="title" translatable="yes">Transparency</property>
-                <property name="subtitle" translatable="yes">Reduces the opacity of the background window</property>
+                <property name="title" translatable="yes">Opacity</property>
+                <property name="subtitle" translatable="yes">Sets the opacity of the background window</property>
                 <property name="activatable-widget">opacity</property>
                 <child type="suffix">
                   <object class="GtkMenuButton">
@@ -121,6 +121,12 @@
                     </property>
                   </object>
                 </child>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSwitchRow" id="blur_background">
+                <property name="title" translatable="yes">Blur Background</property>
+                <property name="subtitle" translatable="yes">Blurs what is visible behind transparent windows</property>
               </object>
             </child>
           </object>
@@ -419,6 +425,17 @@
               <object class="AdwSwitchRow" id="visual_bell">
                 <property name="title" translatable="yes">Visual Bell</property>
                 <property name="subtitle" translatable="yes">Emit a visual bell when requested by active tab</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Title</property>
+            <child>
+              <object class="AdwSwitchRow" id="disable_dynamic_title">
+                <property name="title" translatable="yes">Disable Dynamic Title</property>
+                <property name="subtitle" translatable="yes">Do not show running command in tab title</property>
               </object>
             </child>
           </object>

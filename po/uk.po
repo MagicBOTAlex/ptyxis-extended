@@ -2,22 +2,22 @@
 # Copyright (C) 2024 ptyxis's COPYRIGHT HOLDER
 # This file is distributed under the same license as the ptyxis package.
 #
-# Yuri Chornoivan <yurchor@ukr.net>, 2024, 2025, 2026.
+# SPDX-FileCopyrightText: 2024, 2025, 2026 Yuri Chornoivan <yurchor@ukr.net>
 msgid ""
 msgstr ""
 "Project-Id-Version: ptyxis main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/chergert/ptyxis/issues\n"
-"POT-Creation-Date: 2026-01-21 22:14+0000\n"
-"PO-Revision-Date: 2026-01-22 01:05+0200\n"
+"POT-Creation-Date: 2026-12-01 06:07+0000\n"
+"PO-Revision-Date: 2026-12-03 20:11+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n"
-"%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Lokalize 23.04.3\n"
+"Plural-Forms: nplurals=4; plural=n==1 ? 3 : n%10==1 && n%100!=11 ? 0 : n%10>="
+"2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Lokalize 25.12.1\n"
 
 #: data/org.gnome.Ptyxis.desktop.in.in:2
 #: data/org.gnome.Ptyxis.metainfo.xml.in.in:6
@@ -28,33 +28,33 @@ msgstr "@APP_NAME@"
 msgid "A container-oriented terminal for GNOME"
 msgstr "Орієнтований на контейнери термінал для GNOME"
 
-#: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:669
-#: src/ptyxis-tab.c:1647 src/ptyxis-util.c:318
+#: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:686
+#: src/ptyxis-tab.c:1701 src/ptyxis-util.c:328
 msgid "Terminal"
 msgstr "Термінал"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
 #: data/org.gnome.Ptyxis.desktop.in.in:14
 msgid ""
-"terminal;prompt;ptyxis;shell;command;commandline;cmd;cli;console;container;pod"
-"man;toolbox;distrobox;"
+"terminal;prompt;ptyxis;shell;command;commandline;cmd;cli;console;container;po"
+"dman;toolbox;distrobox;"
 msgstr ""
-"terminal;prompt;ptyxis;shell;command;commandline;cmd;cli;console;container;pod"
-"man;toolbox;distrobox;термінал;запит;птиксіс;команда;рядок;клі;консоль;контейн"
-"ер;подмен;тулбокс;дістробокс;"
+"terminal;prompt;ptyxis;shell;command;commandline;cmd;cli;console;container;po"
+"dman;toolbox;distrobox;термінал;запит;птиксіс;команда;рядок;клі;консоль;конте"
+"йнер;подмен;тулбокс;дістробокс;"
 
-#: data/org.gnome.Ptyxis.desktop.in.in:23
-#: src/org.gnome.Ptyxis.gschema.xml.in:424 src/ptyxis-preferences-window.ui:742
+#: data/org.gnome.Ptyxis.desktop.in.in:24
+#: src/org.gnome.Ptyxis.gschema.xml.in:443 src/ptyxis-preferences-window.ui:759
 msgid "New Window"
 msgstr "Нове вікно"
 
-#: data/org.gnome.Ptyxis.desktop.in.in:27
-#: src/org.gnome.Ptyxis.gschema.xml.in:418 src/ptyxis-preferences-window.ui:771
+#: data/org.gnome.Ptyxis.desktop.in.in:28
+#: src/org.gnome.Ptyxis.gschema.xml.in:437 src/ptyxis-preferences-window.ui:788
 msgid "New Tab"
 msgstr "Нова вкладка"
 
-#: data/org.gnome.Ptyxis.desktop.in.in:31
-#: src/org.gnome.Ptyxis.gschema.xml.in:436 src/ptyxis-preferences-window.ui:978
+#: data/org.gnome.Ptyxis.desktop.in.in:32
+#: src/org.gnome.Ptyxis.gschema.xml.in:455 src/ptyxis-preferences-window.ui:995
 msgid "Preferences"
 msgstr "Налаштування"
 
@@ -132,77 +132,59 @@ msgstr ""
 "Інспектор термінала, який допоможе у написанні заснованих на терміналі "
 "програм"
 
-#. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:32
-msgid "Christian Hergert"
-msgstr "Christian Hergert"
-
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:53
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:54
 msgid "A column and row size indicator is displayed when resizing the window"
 msgstr ""
 "Індикатор розміру стовпчику та рядка буде показано при зміні розмірів вікна"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:58
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:59
 msgid "Containers are automatically discovered and displayed"
 msgstr "Автоматичне виявлення та показ контейнерів"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:63
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:64
 msgid "Many behaviors of the terminal may be tweaked to user preference"
 msgstr ""
 "Багато параметрів роботи термінала може бути скориговано за уподобаннями "
 "користувача"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:68
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:69
 msgid "You may rename a tab by providing a prefix to the title"
 msgstr "Ви можете перейменувати вкладку, додавши префікс до заголовка"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:73
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:74
 msgid "Palettes provide an integrated dark mode"
 msgstr "У палітри вбудовано темний режим"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:78
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:79
 msgid "You can see an overview of your tabs at any time"
 msgstr "Ви будь-коли можете переглянути огляд ваших вкладок"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:83
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:84
 msgid "Many shortcuts may be remapped to user preference"
 msgstr ""
 "Багато клавіатурних скорочень може бути перевизначено за уподобаннями "
 "користувача"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:88
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:89
 msgid "Built-in color palettes provide both dark and light mode variants"
 msgstr "У вбудованих палітрах кольорів передбачено темний та світлий варіанти"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:93
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:94
 msgid ""
 "Profiles allow for overriding a number of features such as default container"
 msgstr ""
 "Профілі забезпечують перевизначення багатьох можливостей, зокрема типового "
 "контейнера"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:98
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:99
 msgid "The terminal will remind you when you're root on the local system"
 msgstr ""
 "Термінал нагадає вам, якщо ви працюєте від імені адміністратора у локальній "
 "системі"
 
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:103
+#: data/org.gnome.Ptyxis.metainfo.xml.in.in:104
 msgid "The terminal will remind you when you're on a remote system"
 msgstr "Термінал нагадає вам, якщо ви працюєте у віддаленій системі"
-
-#: src/main.c:142 src/main.c:149 src/main.c:161
-msgid "Error"
-msgstr "Помилка"
-
-#: src/main.c:155
-#, c-format
-msgid ""
-"Error: %s already exists.\n"
-"Please remove it first.\n"
-msgstr ""
-"Помилка: %s вже існує.\n"
-"Будь ласка, спочатку вилучіть його.\n"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:101
 msgid "Default Profile UUID"
@@ -220,7 +202,7 @@ msgstr "UUID усіх профілів"
 msgid "A list of UUID for every profile"
 msgstr "Список UUID для кожного профілю"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:113 src/ptyxis-preferences-window.ui:322
+#: src/org.gnome.Ptyxis.gschema.xml.in:113 src/ptyxis-preferences-window.ui:328
 msgid "New Tab Position"
 msgstr "Розташування нової вкладки"
 
@@ -228,7 +210,7 @@ msgstr "Розташування нової вкладки"
 msgid "Where to place new tabs"
 msgstr "Місце, де слід розташовувати нові вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:119 src/ptyxis-preferences-window.ui:414
+#: src/org.gnome.Ptyxis.gschema.xml.in:119 src/ptyxis-preferences-window.ui:420
 msgid "Audible Bell"
 msgstr "Звуковий сигнал"
 
@@ -244,11 +226,19 @@ msgstr "Візуальний сигнал"
 msgid "If a visual bell should be used"
 msgstr "Визначає, чи слід використовувати візуальний сигнал"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:131
+#: src/org.gnome.Ptyxis.gschema.xml.in:131 src/ptyxis-preferences-window.ui:128
+msgid "Blur Background"
+msgstr "Розмивати тло"
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:132
+msgid "Blur the background visible through transparent windows"
+msgstr "Розмивати тло, яке видно крізь прозорі вікна"
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:137
 msgid "Visual Process Leader"
 msgstr "Візуалізація лідера процесу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:132
+#: src/org.gnome.Ptyxis.gschema.xml.in:138
 msgid ""
 "Display a visual window highlight when process leader is SSH, sudo, or other "
 "specialized tooling"
@@ -256,45 +246,45 @@ msgstr ""
 "Показ візуального підсвічування вікна, якщо лідером процесів є SSH, sudo або "
 "інший спеціалізований інструмент"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:137
+#: src/org.gnome.Ptyxis.gschema.xml.in:143
 msgid "Use System Font"
 msgstr "Використовувати системний шрифт"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:138
+#: src/org.gnome.Ptyxis.gschema.xml.in:144
 msgid "If the default system monospace font should be used"
 msgstr "Чи слід типово використовувати загальносистемний моноширинний шрифт"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:143
+#: src/org.gnome.Ptyxis.gschema.xml.in:149
 msgid "Font Name"
 msgstr "Назва шрифту"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:144
+#: src/org.gnome.Ptyxis.gschema.xml.in:150
 msgid "The font description to use if use-system-font is set to False"
 msgstr ""
 "Опис шрифту, яким слід скористатися, якщо для use-system-font встановлено "
 "значення False"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:149 src/ptyxis-preferences-window.ui:249
+#: src/org.gnome.Ptyxis.gschema.xml.in:155 src/ptyxis-preferences-window.ui:255
 msgid "Cursor Shape"
 msgstr "Форма вказівника"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:150
+#: src/org.gnome.Ptyxis.gschema.xml.in:156
 msgid "The default shape of the cursor"
 msgstr "Типова форма курсора"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:155
+#: src/org.gnome.Ptyxis.gschema.xml.in:161
 msgid "Cursor Blink Mode"
 msgstr "Режим блимання курсора"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:156
+#: src/org.gnome.Ptyxis.gschema.xml.in:162
 msgid "The default blink mode cursor"
 msgstr "Типовий режим блимання курсора"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:161
+#: src/org.gnome.Ptyxis.gschema.xml.in:167
 msgid "List of punctuation characters that are treated as word characters"
 msgstr "Список символів пунктуації, які вважатимуться символами слів"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:162
+#: src/org.gnome.Ptyxis.gschema.xml.in:168
 msgid ""
 "By default, when doing word-wise selection, most punctuation breaks up word "
 "boundaries. This list of exceptions will instead be treated as part of the "
@@ -304,73 +294,84 @@ msgstr ""
 "вважаються межами слів. Символи зі списку виключень вважатимуться частинами "
 "слова."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:167
+#: src/org.gnome.Ptyxis.gschema.xml.in:173
 msgid "Scrollbar Policy"
 msgstr "Правила смужки гортання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:168
+#: src/org.gnome.Ptyxis.gschema.xml.in:174
 msgid "If scrollbars should be displayed"
 msgstr "Визначає, чи слід показувати смужки гортання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:177
+#: src/org.gnome.Ptyxis.gschema.xml.in:179
+msgid "Show window size popup"
+msgstr "Показувати контекстну панель розміру вікна"
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:180
+msgid "Show a popup with the terminal grid size when the window is resized"
+msgstr ""
+"Показати контекстне вікно з розміром таблиці терміналів, коли розміри вікна "
+"буде змінено"
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:189
 msgid "Text Blink Mode"
 msgstr "Режим блимання тексту"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:178
+#: src/org.gnome.Ptyxis.gschema.xml.in:190
 msgid "When text blinking is allowed"
 msgstr "Визначає, коли дозволено блимання тексту"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:183
+#: src/org.gnome.Ptyxis.gschema.xml.in:195
 msgid "Interface Style"
 msgstr "Стиль інтерфейсу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:184
+#: src/org.gnome.Ptyxis.gschema.xml.in:196
 msgid "If light or dark interface style should be used"
 msgstr ""
 "Визначає, який стиль інтерфейсу має бути використано, світлий чи темний"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:189 src/ptyxis-preferences-window.ui:351
+#: src/org.gnome.Ptyxis.gschema.xml.in:201 src/ptyxis-preferences-window.ui:357
 msgid "Restore Session"
 msgstr "Відновлювати сеанс"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:190
+#: src/org.gnome.Ptyxis.gschema.xml.in:202
 msgid "Restore tabs from previous session when starting Ptyxis"
 msgstr "Відновлювати вкладки з попереднього сеансу під час запуску Ptyxis"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:195 src/ptyxis-preferences-window.ui:357
+#: src/org.gnome.Ptyxis.gschema.xml.in:207 src/ptyxis-preferences-window.ui:363
 msgid "Restore Window Size"
 msgstr "Відновлення розміру вікна"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:196
+#: src/org.gnome.Ptyxis.gschema.xml.in:208
 msgid "Restore the previous window size when creating new windows"
 msgstr "Відновлювати попередній розмір вікна при створенні вікон"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:206
+#: src/org.gnome.Ptyxis.gschema.xml.in:218
 msgid "Default Column Size"
 msgstr "Типовий розмір стовпчика"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:207
-#: src/org.gnome.Ptyxis.gschema.xml.in:214
+#: src/org.gnome.Ptyxis.gschema.xml.in:219
+#: src/org.gnome.Ptyxis.gschema.xml.in:226
 msgid "Default window size when restore-window-size is not true."
-msgstr "Типовий розмір, якщо restore-window-size не встановлено значення true."
+msgstr ""
+"Типовий розмір, якщо restore-window-size не встановлено значення true."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:213
+#: src/org.gnome.Ptyxis.gschema.xml.in:225
 msgid "Default Row Size"
 msgstr "Типовий розмір рядка"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:219
+#: src/org.gnome.Ptyxis.gschema.xml.in:231
 msgid "Toast on Copy Clipboard"
 msgstr "Підказка при копіюванні до буфера"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:220
+#: src/org.gnome.Ptyxis.gschema.xml.in:232
 msgid "Show the user when text has copied to the clipboard."
 msgstr "Показувати підказку, якщо текст скопійовано до буфера обміну даними."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:225
+#: src/org.gnome.Ptyxis.gschema.xml.in:237
 msgid "Enable Accessibility"
 msgstr "Увімкнути можливості доступності"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:226
+#: src/org.gnome.Ptyxis.gschema.xml.in:238
 msgid ""
 "Currently experimental feature to send accessibility information to screen "
 "readers."
@@ -378,12 +379,12 @@ msgstr ""
 "У поточній версії експериментальна можливість надсилання даних доступності "
 "до засобів читання з екрана."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:231
+#: src/org.gnome.Ptyxis.gschema.xml.in:243
 msgid "Enable zoom on scroll holding the control key"
 msgstr ""
 "Увімкнути масштабування прокручуванням коліщатка при натисненій клавіші Ctrl"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:232
+#: src/org.gnome.Ptyxis.gschema.xml.in:244
 msgid ""
 "Enable to adjust the zoom level on scroll scroll while holding the control "
 "key."
@@ -391,11 +392,11 @@ msgstr ""
 "Увімкніть для коригування рівня масштабування при гортанні з натисненою "
 "клавішею Ctrl."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:237
+#: src/org.gnome.Ptyxis.gschema.xml.in:249
 msgid "Disable Padding around Terminal Emulator"
 msgstr "Вимкнути фаску навколо емулятора термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:238
+#: src/org.gnome.Ptyxis.gschema.xml.in:250
 msgid ""
 "Do not pad around the terminal emulator widget. Setting to true may have "
 "significant performance impacts."
@@ -403,11 +404,11 @@ msgstr ""
 "Не додавати фаску до віджета емулятора термінала. Вмикання може призвести до "
 "значних проблем зі швидкодією."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:243
+#: src/org.gnome.Ptyxis.gschema.xml.in:255
 msgid "Prompt when active tab is closed"
 msgstr "Питати, коли закривають активну вкладку"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:244
+#: src/org.gnome.Ptyxis.gschema.xml.in:256
 msgid ""
 "If a tab (or window) is closed with active foreground processes, prompt the "
 "user for confirmation."
@@ -416,156 +417,165 @@ msgstr ""
 "просити підтвердити дію."
 
 #. Translators: OSC stands for "Operating System Command" and is referencing in-band escape sequences from the child process to set the title
-#: src/org.gnome.Ptyxis.gschema.xml.in:250
+#: src/org.gnome.Ptyxis.gschema.xml.in:262
 msgid "Ignore OSC Title"
 msgstr "Ігнорувати заголовок OSC"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:251
+#: src/org.gnome.Ptyxis.gschema.xml.in:263
 msgid "If OSC title should be ignored in tab titles."
 msgstr "Визначає, чи слід ігнорувати заголовок OSC у заголовках вкладок."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:256
+#: src/org.gnome.Ptyxis.gschema.xml.in:268 src/ptyxis-preferences-window.ui:437
+msgid "Disable Dynamic Title"
+msgstr "Вимкнути динамічний заголовок"
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:269
+msgid "Disable dynamic title updates from running commands."
+msgstr "Вимкнути динамічне оновлення заголовка від запущених команд."
+
+#: src/org.gnome.Ptyxis.gschema.xml.in:275
 msgid "Inhibit Logout"
 msgstr "Перешкоджати виходу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:257
+#: src/org.gnome.Ptyxis.gschema.xml.in:276
 msgid "Inhibit desktop logout when a foreground process is running in a tab."
 msgstr ""
 "Перешкоджати виходу зі стільниці, якщо основний процес запущено у вкладці."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:266
+#: src/org.gnome.Ptyxis.gschema.xml.in:285
 msgid "Label"
 msgstr "Мітка"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:267
+#: src/org.gnome.Ptyxis.gschema.xml.in:286
 msgid "The label for the profile"
 msgstr "Мітка профілю"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:272
+#: src/org.gnome.Ptyxis.gschema.xml.in:291
 msgid "Login Shell"
 msgstr "Оболонка входу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:273
+#: src/org.gnome.Ptyxis.gschema.xml.in:292
 msgid "Use a login shell"
 msgstr "Використовувати оболонку входу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:278 src/ptyxis-preferences-window.ui:482
+#: src/org.gnome.Ptyxis.gschema.xml.in:297 src/ptyxis-preferences-window.ui:499
 #: src/ptyxis-profile-editor.ui:333
 msgid "Limit Scrollback"
 msgstr "Обмежити буфер гортання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:279
+#: src/org.gnome.Ptyxis.gschema.xml.in:298
 msgid "Limit the number of lines to keep for scrollback"
 msgstr "Обмежити кількість рядків у буфері гортання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:285 src/ptyxis-preferences-window.ui:491
+#: src/org.gnome.Ptyxis.gschema.xml.in:304 src/ptyxis-preferences-window.ui:508
 #: src/ptyxis-profile-editor.ui:342
 msgid "Scrollback Lines"
 msgstr "Рядки буфера гортання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:286
+#: src/org.gnome.Ptyxis.gschema.xml.in:305
 msgid "The number of lines to keep in the scrollback, zero for no scrollback"
 msgstr ""
 "Кількість рядків, які слід зберігати у буфері гортання. 0 — не "
 "використовувати буфер гортання."
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:291 src/ptyxis-preferences-window.ui:472
+#: src/org.gnome.Ptyxis.gschema.xml.in:310 src/ptyxis-preferences-window.ui:489
 #: src/ptyxis-profile-editor.ui:323
 msgid "Scroll on Output"
 msgstr "Гортання виведених даних"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:292
+#: src/org.gnome.Ptyxis.gschema.xml.in:311
 msgid "Scroll to the bottom upon new output"
 msgstr "Гортати до кінця при появі нових виведених даних"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:297 src/ptyxis-preferences-window.ui:466
+#: src/org.gnome.Ptyxis.gschema.xml.in:316 src/ptyxis-preferences-window.ui:483
 #: src/ptyxis-profile-editor.ui:317
 msgid "Scroll on Keystroke"
 msgstr "Гортати при натисканні клавіші"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:298
+#: src/org.gnome.Ptyxis.gschema.xml.in:317
 msgid "Scroll to the bottom upon user keystroke"
 msgstr "Гортати до кінця при натискання клавіші користувачем"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:303 src/ptyxis-profile-editor.ui:187
+#: src/org.gnome.Ptyxis.gschema.xml.in:322 src/ptyxis-profile-editor.ui:187
 msgid "Use Custom Command"
 msgstr "Використати нетипову команду"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:304
+#: src/org.gnome.Ptyxis.gschema.xml.in:323
 msgid "If a custom command should be used"
 msgstr "Визначає, чи слід використовувати нетипову команду"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:309
+#: src/org.gnome.Ptyxis.gschema.xml.in:328
 msgid "Use Proxy"
 msgstr "Використовувати проксі"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:310
+#: src/org.gnome.Ptyxis.gschema.xml.in:329
 msgid "Apply proxy settings from the host in the container"
 msgstr "Застосувати параметри проксі-сервера з основної системи у контейнері"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:315 src/ptyxis-profile-editor.ui:192
+#: src/org.gnome.Ptyxis.gschema.xml.in:334 src/ptyxis-profile-editor.ui:192
 msgid "Custom Command"
 msgstr "Нетипова команда"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:316
+#: src/org.gnome.Ptyxis.gschema.xml.in:335
 msgid "A custom command for the shell"
 msgstr "Нетипова команда для оболонки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:321 src/ptyxis-profile-editor.ui:211
+#: src/org.gnome.Ptyxis.gschema.xml.in:340 src/ptyxis-profile-editor.ui:211
 msgid "Default Container"
 msgstr "Типовий контейнер"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:322
+#: src/org.gnome.Ptyxis.gschema.xml.in:341
 msgid "The default container to run the command in"
 msgstr "Типовий контейнер, у якому буде виконано команду"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:327 src/ptyxis-profile-editor.ui:220
+#: src/org.gnome.Ptyxis.gschema.xml.in:346 src/ptyxis-profile-editor.ui:220
 msgid "Preserve Container"
 msgstr "Зберігати контейнер"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:328
+#: src/org.gnome.Ptyxis.gschema.xml.in:347
 msgid "Preserve the active container when creating new tabs and windows"
 msgstr "Зберігати активний контейнер при створенні вкладок і вікон"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:333 src/ptyxis-preferences-window.ui:551
+#: src/org.gnome.Ptyxis.gschema.xml.in:352 src/ptyxis-preferences-window.ui:568
 #: src/ptyxis-profile-editor.ui:281
 msgid "Exit Action"
 msgstr "Дія при виході"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:334
+#: src/org.gnome.Ptyxis.gschema.xml.in:353
 msgid "The action to take when the shell exits"
 msgstr "Дія, яку слід виконати, якщо оболонка завершить роботу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:339
+#: src/org.gnome.Ptyxis.gschema.xml.in:358
 msgid "Preserve Directory"
 msgstr "Зберігати каталог"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:340
+#: src/org.gnome.Ptyxis.gschema.xml.in:359
 msgid "If the directory should be preserved for new terminals"
 msgstr "Визначає, чи слід зберігати каталог для нових терміналів"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:345 src/ptyxis-inspector.ui:102
-#: src/ptyxis-preferences-window.ui:40 src/ptyxis-profile-editor.ui:65
+#: src/org.gnome.Ptyxis.gschema.xml.in:364 src/ptyxis-inspector.ui:108
+#: src/ptyxis-preferences-window.ui:41 src/ptyxis-profile-editor.ui:65
 msgid "Palette"
 msgstr "Палітра"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:346
+#: src/org.gnome.Ptyxis.gschema.xml.in:365
 msgid "The color palette to use for the profile, by name"
 msgstr "Палітра кольорів, якою слід скористатися для профілю, за назвою"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:352
+#: src/org.gnome.Ptyxis.gschema.xml.in:371 src/ptyxis-preferences-window.ui:72
+#: src/ptyxis-profile-editor.ui:74
 msgid "Opacity"
 msgstr "Непрозорість"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:353
+#: src/org.gnome.Ptyxis.gschema.xml.in:372
 msgid "The opacity of the palette background"
 msgstr "Непрозорість тла палітри"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:358
+#: src/org.gnome.Ptyxis.gschema.xml.in:377
 msgid "Bold is Bright"
 msgstr "Напівжирний є яскравим"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:359
+#: src/org.gnome.Ptyxis.gschema.xml.in:378
 msgid ""
 "Setting bold on one of the lower 8 colors in the palette will use bright "
 "variant (upper 8 colors)"
@@ -573,48 +583,48 @@ msgstr ""
 "Встановлення для напівжирного одного з 8 кольорів у палітрі призведе до "
 "використання яскравого варіанта кольору (верхніх 8 кольорів)"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:365 src/ptyxis-preferences-window.ui:175
+#: src/org.gnome.Ptyxis.gschema.xml.in:384 src/ptyxis-preferences-window.ui:181
 #: src/ptyxis-profile-editor.ui:143
 msgid "Line Spacing"
 msgstr "Інтервал між рядками"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:366
+#: src/org.gnome.Ptyxis.gschema.xml.in:385
 msgid "The terminal’s cell height scale"
 msgstr "Масштаб висоти комірки термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:372 src/ptyxis-preferences-window.ui:189
+#: src/org.gnome.Ptyxis.gschema.xml.in:391 src/ptyxis-preferences-window.ui:195
 #: src/ptyxis-profile-editor.ui:157
 msgid "Column Spacing"
 msgstr "Інтервал між стовпчиками"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:373
+#: src/org.gnome.Ptyxis.gschema.xml.in:392
 msgid "The terminal’s cell width scale"
 msgstr "Масштаб ширини комірки термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:378
+#: src/org.gnome.Ptyxis.gschema.xml.in:397
 msgid "CJK Ambiguous Width"
 msgstr "Неоднозначна ширина ієрогліфів"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:379
+#: src/org.gnome.Ptyxis.gschema.xml.in:398
 msgid "The size to apply to ambiguous width characters"
 msgstr "Розмір, який слід застосувати для символів неоднозначної ширини"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:384
-#: src/org.gnome.Ptyxis.gschema.xml.in:390
+#: src/org.gnome.Ptyxis.gschema.xml.in:403
+#: src/org.gnome.Ptyxis.gschema.xml.in:409
 msgid "Backspace Binding"
 msgstr "Прив'язка Backspace"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:385
-#: src/org.gnome.Ptyxis.gschema.xml.in:391
+#: src/org.gnome.Ptyxis.gschema.xml.in:404
+#: src/org.gnome.Ptyxis.gschema.xml.in:410
 msgid "What to send to the PTY when a backspace is entered"
 msgstr "Визначає, що слід надіслати до PTY при натисканні backspace"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:396 src/ptyxis-preferences-window.ui:634
+#: src/org.gnome.Ptyxis.gschema.xml.in:415 src/ptyxis-preferences-window.ui:651
 #: src/ptyxis-profile-editor.ui:409
 msgid "Custom Links"
 msgstr "Нетипові посилання"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:397
+#: src/org.gnome.Ptyxis.gschema.xml.in:416
 msgid ""
 "A list of custom hyperlinks, each defined by a regular expression matching "
 "the text, and a replacement pattern"
@@ -622,367 +632,357 @@ msgstr ""
 "Список нетипових гіперпосилань, кожне з яких визначає формальний вираз для "
 "встановлення відповідності з текстом, і взірець-замінник"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:406 src/ptyxis-preferences-window.ui:672
+#: src/org.gnome.Ptyxis.gschema.xml.in:425 src/ptyxis-preferences-window.ui:689
 msgid "Copy to Clipboard"
 msgstr "Скопіювати до буфера"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:407
+#: src/org.gnome.Ptyxis.gschema.xml.in:426
 msgid "The shortcut to copy to clipboard"
 msgstr "Клавіатурне скорочення для копіювання до буфера обміну даними"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:412 src/ptyxis-preferences-window.ui:678
+#: src/org.gnome.Ptyxis.gschema.xml.in:431 src/ptyxis-preferences-window.ui:695
 msgid "Paste from Clipboard"
 msgstr "Вставити з буфера"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:413
+#: src/org.gnome.Ptyxis.gschema.xml.in:432
 msgid "The shortcut to paste from the clipboard"
 msgstr "Клавіатурне скорочення для вставлення з буфера обміну даними"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:419
+#: src/org.gnome.Ptyxis.gschema.xml.in:438
 msgid "The shortcut to create a new tab in the current window"
 msgstr "Клавіатурне скорочення для створення вкладки у поточному вікні"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:425
+#: src/org.gnome.Ptyxis.gschema.xml.in:444
 msgid "The shortcut to create a new tab in a new window"
 msgstr "Клавіатурне скорочення для створення вкладки у новому вікні"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:430
+#: src/org.gnome.Ptyxis.gschema.xml.in:449
 msgid "Tab Overview"
 msgstr "Огляд вкладок"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:431
+#: src/org.gnome.Ptyxis.gschema.xml.in:450
 msgid "The shortcut to show the tab overview"
 msgstr "Клавіатурне скорочення для показу огляду вкладок"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:437
+#: src/org.gnome.Ptyxis.gschema.xml.in:456
 msgid "The shortcut to show application preferences"
 msgstr "Клавіатурне скорочення для показу вікна налаштувань програми"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:442 src/ptyxis-preferences-window.ui:985
+#: src/org.gnome.Ptyxis.gschema.xml.in:461
+#: src/ptyxis-preferences-window.ui:1002
 msgid "Keyboard Shortcuts"
 msgstr "Клавіатурні скорочення"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:443
+#: src/org.gnome.Ptyxis.gschema.xml.in:462
 msgid "The shortcut to show the keyboard shortcuts configuration"
 msgstr "Скорочення для показу вікна налаштовування клавіатурних скорочень"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:448 src/ptyxis-preferences-window.ui:936
-#: src/ptyxis-window.c:1522 src/ptyxis-window.c:1530
+#: src/org.gnome.Ptyxis.gschema.xml.in:467 src/ptyxis-preferences-window.ui:953
+#: src/ptyxis-window.c:1752 src/ptyxis-window.c:1760
 msgid "Zoom Out"
 msgstr "Зменшити"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:449
+#: src/org.gnome.Ptyxis.gschema.xml.in:468
 msgid "The shortcut to zoom out"
 msgstr "Клавіатурне скорочення для зменшення масштабу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:454 src/ptyxis-preferences-window.ui:942
-#: src/ptyxis-window.c:1539
+#: src/org.gnome.Ptyxis.gschema.xml.in:473 src/ptyxis-preferences-window.ui:959
+#: src/ptyxis-window.c:1769
 msgid "Reset Zoom"
 msgstr "Відновити масштаб"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:455
+#: src/org.gnome.Ptyxis.gschema.xml.in:474
 msgid "The shortcut to reset zoom"
 msgstr "Клавіатурне скорочення для відновлення типового масштабу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:460 src/ptyxis-preferences-window.ui:930
-#: src/ptyxis-window.c:1507 src/ptyxis-window.c:1515
+#: src/org.gnome.Ptyxis.gschema.xml.in:479 src/ptyxis-preferences-window.ui:947
+#: src/ptyxis-window.c:1737 src/ptyxis-window.c:1745
 msgid "Zoom In"
 msgstr "Збільшити"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:461
+#: src/org.gnome.Ptyxis.gschema.xml.in:480
 msgid "The shortcut to zoom in"
 msgstr "Клавіатурне скорочення для збільшення масштабу"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:466 src/ptyxis-preferences-window.ui:953
+#: src/org.gnome.Ptyxis.gschema.xml.in:485 src/ptyxis-preferences-window.ui:970
 msgid "Toggle Fullscreen"
 msgstr "Перемикач повноекранного режиму"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:467
+#: src/org.gnome.Ptyxis.gschema.xml.in:486
 msgid "The shortcut to toggle fullscreen"
 msgstr ""
 "Клавіатурне скорочення для вмикання або вимикання повноекранного режиму"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:472
+#: src/org.gnome.Ptyxis.gschema.xml.in:491
 msgid "Reset Terminal"
 msgstr "Скинути термінал"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:473
+#: src/org.gnome.Ptyxis.gschema.xml.in:492
 msgid "Reset the terminal state for misbehaving clients"
 msgstr ""
 "Відновити початковий стан термінала для клієнтів із нештатною поведінкою"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:478
+#: src/org.gnome.Ptyxis.gschema.xml.in:497
 msgid "Reset Terminal and Clear History"
 msgstr "Скинути термінал і спорожнити журнал"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:479
+#: src/org.gnome.Ptyxis.gschema.xml.in:498
 msgid "Reset the terminal state and clear history for misbehaving clients"
 msgstr ""
 "Відновити початковий стан термінала і спорожнити журнал для клієнтів із "
 "нештатною поведінкою"
 
 #. Translators: Refers to searching the terminal scrollback
-#: src/org.gnome.Ptyxis.gschema.xml.in:485 src/ptyxis-find-bar.ui:39
-#: src/ptyxis-preferences-window.ui:721
+#: src/org.gnome.Ptyxis.gschema.xml.in:504 src/ptyxis-find-bar.ui:39
+#: src/ptyxis-preferences-window.ui:738
 msgid "Search History"
 msgstr "Шукати у журналі"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:486
+#: src/org.gnome.Ptyxis.gschema.xml.in:505
 msgid "Shortcut to begin searching the terminal history"
 msgstr "Клавіатурне скорочення для початку пошуку у журналі термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:491 src/ptyxis-preferences-window.ui:688
+#: src/org.gnome.Ptyxis.gschema.xml.in:510 src/ptyxis-preferences-window.ui:705
 msgid "Select All"
 msgstr "Позначити все"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:492
+#: src/org.gnome.Ptyxis.gschema.xml.in:511
 msgid "Shortcut to select all the entire terminal scrollback"
-msgstr "Клавіатурне скорочення для позначення усього буфера гортання термінала"
+msgstr ""
+"Клавіатурне скорочення для позначення усього буфера гортання термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:497
+#: src/org.gnome.Ptyxis.gschema.xml.in:516
 msgid "Select None"
 msgstr "Зняти позначення"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:498
+#: src/org.gnome.Ptyxis.gschema.xml.in:517
 msgid "Shortcut to clear the terminal selection"
 msgstr "Клавіатурне скорочення для зняття позначення у терміналі"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:503
+#: src/org.gnome.Ptyxis.gschema.xml.in:522
 msgid "Popup Menu"
 msgstr "Контекстне меню"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:504
+#: src/org.gnome.Ptyxis.gschema.xml.in:523
 msgid "Shortcut to show the popup menu for the terminal"
 msgstr "Клавіатурне скорочення для показу контекстного меню термінала"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:509
+#: src/org.gnome.Ptyxis.gschema.xml.in:528
 msgid "Primary Menu"
 msgstr "Основне меню"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:510
+#: src/org.gnome.Ptyxis.gschema.xml.in:529
 msgid "Shortcut to show the primary menu for the window"
 msgstr "Клавіатурне скорочення для показу основного меню вікна"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:515
+#: src/org.gnome.Ptyxis.gschema.xml.in:534
 msgid "Tab Menu"
 msgstr "Меню вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:516
+#: src/org.gnome.Ptyxis.gschema.xml.in:535
 msgid "Shortcut to show the new tab menu"
 msgstr "Клавіатурне скорочення для показу меню нової вкладки"
 
 #. Translators: in this context, "Move" means to switch tabs
-#: src/org.gnome.Ptyxis.gschema.xml.in:522 src/ptyxis-preferences-window.ui:818
+#: src/org.gnome.Ptyxis.gschema.xml.in:541 src/ptyxis-preferences-window.ui:835
 msgid "Move to Previous Tab"
 msgstr "Перейти до попередньої вкладки"
 
 #. Translators: in this context, "Move" means to switch tabs
-#: src/org.gnome.Ptyxis.gschema.xml.in:524
+#: src/org.gnome.Ptyxis.gschema.xml.in:543
 msgid "Shortcut to move to the previous tab"
 msgstr "Клавіатурне скорочення для переходу до попередньої вкладки"
 
 #. Translators: in this context, "Move" means to switch tabs
-#: src/org.gnome.Ptyxis.gschema.xml.in:530 src/ptyxis-preferences-window.ui:824
+#: src/org.gnome.Ptyxis.gschema.xml.in:549 src/ptyxis-preferences-window.ui:841
 msgid "Move to Next Tab"
 msgstr "Перейти до наступної вкладки"
 
 #. Translators: in this context, "Move" means to switch tabs
-#: src/org.gnome.Ptyxis.gschema.xml.in:532
+#: src/org.gnome.Ptyxis.gschema.xml.in:551
 msgid "Shortcut to move to the next tab"
 msgstr "Клавіатурне скорочення для переходу до наступної вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:537 src/ptyxis-preferences-window.ui:834
+#: src/org.gnome.Ptyxis.gschema.xml.in:556 src/ptyxis-preferences-window.ui:851
 msgid "Move Tab Left"
 msgstr "Пересунути вкладку ліворуч"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:538
+#: src/org.gnome.Ptyxis.gschema.xml.in:557
 msgid "Shortcut to move the current tab to the left one position"
 msgstr ""
 "Клавіатурне скорочення для перенесення поточної вкладки на одну позицію "
 "ліворуч"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:543 src/ptyxis-preferences-window.ui:841
+#: src/org.gnome.Ptyxis.gschema.xml.in:562 src/ptyxis-preferences-window.ui:858
 msgid "Move Tab Right"
 msgstr "Пересунути вкладку праворуч"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:544
+#: src/org.gnome.Ptyxis.gschema.xml.in:563
 msgid "Shortcut to move the current tab to the right one position"
 msgstr ""
 "Клавіатурне скорочення для перенесення поточної вкладки на одну позицію "
 "праворуч"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:549 src/ptyxis-preferences-window.ui:848
+#: src/org.gnome.Ptyxis.gschema.xml.in:568 src/ptyxis-preferences-window.ui:865
 msgid "Move Tab to New Window"
 msgstr "Пересунути вкладку до нового вікна"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:550
+#: src/org.gnome.Ptyxis.gschema.xml.in:569
 msgid "Shortcut to move the current tab into a new window"
 msgstr "Клавіатурне скорочення для перенесення поточної вкладки у нове вікно"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:555 src/ptyxis-preferences-window.ui:793
+#: src/org.gnome.Ptyxis.gschema.xml.in:574 src/ptyxis-preferences-window.ui:810
 msgid "Close Tab"
 msgstr "Закрити вкладку"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:556
+#: src/org.gnome.Ptyxis.gschema.xml.in:575
 msgid "Shortcut to close the current tab"
 msgstr "Клавіатурне скорочення для закриття поточної вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:561 src/ptyxis-preferences-window.ui:800
+#: src/org.gnome.Ptyxis.gschema.xml.in:580 src/ptyxis-preferences-window.ui:817
 msgid "Close Other Tabs"
 msgstr "Закрити інші вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:562
+#: src/org.gnome.Ptyxis.gschema.xml.in:581
 msgid "Shortcut to close all tabs in the window but the current one"
 msgstr ""
 "Клавіатурне скорочення для закриття усіх вкладок у вікні, окрім поточної "
 "вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:567 src/ptyxis-preferences-window.ui:749
+#: src/org.gnome.Ptyxis.gschema.xml.in:586 src/ptyxis-preferences-window.ui:766
 msgid "Close Window"
 msgstr "Закрити вікно"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:568
+#: src/org.gnome.Ptyxis.gschema.xml.in:587
 msgid "Shortcut to close the current window"
 msgstr "Клавіатурне скорочення для закриття поточного вікна"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:573 src/ptyxis-preferences-window.ui:760
-#: src/ptyxis-terminal.ui:244 src/ptyxis-window.c:1210 src/ptyxis-window.ui:846
+#: src/org.gnome.Ptyxis.gschema.xml.in:592 src/ptyxis-preferences-window.ui:777
+#: src/ptyxis-terminal.ui:271 src/ptyxis-window.c:1398 src/ptyxis-window.ui:921
 msgid "Set Title"
 msgstr "Встановити заголовок"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:574
+#: src/org.gnome.Ptyxis.gschema.xml.in:593
 msgid "The shortcut to show set title"
 msgstr "Клавіатурне скорочення для показу вікна встановлення заголовка"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:579
+#: src/org.gnome.Ptyxis.gschema.xml.in:598
 msgid "Focus Tab 1"
 msgstr "Фокусувати вкладку 1"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:580
+#: src/org.gnome.Ptyxis.gschema.xml.in:599
 msgid "Shortcut to focus tab 1"
 msgstr "Клавіатурне скорочення для фокусування вкладки 1"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:585
+#: src/org.gnome.Ptyxis.gschema.xml.in:604
 msgid "Focus Tab 2"
 msgstr "Фокусувати вкладку 2"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:586
+#: src/org.gnome.Ptyxis.gschema.xml.in:605
 msgid "Shortcut to focus tab 2"
 msgstr "Клавіатурне скорочення для фокусування вкладки 2"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:591
+#: src/org.gnome.Ptyxis.gschema.xml.in:610
 msgid "Focus Tab 3"
 msgstr "Фокусувати вкладку 3"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:592
+#: src/org.gnome.Ptyxis.gschema.xml.in:611
 msgid "Shortcut to focus tab 3"
 msgstr "Клавіатурне скорочення для фокусування вкладки 3"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:597
+#: src/org.gnome.Ptyxis.gschema.xml.in:616
 msgid "Focus Tab 4"
 msgstr "Фокусувати вкладку 4"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:598
+#: src/org.gnome.Ptyxis.gschema.xml.in:617
 msgid "Shortcut to focus tab 4"
 msgstr "Клавіатурне скорочення для фокусування вкладки 4"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:603
+#: src/org.gnome.Ptyxis.gschema.xml.in:622
 msgid "Focus Tab 5"
 msgstr "Фокусувати вкладку 5"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:604
+#: src/org.gnome.Ptyxis.gschema.xml.in:623
 msgid "Shortcut to focus tab 5"
 msgstr "Клавіатурне скорочення для фокусування вкладки 5"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:609
+#: src/org.gnome.Ptyxis.gschema.xml.in:628
 msgid "Focus Tab 6"
 msgstr "Фокусувати вкладку 6"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:610
+#: src/org.gnome.Ptyxis.gschema.xml.in:629
 msgid "Shortcut to focus tab 6"
 msgstr "Клавіатурне скорочення для фокусування вкладки 6"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:615
+#: src/org.gnome.Ptyxis.gschema.xml.in:634
 msgid "Focus Tab 7"
 msgstr "Фокусувати вкладку 7"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:616
+#: src/org.gnome.Ptyxis.gschema.xml.in:635
 msgid "Shortcut to focus tab 7"
 msgstr "Клавіатурне скорочення для фокусування вкладки 7"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:621
+#: src/org.gnome.Ptyxis.gschema.xml.in:640
 msgid "Focus Tab 8"
 msgstr "Фокусувати вкладку 8"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:622
+#: src/org.gnome.Ptyxis.gschema.xml.in:641
 msgid "Shortcut to focus tab 8"
 msgstr "Клавіатурне скорочення для фокусування вкладки 8"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:627
+#: src/org.gnome.Ptyxis.gschema.xml.in:646
 msgid "Focus Tab 9"
 msgstr "Фокусувати вкладку 9"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:628
+#: src/org.gnome.Ptyxis.gschema.xml.in:647
 msgid "Shortcut to focus tab 9"
 msgstr "Клавіатурне скорочення для фокусування вкладки 9"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:633
+#: src/org.gnome.Ptyxis.gschema.xml.in:652
 msgid "Focus Tab 10"
 msgstr "Фокусувати вкладку 10"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:634
+#: src/org.gnome.Ptyxis.gschema.xml.in:653
 msgid "Shortcut to focus tab 10"
 msgstr "Клавіатурне скорочення для фокусування вкладки 10"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:639
-#| msgid "Focus Tab 1"
+#: src/org.gnome.Ptyxis.gschema.xml.in:658
 msgid "Focus Last Tab"
 msgstr "Фокусувати останню вкладку"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:640
-#| msgid "Shortcut to focus tab 1"
+#: src/org.gnome.Ptyxis.gschema.xml.in:659
 msgid "Shortcut to focus the last tab"
 msgstr "Клавіатурне скорочення для фокусування останньої вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:645 src/ptyxis-preferences-window.ui:807
+#: src/org.gnome.Ptyxis.gschema.xml.in:664 src/ptyxis-preferences-window.ui:824
 msgid "Undo Close Tab"
 msgstr "Скасувати закриття вкладки"
 
-#: src/org.gnome.Ptyxis.gschema.xml.in:646
+#: src/org.gnome.Ptyxis.gschema.xml.in:665
 msgid "Undo closing of last tab"
 msgstr "Скасувати закриття останньої вкладки"
 
-#: src/ptyxis-application.c:461
-msgid "--tab, --tab-with-profile, or --new-window may not be used together"
-msgstr ""
-"--tab, --tab-with-profile і --new-window не можна використовувати одночасно"
-
-#: src/ptyxis-application.c:507
-#, c-format
-msgid "Cannot parse command: %s"
-msgstr "Не вдалося обробити команду: %s"
-
-#: src/ptyxis-application.c:1140
+#: src/ptyxis-application.c:1063
 msgid "Examples:"
 msgstr "Приклади:"
 
-#: src/ptyxis-application.c:1142
+#: src/ptyxis-application.c:1066
 msgid "Show the application preferences"
 msgstr "Показати налаштування програми"
 
 #. Used for new tabs/windows/etc when specified
-#: src/ptyxis-application.c:1145
+#: src/ptyxis-application.c:1069
 msgid "Use DIR for --tab, --tab-with-profile, --new-window, or -x"
 msgstr "Використати DIR для --tab, --tab-with-profile, --new-window або -x"
 
-#: src/ptyxis-application.c:1145
+#: src/ptyxis-application.c:1069
 msgid "DIR"
 msgstr "КАТАЛОГ"
 
 #. By default, this implies a new ptyxis instance unless the options
 #. * below are provided to override that.
 #.
-#: src/ptyxis-application.c:1150
+#: src/ptyxis-application.c:1074
 msgid "Command to execute in new window"
 msgstr "Команда, яку слід виконати у новому вікні"
 
@@ -990,96 +990,110 @@ msgstr "Команда, яку слід виконати у новому вік�
 #. * short command options for these to make it easier to sniff them in early args
 #. * checking from `main.c`.
 #.
-#: src/ptyxis-application.c:1156
+#: src/ptyxis-application.c:1080
 msgid "New terminal window"
 msgstr "Нове вікно термінала"
 
-#: src/ptyxis-application.c:1157
+#: src/ptyxis-application.c:1081
 msgid "New terminal tab in active window"
 msgstr "Нова вкладка термінала в активному вікні з використанням ПРОФІЛЮ"
 
-#: src/ptyxis-application.c:1158
+#: src/ptyxis-application.c:1082
 msgid "New terminal tab in active window using the profile UUID"
 msgstr "Нова вкладка термінала в активному вікні з використанням UUID профілю"
 
-#: src/ptyxis-application.c:1158
+#: src/ptyxis-application.c:1082
 msgid "PROFILE_UUID"
 msgstr "UUID_ПРОФІЛЮ"
 
 #. Standalone (single instance mode)
-#: src/ptyxis-application.c:1161
+#: src/ptyxis-application.c:1085
 msgid "Start a new instance, ignoring existing instances"
 msgstr "Запустити новий екземпляр, ігноруючи наявні екземпляри"
 
-#: src/ptyxis-application.c:1163
+#: src/ptyxis-application.c:1087
 msgid "Set title for new tab"
 msgstr "Встановити заголовок для нової вкладки"
 
-#: src/ptyxis-application.c:1164
+#: src/ptyxis-application.c:1088
 msgid "Maximize a newly created window"
 msgstr "Максимізувати новостворене вікно"
 
-#: src/ptyxis-application.c:1165
+#: src/ptyxis-application.c:1089
 msgid "Fullscreen a newly created window"
 msgstr "Розгортати на увесь екран новостворене вікно"
 
 #. Import a custom .palette file. This works like dragging the file onto preferences
-#: src/ptyxis-application.c:1168
+#: src/ptyxis-application.c:1092
 msgid "Import a Ptyxis palette file"
 msgstr "Імпортувати файл палітри Ptyxis"
 
-#: src/ptyxis-application.c:1168
+#: src/ptyxis-application.c:1092
 msgid "FILE"
 msgstr "ФАЙЛ"
 
-#: src/ptyxis-application.c:1175
+#: src/ptyxis-application.c:1099
 msgid "Run Separate Instance"
 msgstr "Запустити окремий екземпляр"
 
-#: src/ptyxis-application.c:1179
+#: src/ptyxis-application.c:1103
 msgid "Open Preferences"
 msgstr "Відкрити налаштування"
 
-#: src/ptyxis-application.c:1183
+#: src/ptyxis-application.c:1107
 msgid "Run Custom Command in New Window"
 msgstr "Виконати нетипову команду у новому вікні"
 
-#: src/ptyxis-application.c:1188
+#: src/ptyxis-application.c:1112
 msgid "Import a custom palette"
 msgstr "Імпортувати нетипову палітру"
 
-#: src/ptyxis-application.c:1191
+#: src/ptyxis-application.c:1115
 msgid "[-- COMMAND ARGUMENTS]"
 msgstr "[-- КОМАНДА АРГУМЕНТИ]"
 
-#: src/ptyxis-application.c:1432
+#: src/ptyxis-application.c:1361
 msgid "translator-credits"
 msgstr "Юрій Чорноіван <yurchor@ukr.net>, 2024"
 
-#: src/ptyxis-close-dialog.c:109
+#: src/ptyxis-close-dialog.c:47
 msgid "_Close"
 msgstr "З_акрити"
 
-#: src/ptyxis-close-dialog.c:109
+#: src/ptyxis-close-dialog.c:47
 msgid "_Close All"
 msgstr "_Закрити все"
 
-#: src/ptyxis-close-dialog.c:111
+#: src/ptyxis-close-dialog.c:49
 msgid "Close Window?"
 msgstr "Закрити вікно?"
 
-#: src/ptyxis-close-dialog.c:112
+#: src/ptyxis-close-dialog.c:50
 msgid "Some processes are still running."
 msgstr "Усе ще запущено деякі процеси."
 
-#: src/ptyxis-close-dialog.c:116
+#: src/ptyxis-close-dialog.c:53
 msgid "_Cancel"
 msgstr "_Скасувати"
 
-#: src/ptyxis-close-dialog.c:142
+#: src/ptyxis-close-dialog.c:77
 #, c-format
 msgid "Process %d"
 msgstr "Процес %d"
+
+#: src/ptyxis-command-plan.c:123
+msgid "--tab, --tab-with-profile, or --new-window may not be used together"
+msgstr ""
+"--tab, --tab-with-profile і --new-window не можна використовувати одночасно"
+
+#: src/ptyxis-command-plan.c:138
+msgid "--preferences may not be combined with terminal options"
+msgstr "--preferences не можна поєднувати з параметрами термінала"
+
+#: src/ptyxis-command-plan.c:149
+#, c-format
+msgid "Cannot parse command: %s"
+msgstr "Не вдалося обробити команду: %s"
 
 #: src/ptyxis-custom-link-editor.ui:20
 msgid "Edit Custom Link"
@@ -1108,13 +1122,13 @@ msgstr "Формальний вираз"
 msgid "Target URL"
 msgstr "Адреса призначення"
 
-#: src/ptyxis-custom-link-row.c:131
+#: src/ptyxis-custom-link-row.c:129
 #, c-format
 msgid "Removed custom link “%s”"
 msgstr "Вилучено нетипове посилання «%s»"
 
-#: src/ptyxis-custom-link-row.c:133 src/ptyxis-profile-editor.c:186
-#: src/ptyxis-profile-row.c:106
+#: src/ptyxis-custom-link-row.c:131 src/ptyxis-profile-editor.c:184
+#: src/ptyxis-profile-row.c:104
 msgid "Undo"
 msgstr "Скасувати"
 
@@ -1129,6 +1143,19 @@ msgstr "З_мінити…"
 #: src/ptyxis-custom-link-row.ui:42 src/ptyxis-profile-row.ui:59
 msgid "_Remove"
 msgstr "Ви_лучити"
+
+#: src/ptyxis-early-options.c:114 src/ptyxis-early-options.c:181
+#, c-format
+msgid "%s requires an argument"
+msgstr "%s потребує визначення аргументу"
+
+#: src/ptyxis-early-options.c:147
+msgid "--import-palette requires a filename"
+msgstr "--import-palette потребує назви файла"
+
+#: src/ptyxis-early-options.c:164
+msgid "--execute requires a command"
+msgstr "--execute потребує команди"
 
 #: src/ptyxis-find-bar.ui:69
 msgid "Search Up"
@@ -1154,7 +1181,7 @@ msgstr "_Цілі слова"
 msgid "Use _Regular Expressions"
 msgstr "_Формальні вирази"
 
-#: src/ptyxis-find-bar.ui:128 src/ptyxis-preferences-window.ui:572
+#: src/ptyxis-find-bar.ui:128 src/ptyxis-preferences-window.ui:589
 #: src/ptyxis-profile-editor.ui:302
 msgid "Close"
 msgstr "Закрити"
@@ -1184,7 +1211,7 @@ msgstr "Стовпчик"
 #. * show the proper `tcgetpgrp()` foreground.
 #.
 #: src/ptyxis-inspector.c:177 src/ptyxis-inspector.c:197
-#: src/ptyxis-preferences-window.ui:508 src/ptyxis-profile-editor.ui:184
+#: src/ptyxis-preferences-window.ui:525 src/ptyxis-profile-editor.ui:184
 msgid "Shell"
 msgstr "Оболонка"
 
@@ -1204,81 +1231,94 @@ msgstr "Процес"
 msgid "Foreground Process"
 msgstr "Основний процес"
 
-#: src/ptyxis-inspector.ui:33
+#: src/ptyxis-inspector.ui:34
 msgid "Window Title"
 msgstr "Заголовок вікна"
 
-#: src/ptyxis-inspector.ui:45
+#: src/ptyxis-inspector.ui:47
 msgid "Current Directory"
 msgstr "Поточний каталог"
 
-#: src/ptyxis-inspector.ui:53
+#: src/ptyxis-inspector.ui:56
 msgid "Current File"
 msgstr "Поточний файл"
 
-#: src/ptyxis-inspector.ui:63
+#: src/ptyxis-inspector.ui:67
 msgid "Container"
 msgstr "Контейнер"
 
-#: src/ptyxis-inspector.ui:66
+#: src/ptyxis-inspector.ui:70
 msgid "Runtime"
 msgstr "Виконання"
 
-#: src/ptyxis-inspector.ui:74 src/ptyxis-inspector.ui:228
+#: src/ptyxis-inspector.ui:79 src/ptyxis-inspector.ui:234
 #: src/ptyxis-profile-editor.ui:36
 msgid "Name"
 msgstr "Назва"
 
-#: src/ptyxis-inspector.ui:86 src/ptyxis-preferences-window.ui:36
+#: src/ptyxis-inspector.ui:92 src/ptyxis-preferences-window.ui:37
 msgid "Appearance"
 msgstr "Вигляд"
 
-#: src/ptyxis-inspector.ui:92
+#: src/ptyxis-inspector.ui:98
 msgid "Grid Size"
 msgstr "Розмір таблиці"
 
-#: src/ptyxis-inspector.ui:105
+#: src/ptyxis-inspector.ui:111
 msgid "Colors"
 msgstr "Кольори"
 
-#: src/ptyxis-inspector.ui:225 src/ptyxis-preferences-window.ui:130
+#: src/ptyxis-inspector.ui:231 src/ptyxis-preferences-window.ui:136
 msgid "Font"
 msgstr "Шрифт"
 
-#: src/ptyxis-inspector.ui:233
+#: src/ptyxis-inspector.ui:240
 msgid "Cell Size"
 msgstr "Розмір комірки"
 
-#: src/ptyxis-inspector.ui:242
+#: src/ptyxis-inspector.ui:249
 msgid "Input"
 msgstr "Введення"
 
-#: src/ptyxis-inspector.ui:246 src/ptyxis-preferences-window.ui:246
+#: src/ptyxis-inspector.ui:253 src/ptyxis-preferences-window.ui:252
 msgid "Cursor"
 msgstr "Курсор"
 
-#: src/ptyxis-inspector.ui:249 src/ptyxis-inspector.ui:262
+#: src/ptyxis-inspector.ui:256 src/ptyxis-inspector.ui:269
 msgid "Position"
 msgstr "Позиція"
 
-#: src/ptyxis-inspector.ui:259
+#: src/ptyxis-inspector.ui:266
 msgid "Mouse"
 msgstr "Миша"
 
-#: src/ptyxis-inspector.ui:270
+#: src/ptyxis-inspector.ui:277
 msgid "Hyperlink"
 msgstr "Гіперпосилання"
 
-#: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:217
-#: src/ptyxis-window.c:1761
+#: src/ptyxis-menu-row.c:166 src/ptyxis-profile-editor.c:213
+#: src/ptyxis-window.c:2108
 msgid "My Computer"
 msgstr "Мій комп'ютер"
+
+#: src/ptyxis-palette.c:226
+#, c-format
+msgid ""
+"Error: %s already exists.\n"
+"Please remove it first.\n"
+msgstr ""
+"Помилка: %s вже існує.\n"
+"Будь ласка, спочатку вилучіть його.\n"
+
+#: src/ptyxis-palette.c:228
+msgid "Error"
+msgstr "Помилка"
 
 #: src/ptyxis-palette-preview.ui:32
 msgid "The quick brown fox jumps over the lazy dog"
 msgstr "Тест українських та English символів"
 
-#: src/ptyxis-preferences-window.c:277
+#: src/ptyxis-preferences-window.c:264
 msgid "Select Font"
 msgstr "Виберіть шрифт"
 
@@ -1286,7 +1326,7 @@ msgstr "Виберіть шрифт"
 msgid "Show Fewer Palettes"
 msgstr "Показувати менше палітр"
 
-#: src/ptyxis-preferences-window.c:357 src/ptyxis-preferences-window.ui:46
+#: src/ptyxis-preferences-window.c:357 src/ptyxis-preferences-window.ui:47
 msgid "Show All Palettes"
 msgstr "Показати усі палітри"
 
@@ -1294,397 +1334,405 @@ msgstr "Показати усі палітри"
 msgid "Add Profile"
 msgstr "Додати профіль"
 
-#: src/ptyxis-preferences-window.c:484 src/ptyxis-profile-editor.c:270
+#: src/ptyxis-preferences-window.c:484 src/ptyxis-profile-editor.c:266
 msgid "Add Link"
 msgstr "Додати посилання"
 
-#: src/ptyxis-preferences-window.ui:72 src/ptyxis-profile-editor.ui:74
-msgid "Transparency"
-msgstr "Прозорість"
-
 #: src/ptyxis-preferences-window.ui:73 src/ptyxis-profile-editor.ui:75
-msgid "Reduces the opacity of the background window"
-msgstr "Зменшує непрозорість фонового вікна"
+#| msgid "Reduces the opacity of the background window"
+msgid "Sets the opacity of the background window"
+msgstr "Встановлює непрозорість фонового вікна"
 
-#: src/ptyxis-preferences-window.ui:134
+#: src/ptyxis-preferences-window.ui:129
+msgid "Blurs what is visible behind transparent windows"
+msgstr "Розмиває те, що видно за прозорими вікнами"
+
+#: src/ptyxis-preferences-window.ui:140
 msgid "Use System _Font"
 msgstr "Загальносистемний _шрифт"
 
-#: src/ptyxis-preferences-window.ui:146
+#: src/ptyxis-preferences-window.ui:152
 msgid "Custom Font"
 msgstr "Нетиповий шрифт"
 
-#: src/ptyxis-preferences-window.ui:207
+#: src/ptyxis-preferences-window.ui:213
 msgid "Blinking Text"
 msgstr "Текст, що блимає"
 
-#: src/ptyxis-preferences-window.ui:216 src/ptyxis-preferences-window.ui:440
-#: src/ptyxis-preferences-window.ui:529 src/ptyxis-profile-editor.ui:230
+#: src/ptyxis-preferences-window.ui:222 src/ptyxis-preferences-window.ui:457
+#: src/ptyxis-preferences-window.ui:546 src/ptyxis-profile-editor.ui:230
 #: src/ptyxis-profile-editor.ui:259
 msgid "Never"
 msgstr "Ніколи"
 
-#: src/ptyxis-preferences-window.ui:222
+#: src/ptyxis-preferences-window.ui:228
 msgid "Focused"
 msgstr "Фокусоване"
 
-#: src/ptyxis-preferences-window.ui:228
+#: src/ptyxis-preferences-window.ui:234
 msgid "Unfocused"
 msgstr "Не сфокусовано"
 
-#: src/ptyxis-preferences-window.ui:234 src/ptyxis-preferences-window.ui:452
-#: src/ptyxis-preferences-window.ui:541 src/ptyxis-profile-editor.ui:236
+#: src/ptyxis-preferences-window.ui:240 src/ptyxis-preferences-window.ui:469
+#: src/ptyxis-preferences-window.ui:558 src/ptyxis-profile-editor.ui:236
 #: src/ptyxis-profile-editor.ui:271
 msgid "Always"
 msgstr "Завжди"
 
-#: src/ptyxis-preferences-window.ui:258
+#: src/ptyxis-preferences-window.ui:264
 msgid "Block"
 msgstr "Блок"
 
-#: src/ptyxis-preferences-window.ui:264
+#: src/ptyxis-preferences-window.ui:270
 msgid "I-Beam"
 msgstr "I-подібний"
 
-#: src/ptyxis-preferences-window.ui:270
+#: src/ptyxis-preferences-window.ui:276
 msgid "Underline"
 msgstr "Підкреслення"
 
-#: src/ptyxis-preferences-window.ui:280
+#: src/ptyxis-preferences-window.ui:286
 msgid "Cursor Blinking"
 msgstr "Блимання курсора"
 
-#: src/ptyxis-preferences-window.ui:289 src/ptyxis-preferences-window.ui:446
+#: src/ptyxis-preferences-window.ui:295 src/ptyxis-preferences-window.ui:463
 msgid "Follow System"
 msgstr "Використовувати системний"
 
-#: src/ptyxis-preferences-window.ui:295
+#: src/ptyxis-preferences-window.ui:301
 msgid "Enabled"
 msgstr "Увімкнено"
 
-#: src/ptyxis-preferences-window.ui:301
+#: src/ptyxis-preferences-window.ui:307
 msgid "Disabled"
 msgstr "Вимкнено"
 
-#: src/ptyxis-preferences-window.ui:315
+#: src/ptyxis-preferences-window.ui:321
 msgid "Behavior"
 msgstr "Поведінка"
 
-#: src/ptyxis-preferences-window.ui:319
+#: src/ptyxis-preferences-window.ui:325
 msgid "Interface"
 msgstr "Інтерфейс"
 
-#: src/ptyxis-preferences-window.ui:331
+#: src/ptyxis-preferences-window.ui:337
 msgid "Next"
 msgstr "Далі"
 
-#: src/ptyxis-preferences-window.ui:337
+#: src/ptyxis-preferences-window.ui:343
 msgid "Last"
 msgstr "Останній"
 
-#: src/ptyxis-preferences-window.ui:352
+#: src/ptyxis-preferences-window.ui:358
 msgid "Attempt to restore previous tabs when Ptyxis starts"
 msgstr "Спробувати відновити попередні вкладки при запуску Ptyxis"
 
-#: src/ptyxis-preferences-window.ui:358
+#: src/ptyxis-preferences-window.ui:364
 msgid "Restore the previous window size when creating a new window"
 msgstr "Відновлювати попередній розмір вікна при створенні нового вікна"
 
-#: src/ptyxis-preferences-window.ui:368
+#: src/ptyxis-preferences-window.ui:374
 msgid "Columns"
 msgstr "Стовпчики"
 
-#: src/ptyxis-preferences-window.ui:382
+#: src/ptyxis-preferences-window.ui:388
 msgid "Rows"
 msgstr "Рядки"
 
-#: src/ptyxis-preferences-window.ui:400
+#: src/ptyxis-preferences-window.ui:406
 msgid "Accessibility"
 msgstr "Доступність"
 
-#: src/ptyxis-preferences-window.ui:403
+#: src/ptyxis-preferences-window.ui:409
 msgid "Allow Screen Readers"
 msgstr "Дозволити засоби читання з екрана"
 
-#: src/ptyxis-preferences-window.ui:404
+#: src/ptyxis-preferences-window.ui:410
 msgid ""
 "Permit screen readers such as Orca to read terminal content and typed text"
 msgstr ""
 "Дозволити засобам читання з екрана, зокрема Orca, читати дані з термінала та "
 "введений текст"
 
-#: src/ptyxis-preferences-window.ui:411
+#: src/ptyxis-preferences-window.ui:417
 msgid "Bell"
 msgstr "Дзвінок"
 
-#: src/ptyxis-preferences-window.ui:415
+#: src/ptyxis-preferences-window.ui:421
 msgid "Emit an audible bell when requested by active tab"
 msgstr "Видати звуковий дзвінок при запиті від активної вкладки"
 
-#: src/ptyxis-preferences-window.ui:420
+#: src/ptyxis-preferences-window.ui:426
 msgid "Visual Bell"
 msgstr "Видимий дзвінок"
 
-#: src/ptyxis-preferences-window.ui:421
+#: src/ptyxis-preferences-window.ui:427
 msgid "Emit a visual bell when requested by active tab"
 msgstr "Видати візуальний сигнал при запиті від активної вкладки"
 
-#: src/ptyxis-preferences-window.ui:428 src/ptyxis-profile-editor.ui:314
+#: src/ptyxis-preferences-window.ui:434 src/ptyxis-title-dialog.ui:36
+msgid "Title"
+msgstr "Заголовок"
+
+#: src/ptyxis-preferences-window.ui:438
+msgid "Do not show running command in tab title"
+msgstr "Не показувати запущену команду у заголовку вкладки"
+
+#: src/ptyxis-preferences-window.ui:445 src/ptyxis-profile-editor.ui:314
 msgid "Scrolling"
 msgstr "Гортання"
 
-#: src/ptyxis-preferences-window.ui:431
+#: src/ptyxis-preferences-window.ui:448
 msgid "Use Scrollbars"
 msgstr "Використовувати смужки гортання"
 
-#: src/ptyxis-preferences-window.ui:467 src/ptyxis-profile-editor.ui:318
+#: src/ptyxis-preferences-window.ui:484 src/ptyxis-profile-editor.ui:318
 msgid "Scroll to the bottom upon input keystroke"
 msgstr "Гортати до кінця при натискання клавіші користувачем"
 
-#: src/ptyxis-preferences-window.ui:473 src/ptyxis-profile-editor.ui:324
+#: src/ptyxis-preferences-window.ui:490 src/ptyxis-profile-editor.ui:324
 msgid "Scroll to the bottom when new content is available"
 msgstr "Гортати до кінця, якщо з'являться нові дані"
 
-#: src/ptyxis-preferences-window.ui:483 src/ptyxis-profile-editor.ui:334
+#: src/ptyxis-preferences-window.ui:500 src/ptyxis-profile-editor.ui:334
 msgid "Restrict the number of lines saved for scrollback"
 msgstr "Обмежити кількість рядків, які зберігатимуться у буфері гортання"
 
-#: src/ptyxis-preferences-window.ui:492 src/ptyxis-profile-editor.ui:343
+#: src/ptyxis-preferences-window.ui:509 src/ptyxis-profile-editor.ui:343
 msgid "The number of lines to keep for scrollback"
 msgstr "Кількість рядків у буфері гортання"
 
-#: src/ptyxis-preferences-window.ui:511 src/ptyxis-profile-editor.ui:202
+#: src/ptyxis-preferences-window.ui:528 src/ptyxis-profile-editor.ui:202
 msgid "Use Login Shell"
 msgstr "Використовувати оболонку входу"
 
-#: src/ptyxis-preferences-window.ui:520 src/ptyxis-profile-editor.ui:250
+#: src/ptyxis-preferences-window.ui:537 src/ptyxis-profile-editor.ui:250
 msgid "Preserve Working Directory"
 msgstr "Зберігати робочий каталог"
 
-#: src/ptyxis-preferences-window.ui:535 src/ptyxis-profile-editor.ui:265
+#: src/ptyxis-preferences-window.ui:552 src/ptyxis-profile-editor.ui:265
 msgid "Safe"
 msgstr "Безпечний"
 
-#: src/ptyxis-preferences-window.ui:560 src/ptyxis-profile-editor.ui:290
+#: src/ptyxis-preferences-window.ui:577 src/ptyxis-profile-editor.ui:290
 msgid "No Action"
 msgstr "Жодних дій"
 
-#: src/ptyxis-preferences-window.ui:566 src/ptyxis-profile-editor.ui:296
+#: src/ptyxis-preferences-window.ui:583 src/ptyxis-profile-editor.ui:296
 msgid "Restart"
 msgstr "Перезапустити"
 
-#: src/ptyxis-preferences-window.ui:584 src/ptyxis-profile-editor.ui:359
+#: src/ptyxis-preferences-window.ui:601 src/ptyxis-profile-editor.ui:359
 msgid "Compatibility"
 msgstr "Сумісність"
 
-#: src/ptyxis-preferences-window.ui:587 src/ptyxis-profile-editor.ui:362
+#: src/ptyxis-preferences-window.ui:604 src/ptyxis-profile-editor.ui:362
 msgid "Backspace Key"
 msgstr "Клавіша Backspace"
 
-#: src/ptyxis-preferences-window.ui:588 src/ptyxis-profile-editor.ui:363
+#: src/ptyxis-preferences-window.ui:605 src/ptyxis-profile-editor.ui:363
 msgid "Sequence to send for Backspace key"
 msgstr "Надіслана послідовність для клавіші Backspace"
 
-#: src/ptyxis-preferences-window.ui:597 src/ptyxis-profile-editor.ui:372
+#: src/ptyxis-preferences-window.ui:614 src/ptyxis-profile-editor.ui:372
 msgid "Delete Key"
 msgstr "Клавіша Delete"
 
-#: src/ptyxis-preferences-window.ui:598 src/ptyxis-profile-editor.ui:373
+#: src/ptyxis-preferences-window.ui:615 src/ptyxis-profile-editor.ui:373
 msgid "Sequence to send for Delete key"
 msgstr "Надіслана послідовність для клавіші Delete"
 
-#: src/ptyxis-preferences-window.ui:607 src/ptyxis-profile-editor.ui:382
+#: src/ptyxis-preferences-window.ui:624 src/ptyxis-profile-editor.ui:382
 msgid "Ambiguous-width Characters"
 msgstr "Символи неоднозначної ширини"
 
-#: src/ptyxis-preferences-window.ui:616 src/ptyxis-profile-editor.ui:391
+#: src/ptyxis-preferences-window.ui:633 src/ptyxis-profile-editor.ui:391
 msgid "Narrow"
 msgstr "Вузький"
 
-#: src/ptyxis-preferences-window.ui:622 src/ptyxis-profile-editor.ui:397
+#: src/ptyxis-preferences-window.ui:639 src/ptyxis-profile-editor.ui:397
 msgid "Wide"
 msgstr "Широкий"
 
-#: src/ptyxis-preferences-window.ui:655
+#: src/ptyxis-preferences-window.ui:672
 msgid "Set as Default Terminal"
 msgstr "Зробити типовим терміналом"
 
-#: src/ptyxis-preferences-window.ui:665
+#: src/ptyxis-preferences-window.ui:682
 msgid "Shortcuts"
 msgstr "Скорочення"
 
-#: src/ptyxis-preferences-window.ui:694
+#: src/ptyxis-preferences-window.ui:711
 msgid "Clear Selection"
 msgstr "Зняти позначення"
 
-#: src/ptyxis-preferences-window.ui:704 src/ptyxis-shortcut-accel-dialog.ui:48
-#: src/ptyxis-terminal.ui:230
+#: src/ptyxis-preferences-window.ui:721 src/ptyxis-shortcut-accel-dialog.ui:48
+#: src/ptyxis-terminal.ui:257
 msgid "Reset"
 msgstr "Скинути"
 
-#: src/ptyxis-preferences-window.ui:710 src/ptyxis-terminal.ui:236
+#: src/ptyxis-preferences-window.ui:727 src/ptyxis-terminal.ui:263
 msgid "Reset and Clear"
 msgstr "Скинути та очистити"
 
-#: src/ptyxis-preferences-window.ui:731
+#: src/ptyxis-preferences-window.ui:748
 msgid "Show Context Menu"
 msgstr "Показати контекстне меню"
 
-#: src/ptyxis-preferences-window.ui:739
+#: src/ptyxis-preferences-window.ui:756
 msgid "Windows"
 msgstr "Вікна"
 
-#: src/ptyxis-preferences-window.ui:743
+#: src/ptyxis-preferences-window.ui:760
 msgid "Open a new tab in a new window"
 msgstr "Відкрити нову вкладку у новому вікні"
 
-#: src/ptyxis-preferences-window.ui:750
+#: src/ptyxis-preferences-window.ui:767
 msgid "Close the current window"
 msgstr "Закрити поточне вікно"
 
-#: src/ptyxis-preferences-window.ui:768
+#: src/ptyxis-preferences-window.ui:785
 msgid "Tabs"
 msgstr "Вкладки"
 
-#: src/ptyxis-preferences-window.ui:772
+#: src/ptyxis-preferences-window.ui:789
 msgid "Open a new tab in the current window"
 msgstr "Відкрити нову вкладку у поточному вікні"
 
-#: src/ptyxis-preferences-window.ui:782
+#: src/ptyxis-preferences-window.ui:799
 msgid "View Tab Overview"
 msgstr "Огляд вкладок перегляду"
 
-#: src/ptyxis-preferences-window.ui:783
+#: src/ptyxis-preferences-window.ui:800
 msgid "Show an overview of all tabs within the window"
 msgstr "Показати огляд усіх вкладок у вікні"
 
-#: src/ptyxis-preferences-window.ui:794
+#: src/ptyxis-preferences-window.ui:811
 msgid "Close the current tab"
 msgstr "Закрити поточну вкладку"
 
-#: src/ptyxis-preferences-window.ui:801
+#: src/ptyxis-preferences-window.ui:818
 msgid "Close all tabs except the active tab"
 msgstr "Закрити усі вкладки, окрім активної"
 
-#: src/ptyxis-preferences-window.ui:808
+#: src/ptyxis-preferences-window.ui:825
 msgid "Undo closing the last tab"
 msgstr "Скасувати закриття останньої вкладки"
 
-#: src/ptyxis-preferences-window.ui:835
+#: src/ptyxis-preferences-window.ui:852
 msgid "Move the tab one position to the left"
 msgstr "Пересунути вкладку на одну позицію ліворуч"
 
-#: src/ptyxis-preferences-window.ui:842
+#: src/ptyxis-preferences-window.ui:859
 msgid "Move the tab one position to the right"
 msgstr "Пересунути вкладку на одну позицію праворуч"
 
-#: src/ptyxis-preferences-window.ui:849
+#: src/ptyxis-preferences-window.ui:866
 msgid "Detach the current tab and move it to a new window"
 msgstr "Від'єднати поточну вкладку і перенести її до нового вікна"
 
-#: src/ptyxis-preferences-window.ui:859
+#: src/ptyxis-preferences-window.ui:876
 msgid "Switch to Tab 1"
 msgstr "Перемкнутися на вкладку 1"
 
-#: src/ptyxis-preferences-window.ui:865
+#: src/ptyxis-preferences-window.ui:882
 msgid "Switch to Tab 2"
 msgstr "Перемкнутися на вкладку 2"
 
-#: src/ptyxis-preferences-window.ui:871
+#: src/ptyxis-preferences-window.ui:888
 msgid "Switch to Tab 3"
 msgstr "Перемкнутися на вкладку 3"
 
-#: src/ptyxis-preferences-window.ui:877
+#: src/ptyxis-preferences-window.ui:894
 msgid "Switch to Tab 4"
 msgstr "Перемкнутися на вкладку 4"
 
-#: src/ptyxis-preferences-window.ui:883
+#: src/ptyxis-preferences-window.ui:900
 msgid "Switch to Tab 5"
 msgstr "Перемкнутися на вкладку 5"
 
-#: src/ptyxis-preferences-window.ui:889
+#: src/ptyxis-preferences-window.ui:906
 msgid "Switch to Tab 6"
 msgstr "Перемкнутися на вкладку 6"
 
-#: src/ptyxis-preferences-window.ui:895
+#: src/ptyxis-preferences-window.ui:912
 msgid "Switch to Tab 7"
 msgstr "Перемкнутися на вкладку 7"
 
-#: src/ptyxis-preferences-window.ui:901
+#: src/ptyxis-preferences-window.ui:918
 msgid "Switch to Tab 8"
 msgstr "Перемкнутися на вкладку 8"
 
-#: src/ptyxis-preferences-window.ui:907
+#: src/ptyxis-preferences-window.ui:924
 msgid "Switch to Tab 9"
 msgstr "Перемкнутися на вкладку 9"
 
-#: src/ptyxis-preferences-window.ui:913
+#: src/ptyxis-preferences-window.ui:930
 msgid "Switch to Tab 10"
 msgstr "Перемкнутися на вкладку 10"
 
-#: src/ptyxis-preferences-window.ui:919
-#| msgid "Switch to Tab 1"
+#: src/ptyxis-preferences-window.ui:936
 msgid "Switch to Last Tab"
 msgstr "Перемкнутися на останню вкладку"
 
-#: src/ptyxis-preferences-window.ui:927
+#: src/ptyxis-preferences-window.ui:944
 msgid "Zoom"
 msgstr "Масштаб"
 
-#: src/ptyxis-preferences-window.ui:950
+#: src/ptyxis-preferences-window.ui:967
 msgid "Application"
 msgstr "Програма"
 
-#: src/ptyxis-preferences-window.ui:954
+#: src/ptyxis-preferences-window.ui:971
 msgid "Toggle in and out of fullscreen"
 msgstr "Увімкнути чи вимкнути повноекранний режим"
 
-#: src/ptyxis-preferences-window.ui:964
+#: src/ptyxis-preferences-window.ui:981
 msgid "Show Primary Menu"
 msgstr "Показати панель меню"
 
-#: src/ptyxis-preferences-window.ui:965
+#: src/ptyxis-preferences-window.ui:982
 msgid "Displays the primary menu for the terminal window"
 msgstr "Показує основне меню для вікна термінала"
 
-#: src/ptyxis-preferences-window.ui:971
+#: src/ptyxis-preferences-window.ui:988
 msgid "Show New Tab Menu"
 msgstr "Показати меню нової вкладки"
 
-#: src/ptyxis-preferences-window.ui:972
+#: src/ptyxis-preferences-window.ui:989
 msgid "Displays the new tab menu for the terminal window"
 msgstr "Показує меню нової вкладки для вікна термінала"
 
-#: src/ptyxis-preferences-window.ui:979
+#: src/ptyxis-preferences-window.ui:996
 msgid "Show this preferences window"
 msgstr "Показати це вікно налаштувань"
 
-#: src/ptyxis-preferences-window.ui:986
+#: src/ptyxis-preferences-window.ui:1003
 msgid "Show the keyboard shortcuts configuration"
 msgstr "Показати налаштування клавіатурних скорочень"
 
-#: src/ptyxis-preferences-window.ui:996 src/ptyxis-preferences-window.ui:1000
-#: src/ptyxis-window.c:1735 src/ptyxis-window.c:1897
+#: src/ptyxis-preferences-window.ui:1013 src/ptyxis-preferences-window.ui:1017
+#: src/ptyxis-window.c:2082 src/ptyxis-window.c:2244
 msgid "Profiles"
 msgstr "Профілі"
 
-#: src/ptyxis-preferences-window.ui:1019 src/ptyxis-profile-editor.ui:442
+#: src/ptyxis-preferences-window.ui:1036 src/ptyxis-profile-editor.ui:442
 msgid "Automatic"
 msgstr "Автоматично"
 
-#: src/ptyxis-preferences-window.ui:1025 src/ptyxis-profile-editor.ui:448
+#: src/ptyxis-preferences-window.ui:1042 src/ptyxis-profile-editor.ui:448
 msgid "Control-H"
 msgstr "Ctrl-H"
 
-#: src/ptyxis-preferences-window.ui:1031 src/ptyxis-profile-editor.ui:454
+#: src/ptyxis-preferences-window.ui:1048 src/ptyxis-profile-editor.ui:454
 msgid "ASCII DEL"
 msgstr "ASCII DEL"
 
-#: src/ptyxis-preferences-window.ui:1037 src/ptyxis-profile-editor.ui:460
+#: src/ptyxis-preferences-window.ui:1054 src/ptyxis-profile-editor.ui:460
 msgid "Escape Sequence"
 msgstr "Послідовність Escape"
 
-#: src/ptyxis-preferences-window.ui:1043 src/ptyxis-profile-editor.ui:466
+#: src/ptyxis-preferences-window.ui:1060 src/ptyxis-profile-editor.ui:466
 msgid "TTY Erase"
 msgstr "Вилучення TTY"
 
@@ -1692,7 +1740,7 @@ msgstr "Вилучення TTY"
 msgid "Untitled Profile"
 msgstr "Профіль без назви"
 
-#: src/ptyxis-profile-dialog.ui:29 src/ptyxis-terminal.ui:249
+#: src/ptyxis-profile-dialog.ui:29 src/ptyxis-terminal.ui:276
 msgid "Change Profile"
 msgstr "Змінити профіль"
 
@@ -1704,17 +1752,17 @@ msgstr "Профіль"
 msgid "Select a profile to apply to this terminal"
 msgstr "Виберіть профіль, який слід застосувати до цього термінала"
 
-#: src/ptyxis-profile-editor.c:155 src/ptyxis-terminal.c:440
-#: src/ptyxis-terminal.c:472
+#: src/ptyxis-profile-editor.c:155 src/ptyxis-terminal.c:482
+#: src/ptyxis-terminal.c:537
 msgid "Copied to clipboard"
 msgstr "Скопійовано до буфера обміну"
 
-#: src/ptyxis-profile-editor.c:184 src/ptyxis-profile-row.c:104
+#: src/ptyxis-profile-editor.c:182 src/ptyxis-profile-row.c:102
 #, c-format
 msgid "Removed profile “%s”"
 msgstr "Вилучено профіль «%s»"
 
-#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:504 src/ptyxis-tab.c:561
+#: src/ptyxis-profile-editor.ui:22 src/ptyxis-tab.c:548 src/ptyxis-tab.c:598
 msgid "Edit Profile"
 msgstr "Змінити профіль"
 
@@ -1794,16 +1842,16 @@ msgstr "Встановити скорочення"
 msgid "disabled"
 msgstr "вимкнено"
 
-#: src/ptyxis-tab.c:355
+#: src/ptyxis-tab.c:347
 msgid "A foreground process is running"
 msgstr "Запущено основний процес"
 
-#: src/ptyxis-tab.c:412
+#: src/ptyxis-tab.c:396
 #, c-format
 msgid "Process Exited from Signal %d"
 msgstr "Процес завершив роботу від сигналу %d"
 
-#: src/ptyxis-tab.c:415 src/ptyxis-tab.c:438
+#: src/ptyxis-tab.c:399 src/ptyxis-tab.c:425
 msgid "_Restart"
 msgstr "_Перезапустити"
 
@@ -1811,96 +1859,96 @@ msgstr "_Перезапустити"
 #. * display it again if the tab is removed from the parking lot and
 #. * restored into the window.
 #.
-#: src/ptyxis-tab.c:437
+#: src/ptyxis-tab.c:424
 msgid "Process Exited"
 msgstr "Процес завершився"
 
-#: src/ptyxis-tab.c:503
+#: src/ptyxis-tab.c:506
+msgid "Failed to create pseudo terminal device"
+msgstr "Не вдалося створити пристрій псевдотермінала"
+
+#: src/ptyxis-tab.c:547
 msgid "Failed to launch terminal"
 msgstr "Не вдалося запустити термінал"
 
-#: src/ptyxis-tab.c:559
+#: src/ptyxis-tab.c:594
 #, c-format
 msgid "Cannot locate container “%s”"
 msgstr "Не вдалося знайти контейнер «%s»"
 
-#: src/ptyxis-tab.c:583
-msgid "Failed to create pseudo terminal device"
-msgstr "Не вдалося створити пристрій псевдотермінала"
-
-#: src/ptyxis-tab.c:1650
+#: src/ptyxis-tab.c:1704
 msgid "Exited"
 msgstr "Вийшов"
 
-#: src/ptyxis-tab.c:1652
+#: src/ptyxis-tab.c:1706
 msgid "Failed"
 msgstr "Помилка"
 
-#: src/ptyxis-tab.c:2237
+#: src/ptyxis-tab.c:2298
 msgid "Failed to open link"
 msgstr "Не вдалося відкрити посилання"
 
-#: src/ptyxis-tab-notify.h:93
+#: src/ptyxis-tab-notify.h:97
 msgid "Command completed"
 msgstr "Виконання команди завершено"
 
-#: src/ptyxis-terminal.ui:169
+#: src/ptyxis-terminal.ui:196
 msgid "_Open Link"
 msgstr "_Відкрити посилання"
 
-#: src/ptyxis-terminal.ui:174
+#: src/ptyxis-terminal.ui:201
 msgid "_Copy Link"
 msgstr "_Копіювати посилання"
 
-#: src/ptyxis-terminal.ui:182
+#: src/ptyxis-terminal.ui:209
 msgid "Search…"
 msgstr "Шукати…"
 
-#: src/ptyxis-terminal.ui:189
+#: src/ptyxis-terminal.ui:216
 msgid "_Copy"
 msgstr "_Копіювати"
 
-#: src/ptyxis-terminal.ui:190
+#: src/ptyxis-terminal.ui:217
 msgid "Copy selection from terminal to clipboard"
 msgstr "Копіювати позначений текст з термінала до буфера"
 
-#: src/ptyxis-terminal.ui:194
+#: src/ptyxis-terminal.ui:221
 msgid "Copy as _HTML"
 msgstr "Копіювати як _HTML"
 
-#: src/ptyxis-terminal.ui:195
+#: src/ptyxis-terminal.ui:222
 msgid "Copy selection from terminal to clipboard with HTML formatting"
 msgstr "Копіювати позначений текст з термінала до буфера з форматуванням HTML"
 
-#: src/ptyxis-terminal.ui:201
+#: src/ptyxis-terminal.ui:228
 msgid "_Paste"
 msgstr "Вст_авити"
 
-#: src/ptyxis-terminal.ui:202
+#: src/ptyxis-terminal.ui:229
 msgid "Paste from clipboard into the terminal"
 msgstr "Вставити з буфера обміну даними до термінала"
 
-#: src/ptyxis-terminal.ui:209
+#: src/ptyxis-terminal.ui:236
 msgid "Select _All"
 msgstr "Позначити _все"
 
-#: src/ptyxis-terminal.ui:210
+#: src/ptyxis-terminal.ui:237
 msgid "Selection all text from terminal including scrollback"
 msgstr "Позначити увесь текст у терміналі, разом із буфером гортання"
 
-#: src/ptyxis-terminal.ui:216
+#: src/ptyxis-terminal.ui:243
 msgid "Select _None"
 msgstr "С_касувати позначення"
 
-#: src/ptyxis-terminal.ui:223
+#: src/ptyxis-terminal.ui:250
 msgid "Read-Only"
 msgstr "Лише читання"
 
-#: src/ptyxis-terminal.ui:257 src/ptyxis-window.ui:409 src/ptyxis-window.ui:791
+#: src/ptyxis-terminal.ui:284 src/ptyxis-window.ui:439 src/ptyxis-window.ui:866
 msgid "Leave Fullscreen"
 msgstr "Вийти з повноекранного режиму"
 
-#: src/ptyxis-terminal.ui:263
+#: src/ptyxis-terminal.ui:290
 msgid "_Inspect Terminal"
 msgstr "_Інспектувати термінал"
 
@@ -1928,10 +1976,6 @@ msgstr "Темний стиль"
 msgid "Dark style"
 msgstr "Темний стиль"
 
-#: src/ptyxis-title-dialog.ui:36
-msgid "Title"
-msgstr "Заголовок"
-
 #: src/ptyxis-title-dialog.ui:42
 msgid "Include Process Title"
 msgstr "Включити заголовок процесу"
@@ -1941,101 +1985,107 @@ msgid "Append title from Shell application"
 msgstr "Дописати заголовок з програми оболонки"
 
 #. translators: Builder Terminal means this is a terminal bundled with GNOME Builder
-#: src/ptyxis-util.c:316
+#: src/ptyxis-util.c:326
 msgid "Builder Terminal"
 msgstr "Термінал «Будівника»"
 
-#: src/ptyxis-util.c:320
+#: src/ptyxis-util.c:330
 msgid "Ptyxis"
 msgstr "Ptyxis"
 
-#: src/ptyxis-window.c:1518
+#: src/ptyxis-window.c:1748
 msgid "Zoom in"
 msgstr "Збільшити"
 
-#: src/ptyxis-window.c:1533
+#: src/ptyxis-window.c:1763
 msgid "Zoom out"
 msgstr "Зменшити"
 
-#: src/ptyxis-window.c:1729 src/ptyxis-window.c:1901
+#: src/ptyxis-window.c:2076 src/ptyxis-window.c:2248
 msgid "Containers"
 msgstr "Контейнери"
 
-#: src/ptyxis-window.ui:424
-msgid "New Terminal"
-msgstr "Новий термінал"
-
-#: src/ptyxis-window.ui:437
-msgid "Show Profiles and Containers"
-msgstr "Показати профілі і контейнери"
-
-#: src/ptyxis-window.ui:457
-msgid "Filter…"
-msgstr "Фільтрувати…"
-
-#: src/ptyxis-window.ui:610
-msgid "No Matching Results"
-msgstr "Нічого не знайдено"
-
-#: src/ptyxis-window.ui:652
+#: src/ptyxis-window.ui:415 src/ptyxis-window.ui:689 src/ptyxis-window.ui:744
 msgid "Main Menu"
 msgstr "Головне меню"
 
-#: src/ptyxis-window.ui:660 src/ptyxis-window.ui:777
+#: src/ptyxis-window.ui:454 src/ptyxis-window.ui:723
+msgid "New Terminal"
+msgstr "Новий термінал"
+
+#: src/ptyxis-window.ui:467 src/ptyxis-window.ui:731
+msgid "Show Profiles and Containers"
+msgstr "Показати профілі і контейнери"
+
+#: src/ptyxis-window.ui:490
+msgid "Filter…"
+msgstr "Фільтрувати…"
+
+#: src/ptyxis-window.ui:645
+msgid "No Matching Results"
+msgstr "Нічого не знайдено"
+
+#: src/ptyxis-window.ui:697 src/ptyxis-window.ui:852
 msgid "Show Open Tabs"
 msgstr "Показати відкриті вкладки"
 
-#: src/ptyxis-window.ui:761
+#: src/ptyxis-window.ui:836
 msgid "New _Tab"
 msgstr "Нова _вкладка"
 
-#: src/ptyxis-window.ui:768
+#: src/ptyxis-window.ui:843
 msgid "New _Window"
 msgstr "Створити _вікно"
 
-#: src/ptyxis-window.ui:785
+#: src/ptyxis-window.ui:860
 msgid "Fullscreen"
 msgstr "На весь екран"
 
-#: src/ptyxis-window.ui:799
+#: src/ptyxis-window.ui:874
 msgid "_Preferences"
 msgstr "_Налаштування"
 
-#: src/ptyxis-window.ui:804
+#: src/ptyxis-window.ui:879
 msgid "_Keyboard Shortcuts"
 msgstr "_Клавіатурні скорочення"
 
-#: src/ptyxis-window.ui:808
+#: src/ptyxis-window.ui:883
 msgid "_About"
 msgstr "_Про програму"
 
-#: src/ptyxis-window.ui:817
+#: src/ptyxis-window.ui:892
 msgid "Move _Left"
 msgstr "Пересунути _ліворуч"
 
-#: src/ptyxis-window.ui:822
+#: src/ptyxis-window.ui:897
 msgid "Move _Right"
 msgstr "Пересунути _праворуч"
 
-#: src/ptyxis-window.ui:827
+#: src/ptyxis-window.ui:902
 msgid "Move to New _Window"
 msgstr "Перенести у нове _вікно"
 
-#: src/ptyxis-window.ui:833
+#: src/ptyxis-window.ui:908
 msgid "_Pin Tab"
 msgstr "При_шпилити вкладку"
 
-#: src/ptyxis-window.ui:838
+#: src/ptyxis-window.ui:913
 msgid "Un_pin Tab"
 msgstr "Від_шпилити вкладку"
 
-#: src/ptyxis-window.ui:853
+#: src/ptyxis-window.ui:928
 msgid "Close _Other Tabs"
 msgstr "Закрити _інші вкладки"
 
-#: src/ptyxis-window.ui:858
+#: src/ptyxis-window.ui:933
 msgid "_Close Tab"
 msgstr "_Закрити вкладку"
+
+#~ msgid "Transparency"
+#~ msgstr "Прозорість"
+
+#~ msgid "Christian Hergert"
+#~ msgstr "Christian Hergert"
 
 #~ msgid "Unknown Container"
 #~ msgstr "Невідомий контейнер"

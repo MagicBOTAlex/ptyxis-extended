@@ -2,7 +2,7 @@
  * ptyxis-fullscreen-box.c
  *
  * Copyright © 2021 Purism SPC
- * Copyright © 2025 Christian Hergert <chergert@redhat.com>
+ * Copyright © 2025 Christian Hergert <christian@sourceandstack.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -397,7 +397,7 @@ ptyxis_fullscreen_box_init (PtyxisFullscreenBox *self)
 
   toolbar_view = ADW_TOOLBAR_VIEW (adw_toolbar_view_new ());
   adw_toolbar_view_set_top_bar_style (toolbar_view, ADW_TOOLBAR_RAISED);
-  adw_toolbar_view_set_bottom_bar_style (toolbar_view, ADW_TOOLBAR_RAISED);
+  adw_toolbar_view_set_bottom_bar_style (toolbar_view, ADW_TOOLBAR_FLAT);
 
   g_signal_connect_object (toolbar_view, "notify::reveal-top-bars",
                            G_CALLBACK (notify_reveal_cb), self, G_CONNECT_SWAPPED);

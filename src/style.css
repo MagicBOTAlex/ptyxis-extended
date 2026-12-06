@@ -17,12 +17,17 @@ vte-terminal.padded {
   padding: 7px 6px 3px 6px;
 }
 
+window.ptyxis-window.blur-background.transparent-background {
+  backdrop-filter: blur(24px);
+}
+
 vte-terminal:drop(active) { border-radius: 0 0 11px 11px; }
 
 window.maximized vte-terminal:drop(active),
 window.tiled-bottom vte-terminal:drop(active) { border-radius: 0; }
 
-vte-terminal revealer.size label
+vte-terminal revealer.size label,
+vte-terminal revealer.hover-uri label
 {
   padding: 3px 12px;
   border-radius: 8px;
@@ -44,6 +49,28 @@ findbar .close-button image
 popover button.pill.flat
 {
   padding: 0;
+}
+
+ptyxismenuview button.pill.flat
+{
+  padding: 0;
+}
+
+checkbutton.ptyxis-menu-check check
+{
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  -gtk-icon-source: none;
+}
+
+checkbutton.ptyxis-menu-check:checked check,
+checkbutton.ptyxis-menu-check check:checked
+{
+  -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
 }
 
 themeselector {
@@ -134,32 +161,40 @@ preferencesgroup flowboxchild button.palette:not(.selected) {
 popover.tab-menu contents {
   padding: 0;
 }
-popover.tab-menu listview {
+.tab-menu listview {
   background: transparent;
   padding: 6px;
 }
-popover.tab-menu listview row {
+.tab-menu listview row {
   border-radius: 9px;
   min-height: 32px;
   padding: 0;
   margin: 0;
 }
-popover.tab-menu listview row:hover {
+.tab-menu listview row:hover {
   background: alpha(currentColor, .13);
 }
-popover.tab-menu listview row:active {
+.tab-menu listview row:active {
   background: alpha(currentColor, .19);
 }
-popover.tab-menu listview header {
+.tab-menu listview header {
   padding: 0;
   margin: 0;
   min-height: 0;
 }
-popover.tab-menu listview header > * {
+.tab-menu listview header > * {
   padding: 12px 6px 6px 12px;
 }
-popover.tab-menu listview row > * {
+.tab-menu listview row > * {
   padding: 0 12px;
+}
+
+.bottom-sheet-menu listview {
+  padding: 12px;
+}
+
+.bottom-sheet-menu listview row {
+  min-height: 44px;
 }
 
 /* Keep padding within visual bell area, not outside it */
@@ -174,49 +209,4 @@ fullscreenbox > toolbarview > revealer.top-bar > windowhandle > box {
 window.has-tab-bar .visual-bell-area {
   padding-top: 3px;
   padding-bottom: 3px;
-}
-
-/* Compact title bar.  The stock Adwaita header bar is ~46px tall, which eats
- * a lot of vertical space in a terminal; collapse its padding and controls so
- * more rows fit on screen. */
-window.ptyxis-window headerbar.main-header-bar,
-window.ptyxis-window headerbar.main-header-bar windowhandle,
-window.ptyxis-window headerbar.main-header-bar windowhandle > box,
-window.ptyxis-window headerbar.main-header-bar windowhandle > box > widget,
-window.ptyxis-window headerbar.main-header-bar box.start,
-window.ptyxis-window headerbar.main-header-bar box.end,
-window.ptyxis-window headerbar.main-header-bar windowcontrols {
-  min-height: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-window.ptyxis-window headerbar.main-header-bar button,
-window.ptyxis-window headerbar.main-header-bar menubutton > button,
-window.ptyxis-window headerbar.main-header-bar togglebutton,
-window.ptyxis-window headerbar.main-header-bar button.titlebutton {
-  min-height: 20px;
-  min-width: 20px;
-  padding: 1px 4px;
-  margin-top: 0;
-  margin-bottom: 0;
-}
-window.ptyxis-window headerbar.main-header-bar image {
-  -gtk-icon-size: 14px;
-}
-
-/* Match the compact title bar: the stock tab strip is ~46px tall too. */
-window.ptyxis-window tabbar tabbox {
-  min-height: 24px;
-  padding-top: 2px;
-  padding-bottom: 2px;
-}
-window.ptyxis-window tabbar tab {
-  min-height: 24px;
-  padding: 2px 4px;
-}
-window.ptyxis-window tabbar tab button.image-button {
-  min-width: 20px;
-  min-height: 20px;
 }

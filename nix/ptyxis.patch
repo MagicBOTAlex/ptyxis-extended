@@ -1,0 +1,218 @@
+diff --git a/src/ptyxis-close-dialog.c b/src/ptyxis-close-dialog.c
+index d4c0fe6..faee790 100644
+--- a/src/ptyxis-close-dialog.c
++++ b/src/ptyxis-close-dialog.c
+@@ -22,11 +22,77 @@
+ 
+ #include <glib/gi18n.h>
+ 
++/* GTK 4.24 no longer pulls GDK key symbols in transitively; the key
++ * bindings below need GDK_KEY_* and the modifier masks. */
++#include <gdk/gdk.h>
++
+ #include "ptyxis-tab.h"
+ #include "ptyxis-close-dialog.h"
+ #include "ptyxis-util.h"
+ #include "ptyxis-window.h"
+ 
++static GtkWidget *
++find_destructive_button (GtkWidget *widget)
++{
++  for (GtkWidget *child = gtk_widget_get_first_child (widget);
++       child != NULL;
++       child = gtk_widget_get_next_sibling (child))
++    {
++      GtkWidget *found;
++
++      if (GTK_IS_BUTTON (child) &&
++          gtk_widget_has_css_class (child, "destructive-action"))
++        return child;
++
++      if ((found = find_destructive_button (child)))
++        return found;
++    }
++
++  return NULL;
++}
++
++/* Bind y to the destructive response and n/Escape to cancel, so the common
++ * "still running processes" prompt can be answered without a mouse. The
++ * destructive response is activated through its own button so
++ * AdwAlertDialog's response/close bookkeeping still runs.
++ */
++static gboolean
++ptyxis_close_dialog_key_pressed (GtkEventControllerKey *controller,
++                                 guint                  keyval,
++                                 guint                  keycode,
++                                 GdkModifierType        state,
++                                 AdwAlertDialog        *dialog)
++{
++  if (state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK))
++    return FALSE;
++
++  switch (keyval)
++    {
++    case GDK_KEY_y:
++    case GDK_KEY_Y:
++      {
++        GtkWidget *button = find_destructive_button (GTK_WIDGET (dialog));
++
++        if (button != NULL)
++          {
++            gtk_widget_activate (button);
++            return TRUE;
++          }
++
++        return FALSE;
++      }
++
++    case GDK_KEY_n:
++    case GDK_KEY_N:
++      /* Closing emits the close-response, which is "cancel". */
++      adw_dialog_close (ADW_DIALOG (dialog));
++      return TRUE;
++
++    default:
++      return FALSE;
++    }
++}
++
+ static AdwDialog *
+ _ptyxis_close_dialog_new (GtkWindow *parent,
+                           GPtrArray *tabs)
+@@ -96,6 +162,17 @@ _ptyxis_close_dialog_new (GtkWindow *parent,
+ 
+   pango_attr_list_unref (smaller);
+ 
++  {
++    GtkEventController *controller = gtk_event_controller_key_new ();
++
++    g_signal_connect_object (controller,
++                             "key-pressed",
++                             G_CALLBACK (ptyxis_close_dialog_key_pressed),
++                             dialog,
++                             0);
++    gtk_widget_add_controller (GTK_WIDGET (dialog), controller);
++  }
++
+   return dialog;
+ }
+ 
+diff --git a/src/ptyxis-terminal.c b/src/ptyxis-terminal.c
+index c56d6ff..abc757a 100644
+--- a/src/ptyxis-terminal.c
++++ b/src/ptyxis-terminal.c
+@@ -30,6 +30,10 @@
+ 
+ #include <glib/gi18n.h>
+ 
++/* GTK 4.24 no longer pulls GDK key symbols in transitively; the key
++ * remapping below needs GDK_KEY_*. */
++#include <gdk/gdk.h>
++
+ #include "ptyxis-application.h"
+ #include "ptyxis-custom-link.h"
+ #include "ptyxis-gtk.h"
+@@ -400,6 +404,29 @@ ptyxis_terminal_capture_key_pressed_cb (PtyxisTerminal     *self,
+   g_assert (PTYXIS_IS_TERMINAL (self));
+   g_assert (GTK_IS_EVENT_CONTROLLER_KEY (controller));
+ 
++  /* VTE offers no setting to remap keys and does not implement the Kitty
++   * keyboard protocol, so translate the few keys we need here. This mirrors
++   * wezterm's config and makes them work everywhere, including over SSH.
++   */
++
++  /* Ctrl+Backspace -> Ctrl+W (0x17) */
++  if (keyval == GDK_KEY_BackSpace &&
++      (state & GDK_CONTROL_MASK) != 0 &&
++      (state & (GDK_SHIFT_MASK | GDK_ALT_MASK | GDK_SUPER_MASK | GDK_META_MASK)) == 0)
++    {
++      vte_terminal_feed_child (VTE_TERMINAL (self), "\027", -1);
++      return GDK_EVENT_STOP;
++    }
++
++  /* Shift+Enter -> Kitty CSI-u, understood by opencode and other TUIs */
++  if ((keyval == GDK_KEY_Return || keyval == GDK_KEY_KP_Enter) &&
++      (state & GDK_SHIFT_MASK) != 0 &&
++      (state & (GDK_CONTROL_MASK | GDK_ALT_MASK | GDK_SUPER_MASK | GDK_META_MASK)) == 0)
++    {
++      vte_terminal_feed_child (VTE_TERMINAL (self), "\033[13;2u", -1);
++      return GDK_EVENT_STOP;
++    }
++
+   /* HACK:
+    *
+    * This hack works around the fact that GtkScrolledWindow will
+diff --git a/src/ptyxis-window.ui b/src/ptyxis-window.ui
+index 846bd03..97fefa4 100644
+--- a/src/ptyxis-window.ui
++++ b/src/ptyxis-window.ui
+@@ -671,11 +671,10 @@
+                         </child>
+                         <child type="title">
+                           <object class="AdwWindowTitle">
+-                            <binding name="subtitle">
+-                              <lookup name="subtitle" type="PtyxisTab">
+-                                <lookup name="active-tab">PtyxisWindow</lookup>
+-                              </lookup>
+-                            </binding>
++                            <!-- No subtitle: a single-line title keeps the
++                                 header bar as slim as WezTerm's tab strip.
++                                 The working directory is still available from
++                                 the tab title/tooltip. -->
+                             <binding name="title">
+                               <lookup name="title" type="PtyxisTab">
+                                   <lookup name="active-tab">PtyxisWindow</lookup>
+diff --git a/src/style.css b/src/style.css
+index 145f2e7..0ab55d7 100644
+--- a/src/style.css
++++ b/src/style.css
+@@ -210,3 +210,48 @@ window.has-tab-bar .visual-bell-area {
+   padding-top: 3px;
+   padding-bottom: 3px;
+ }
++
++/* Compact title bar.  The stock Adwaita header bar is ~46px tall, which eats
++ * a lot of vertical space in a terminal; collapse its padding and controls so
++ * more rows fit on screen. */
++window.ptyxis-window headerbar.main-header-bar,
++window.ptyxis-window headerbar.main-header-bar windowhandle,
++window.ptyxis-window headerbar.main-header-bar windowhandle > box,
++window.ptyxis-window headerbar.main-header-bar windowhandle > box > widget,
++window.ptyxis-window headerbar.main-header-bar box.start,
++window.ptyxis-window headerbar.main-header-bar box.end,
++window.ptyxis-window headerbar.main-header-bar windowcontrols {
++  min-height: 0;
++  padding-top: 0;
++  padding-bottom: 0;
++  margin-top: 0;
++  margin-bottom: 0;
++}
++window.ptyxis-window headerbar.main-header-bar button,
++window.ptyxis-window headerbar.main-header-bar menubutton > button,
++window.ptyxis-window headerbar.main-header-bar togglebutton,
++window.ptyxis-window headerbar.main-header-bar button.titlebutton {
++  min-height: 20px;
++  min-width: 20px;
++  padding: 1px 4px;
++  margin-top: 0;
++  margin-bottom: 0;
++}
++window.ptyxis-window headerbar.main-header-bar image {
++  -gtk-icon-size: 14px;
++}
++
++/* Match the compact title bar: the stock tab strip is ~46px tall too. */
++window.ptyxis-window tabbar tabbox {
++  min-height: 24px;
++  padding-top: 2px;
++  padding-bottom: 2px;
++}
++window.ptyxis-window tabbar tab {
++  min-height: 24px;
++  padding: 2px 4px;
++}
++window.ptyxis-window tabbar tab button.image-button {
++  min-width: 20px;
++  min-height: 20px;
++}

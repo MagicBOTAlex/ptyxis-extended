@@ -3,21 +3,20 @@
 [![License: GPL v3+](https://img.shields.io/badge/License-GPL%20v3%2B-blue.svg)](https://gitlab.gnome.org/chergert/ptyxis/-/blob/main/COPYING)
 [![GitLab Pipeline Status](https://gitlab.gnome.org/chergert/ptyxis/badges/main/pipeline.svg)](https://gitlab.gnome.org/chergert/ptyxis/-/pipelines)
 [![Distribution: Flatpak (Stable)](https://img.shields.io/badge/Available%20on-Flatpak%20(Stable)-4d9c9a.svg?logo=flatpak&logoColor=white)](https://flathub.org/apps/app.devsuite.Ptyxis)
-[![Distribution: Flatpak (Nightly)](https://img.shields.io/badge/Available%20on-Flatpak%20(Nightly)-4d9c9a.svg?logo=flatpak&logoColor=white)](https://gitlab.gnome.org/chergert/ptyxis#flatpak-recommended)
+[![Distribution: Flatpak (Nightly)](https://img.shields.io/badge/Available%20on-Flatpak%20(Nightly)-4d9c9a.svg?logo=flatpak&logoColor=white)](https://gitlab.gnome.org/chergert/ptyxis#flatpak)
 
-# Ptyxis: Your Container-Oriented Terminal for GNOME
+# Ptyxis
 
-**A modern terminal emulator built for the container era.**
-_Seamlessly navigate between your host system and local containers like Podman,
-Toolbox, and Distrobox with intelligent detection and a beautiful, responsive
-GNOME interface._
+Ptyxis is a simple, clean terminal for GNOME with container integration.
+You can open a terminal on your host or in a Podman, Toolbox, or Distrobox
+container. New tabs can keep the current container and working directory.
 
 ![Ptyxis Screenshot - Tab Overview](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/tab-overview.png)
-_Fig 1: Ptyxis tab overview for managing multiple terminal sessions._
+_Tab overview._
 
 ---
 
-- [What Makes Ptyxis Special?](#what-makes-ptyxis-special)
+- [About](#about)
 - [Key Features](#key-features)
 - [Screenshots](#screenshots)
 - [Installation](#installation)
@@ -28,102 +27,75 @@ _Fig 1: Ptyxis tab overview for managing multiple terminal sessions._
 
 ---
 
-## What Makes Ptyxis Special?
+## About
 
-Ptyxis (the application project was formerly named "Prompt" and may still appear
-under `app.devsuite.Ptyxis` for its stable Flatpak release) isn't just another
-terminal emulator—it's engineered from the ground up for modern development
-workflows within the GNOME desktop, where local containers are first-class
-citizens. It simplifies and enhances your interaction with tools like Podman,
-Toolbox, and Distrobox, making them a natural extension of your terminal
-experience. Ptyxis is the default terminal in Fedora Workstation,
-Red Hat Enterprise Linux, and Ubuntu, highlighting its robust design
-and performance.
+Ptyxis uses GTK 4, libadwaita, and VTE. It has tabs, profiles, color palettes,
+and configurable shortcuts. Container support is built into the terminal, so
+you can choose a container when opening a tab or set one as the default for a
+profile.
+
+The stable Flatpak still uses the application ID `app.devsuite.Ptyxis`.
 
 ## Key Features
 
-- **First-Class Container Integration**: Automatic discovery, direct spawning,
-  and context preservation (active container, CWD) for Podman, Toolbox,
-  Distrobox, and JHBuild.
-- **Modern GNOME Interface**: Built with GTK 4 and libadwaita for a native,
-  responsive, and accessible user experience, adhering to GNOME HIG.
-- **Dynamic Theming & Customization**: Extensive built-in color palettes that
-  automatically adapt to system light/dark modes. Supports user-installable
-  custom `.palette` files and "Window Dressing" for full-window theming.
-- **Smart Process Tracking**: Visual indicators for `sudo` sessions, active
-  SSH connections, and other foreground processes, enhancing situational
-  awareness.
-- **Advanced Tab Management**: Searchable tab overview with live previews and
-  pinned tabs that persist their session context (profile, container,
-  working directory) across application restarts.
-- **Customizable Keyboard Shortcuts**: A comprehensive set of actions with
-  highly configurable keyboard shortcuts accessible via the preferences.
-- **Robust User Profiles**: Create named profiles to fine-tune default
-  containers, startup commands, palette, terminal behaviors, and
-  compatibility modes.
-- **`ptyxis-agent` Architecture**: A unique out-of-process helper
-  (`ptyxis-agent`) enables full functionality even when Ptyxis is run as a
-  Flatpak by managing PTY creation, direct container interaction, and host
-  process monitoring.
-- **High-Performance Rendering**: Leverages the VTE (Virtual Terminal
-  Emulator) library with GPU acceleration (Vulkan/OpenGL where available)
-  for a remarkably fluid and responsive terminal experience.
-- **Terminal Inspector**: An integrated developer tool for debugging
-  terminal-based applications by allowing inspection of OSC (Operating System
-  Command) hyperlinks, mouse event coordinates, and other terminal sequences.
-- **Encrypted Scrollback Buffers**: Enhances privacy for your terminal
-  session history.
-- **Accessibility**: Designed with accessibility at its core, building upon
-  GTK4 and VTE accessibility features to support screen readers and other
-  assistive technologies effectively.
+- **Containers:** Discover local Podman, Toolbox, and Distrobox containers and
+  open tabs in them. New tabs can inherit the current container and directory.
+- **Tabs:** Use the tab overview to find a tab. Pinned tabs can be restored when
+  Ptyxis starts again.
+- **Profiles:** Set a default container, startup command, font, palette, and
+  other terminal preferences for a profile.
+- **Appearance:** Choose from built-in palettes or install your own. Palettes
+  support light and dark styles; window styling and transparency are optional.
+- **Shortcuts:** Change keyboard shortcuts in Preferences.
+- **Process status:** See when a terminal is running `sudo` or connected over
+  SSH.
+- **Terminal inspector:** Inspect terminal sequences while developing terminal
+  applications.
 
 ---
 
 ## Screenshots
 
-Here's a glimpse into Ptyxis's interface and capabilities:
-
 ![Container Menu shows automatically discovered containers](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/containers-menu.png)
-_Fig 2: Containers are automatically discovered and readily accessible._
+_Container menu._
 
 ![Tab Overview screen shows multiple tabs with previews](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/tab-overview.png)
-_Fig 3: A visual, searchable overview of all open terminal tabs._
+_Tab overview._
 
 ![Behavior Settings window for tweaking terminal behavior](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/change-behavior.png)
-_Fig 4: Fine-tune various terminal behaviors to your preference._
+_Behavior settings._
 
 ![Palette Selector screen for choosing color schemes](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/palette-selector.png)
-_Fig 5: Select from built-in color palettes or install your own._
+_Palette selection._
 
 ![Profile Editor for customizing profiles](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/edit-profile.png)
-_Fig 6: Profiles allow overriding features like default container._
+_Profile settings._
 
 ![Shortcut Editor for remapping keyboard shortcuts](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/shortcut-editing.png)
-_Fig 7: Remap keyboard shortcuts to fit your workflow._
+_Shortcut settings._
 
 ![Sudo Tracking indicator in the terminal](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/sudo-tracking.png)
-_Fig 8: The terminal clearly indicates when you're operating as root locally._
+_Sudo indicator._
 
 ![SSH Tracking indicator in the terminal](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/ssh-tracking.png)
-_Fig 9: A visual cue reminds you when connected to a remote system via SSH._
+_SSH indicator._
 
 ![Terminal with a partially transparent background](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/transparency.png)
-_Fig 10: Optional background transparency for the daring._
+_Background transparency._
 
 ![Terminal showing an overlay when the column or row size changes](https://gitlab.gnome.org/chergert/ptyxis/-/raw/main/data/screenshots/columns-and-rows.png)
-_Fig 11: Column and row size indicator displayed during window resizing._
+_Column and row size while resizing._
 
 ---
 
 ## Installation
 
-### Flatpak (Recommended)
+### Flatpak
 
-Ptyxis is primarily distributed as a Flatpak, ensuring all dependencies are
-managed and providing a consistent experience across Linux distributions.
+The stable Flatpak is available from Flathub. A development build is available
+from GNOME Nightly.
 
-- **Stable Version (from Flathub):**
-  The stable version uses the application ID `app.devsuite.Ptyxis`.
+- **Stable (Flathub):** `app.devsuite.Ptyxis`
 
   ```bash
   flatpak install flathub app.devsuite.Ptyxis
@@ -131,9 +103,7 @@ managed and providing a consistent experience across Linux distributions.
 
   To run: `flatpak run app.devsuite.Ptyxis`
 
-- **Nightly Development Version (from GNOME Nightly):**
-  For the latest features (potentially less stable). This version uses the
-  application ID `org.gnome.Ptyxis.Devel`.
+- **Development (GNOME Nightly):** `org.gnome.Ptyxis.Devel`
 
   ```bash
   flatpak install --user --from https://nightly.gnome.org/repo/appstream/org.gnome.Ptyxis.Devel.flatpakref
@@ -145,15 +115,14 @@ managed and providing a consistent experience across Linux distributions.
 
 Ptyxis uses the Meson build system.
 
-1. **Prerequisites:**
-    Ensure your system has the necessary development packages installed:
+1. **Dependencies:** Install the build tools and development packages:
 
     - C compiler (e.g., GCC, Clang)
     - Meson (version 1.0.0 or newer)
     - Ninja
-    - GLib (version 2.80 or newer, e.g., `libglib2.0-dev`)
+    - GLib (version 2.90 or newer, e.g., `libglib2.0-dev`)
     - GTK4 (version 4.14 or newer, e.g., `libgtk-4-dev`)
-    - libadwaita (version 1.6 or newer, e.g., `libadwaita-1-dev`)
+    - libadwaita (version 1.8 or newer, e.g., `libadwaita-1-dev`)
     - JSON-GLib (version 1.6 or newer, e.g., `libjson-glib-dev`)
     - VTE (GTK4 version, 0.79 or newer, e.g., `libvte-2.91-gtk4-dev`)
     - libportal-gtk4 (on Linux, e.g., `libportal-gtk4-dev`)
@@ -184,111 +153,99 @@ Ptyxis uses the Meson build system.
     sudo meson install -C _build
     ```
 
-**Using GNOME Builder:**
-[GNOME Builder](https://apps.gnome.org/Builder/) provides an excellent
-integrated development environment. Simply open the cloned `ptyxis/` directory
-in Builder for build configuration, running, and debugging.
+**GNOME Builder:** Open the cloned `ptyxis/` directory in
+[Builder](https://apps.gnome.org/Builder/) to build and run it there.
 
 ---
 
 ## Basic Usage & Command-Line Options
 
-Launch Ptyxis from your system's application launcher or by typing `ptyxis`
-in an existing terminal (if installed to your PATH).
+Launch Ptyxis from the app grid or run `ptyxis` in a terminal if it is installed
+on your `PATH`.
 
-**Common Command-Line Options:**
+**Common options:**
 
 - `--version`: Show the program version.
 - `--preferences`: Open the preferences window directly.
-- `--new-window`: Open a new Ptyxis window.
-- `--tab`: Open a new tab in the most-recently-used window.
-- `--tab-with-profile=PROFILE_UUID`: Open a new tab using the specified
-  profile UUID. (UUIDs can be copied from `Preferences -> Profiles`).
+- `--new-window`: Open a new window.
+- `--tab`: Open a tab in the active window.
+- `--tab-with-profile=PROFILE_UUID`: Open a tab using a profile. Copy its UUID
+  from Preferences → Profiles.
   Example: `ptyxis --tab-with-profile=a1b2c3d4-e5f6-7890-1234-567890abcdef`
-- `-x "COMMAND"`, `--execute "COMMAND"`: Execute a command in a new,
-  standalone window.
+- `-x "COMMAND"`, `--execute "COMMAND"`: Run a command in a new window.
   Example: `ptyxis -x "htop"`
-- `-- PROGRAM [ARGUMENTS...]`: Execute `PROGRAM` with `ARGUMENTS` in a new,
-  standalone window.
+- `-- PROGRAM [ARGUMENTS...]`: Run a program with arguments in a new window.
   Example: `ptyxis -- htop -u myuser`
-- `-d DIR`, `--working-directory DIR`: Set working directory for new
-  tab/window or command.
+- `-d DIR`, `--working-directory DIR`: Set the working directory for a new tab,
+  window, or command. Without a launch option, open a new window in DIR.
   Example: `ptyxis -d /home/user/myproject`
-- `--title=TITLE`: Set initial title for new tab/window.
-- `--maximize`: Request new window starts maximized.
-- `--fullscreen`: Request new window starts fullscreen.
+- `--title=TITLE`: Set the initial tab title. Without a launch option, open a
+  new window with that title.
+- `--maximize`: Open the new window maximized.
+- `--fullscreen`: Open the new window in fullscreen mode.
 - `--import-palette=FILE`: Import a Ptyxis `.palette` file.
-- `-s`, `--standalone`: Start a new instance of Ptyxis.
+- `-s`, `--standalone`: Start a separate instance.
 - `-h`, `--help`: Show a summary of options.
 
-For a complete list, refer to the `ptyxis(1)` man page.
+See `ptyxis --help` or the `ptyxis(1)` man page for the full list.
+`--tab`, `--tab-with-profile`, and `--new-window` are mutually exclusive;
+`--preferences` cannot be combined with terminal launch options.
 
 ---
 
-## Core Functionality & Design
+## How Ptyxis Works
 
-Ptyxis uses a two-part architecture for robust terminal emulation and deep
-container integration within a GTK4/libadwaita UI.
+Ptyxis has a GTK 4 application and a separate `ptyxis-agent` process.
 
 ### UI Application
 
-The user-facing GTK4/libadwaita application manages:
+The application handles:
 
-- Windows, tabs, and the graphical interface.
-- User profiles, theming (palettes, "Window Dressing"), and shortcuts.
-- Displaying terminal content via the VTE widget.
+- Windows and tabs.
+- Profiles, palettes, and shortcuts.
+- Terminal display through VTE.
 - Communication with `ptyxis-agent`.
 
 ### `ptyxis-agent`
 
-A distinct helper process, typically running on the host system (even when the
-Ptyxis UI is a Flatpak). It handles:
+The agent usually runs on the host, including when the application is a
+Flatpak. It handles:
 
-- Creating and managing PTYs (pseudo-terminals).
-- Direct interaction with container runtimes (Podman, Toolbox, etc.) for
-  discovery and spawning processes within containers.
-- Monitoring host processes and retrieving system info (shell, OS, proxies).
-- D-Bus communication with the UI over a `socketpair()`.
+- Creating PTYs and starting processes.
+- Finding containers and starting shells in them.
+- Reporting process and system information to the application.
 
-This separation allows the UI to be responsive and potentially sandboxed, while
-the agent handles lower-level system interactions.
+The application and agent communicate over a local socket.
 
 ---
 
 ## Container Integration
 
-Ptyxis is engineered for intuitive integration with local containerized
-development environments.
+Ptyxis can open terminals in local containers and show which container a tab
+uses.
 
 ### Technical Details
 
-1. **Discovery:** `ptyxis-agent` queries the host for containers (e.g.,
-    `podman ps --all --format=json`) and monitors system files for dynamic
-    updates to the container list in the UI.
-2. **Spawning:** The agent constructs and executes CLI commands for the target
-    runtime (e.g., `podman exec -it ...`, `toolbox enter ...`,
-    `distrobox enter ...`). It manages PTY setup and I/O.
-3. **Context Management:**
-    - Active container identified by VTE termprops (e.g., `vte.container.name`).
-    - CWD and select environment variables can be propagated into containers.
-    - Profiles specify default container and inheritance behavior.
-    - URI translation for "Open Link" from containers.
+1. **Discovery:** `ptyxis-agent` looks for containers on the host and reports
+    them to the application.
+2. **Starting a terminal:** The agent creates a PTY and starts the shell in the
+    selected container.
+3. **Tab context:** Ptyxis tracks the container and working directory so a new
+    tab can start in the same place. Profiles can specify a default container.
 
 ### `ptyxis-agent` Functions in Container Management
 
-- Interfaces with container runtimes for discovery and execution.
-- Monitors spawned processes (host and container), tracking foreground
-  processes and reporting status/exit codes.
-- Can create systemd user scopes for tabs for resource isolation (if
-  `systemd-run` is available and new enough).
+- Discovers containers and starts processes in them.
+- Tracks processes started in tabs and reports their exit status.
+- Can place tabs in systemd user scopes when supported by the host.
 
 ### Supported Container Technologies
 
-- **Podman:** Full support.
+- **Podman:** Supported.
 - **Toolbox:** Supported.
 - **Distrobox:** Supported.
-- **JHBuild:** Supported as a special environment. For session persistence,
-  add to `~/.bashrc` (or equivalent):
+- **JHBuild:** Can be identified as a separate environment. To mark a JHBuild
+  session, add this to your shell configuration:
 
   ```bash
   if [ -t 1 -a x$UNDER_JHBUILD != x ]; then
@@ -300,37 +257,32 @@ development environments.
   fi
   ```
 
-- **Docker:** Direct, dedicated support for the Docker daemon is **not
-  currently implemented**. Users can run `docker` CLI commands normally.
-- **systemd-nspawn:** Contributions for enhanced integration are welcome.
+- **Docker:** You can run the `docker` command, but Ptyxis does not list Docker
+  containers in its container menu.
+- **systemd-nspawn:** There is no dedicated integration.
 
 ### Note on Container Security
 
-Ptyxis assumes containers are not used for strict security isolation, as most
-general-purpose runtimes may not provide sufficient hardening for untrusted
-workloads by default. Users should be aware of their container solutions'
-security posture.
+Container integration does not change the isolation provided by your container
+runtime. Check that runtime's settings before running untrusted software.
 
 ---
 
-## Customization & Theming
+## Appearance and Profiles
 
 - **Color Palettes:**
-  - Built-in schemes, auto-switching with system light/dark mode.
-  - Install custom `.palette` files in:
+  - Built-in palettes have light and dark variants.
+  - Put custom `.palette` files in:
     - Native: `~/.local/share/org.gnome.Ptyxis/palettes/`
-    - Flatpak (Stable): `~/.var/app/app.devsuite.Ptyxis/data/ptyxis/palettes/`
-    - Flatpak (Nightly): `~/.var/app/org.gnome.Ptyxis.Devel/data/ptyxis/palettes/`
-    - In Ptyxis 49, you can use the `--install-palette FILENAME` option to
-      install a palette to the correct location.
-  - "Window Dressing" applies palette colors to the window theme.
+    - Flatpak (Stable): `~/.var/app/app.devsuite.Ptyxis/data/app.devsuite.Ptyxis/palettes/`
+    - Flatpak (Nightly): `~/.var/app/org.gnome.Ptyxis.Devel/data/org.gnome.Ptyxis.Devel/palettes/`
+  - You can also import a palette with `ptyxis --import-palette FILE`.
+  - Window Dressing applies palette colors to the window.
 - **Keyboard Shortcuts:**
-  - Most actions have configurable shortcuts via Preferences.
-  - When closing a tab or window with running processes, press `y` to confirm
-    or `n` / `Escape` to cancel — no mouse needed.
+  - Change shortcuts in Preferences.
 - **Transparency:**
-  - Optional background transparency, adjustable via GSettings.
-    Example (set 15% transparency, schema ID may vary):
+  - Set a profile's `opacity` key to a value between 0 and 1. These examples
+    use `$PTYXIS_PROFILE` for the profile UUID and set opacity to 0.85:
 
     ```bash
     # If using distro packaging
@@ -344,153 +296,71 @@ security posture.
     ```
 
 - **User Profiles:**
-  - Named profiles for default container, startup commands, appearance
-    (font, palette), terminal behaviors, and compatibility modes.
+  - Profiles can set a default container, command, font, palette, and terminal
+    behavior.
 
 ---
 
-## Inline Images (`imgcat` and Kitty graphics)
+## Flatpak and the Agent
 
-This build patches VTE to render images as real raster graphics — the same
-mechanisms WezTerm uses — instead of falling back to Unicode/block glyphs. Two
-protocols are implemented:
+The application talks to `ptyxis-agent` over a local socket. The agent creates
+PTYs and starts processes on the host or in containers.
 
-- **[iTerm2 inline images](https://iterm2.com/documentation-images.html)**
-  (`OSC 1337 ; File=...`), used by `imgcat`, `chafa --format=iterm`, and
-  similar tools.
-- **[Kitty graphics](https://sw.kovidgoyal.net/kitty/graphics-protocol/)**
-  (APC `ESC _ G ...`), used by kitty/ghostty clients, OpenTUI, and therefore
-  **OpenCode's image previews**.
+The Flatpak normally starts the agent on the host with `flatpak-spawn --host`.
 
-### iTerm2 `OSC 1337`
-
-Any client that speaks the protocol works:
-
-```bash
-wezterm imgcat photo.png
-chafa --format=iterm photo.png
-# or iTerm2's imgcat shell script
-```
-
-Supported parameters: `inline`, `width` / `height` (`N` cells, `Npx`, `N%`,
-`auto`), `preserveAspectRatio`, `doNotMoveCursor`, and `name` / `size` (parsed,
-not stored). Images are anchored to grid rows, so they scroll with the
-scrollback, are culled when their rows are evicted, and are dropped on clear,
-reset and alternate-screen exit. The OSC payload limit is raised from 4096 code
-points to 16 Mi, with explicit ceilings of 32 MiB encoded, 25 MP / 64 MiB per
-image and 192 MiB per screen.
-
-Known limitations: images are drawn as an overlay, so text printed over them
-does not erase them, and `ED 0/1` / `EL` do not clip them. Animation, multipart
-transfers and non-inline file downloads are not implemented. See
-[`docs/iterm2-inline-images.md`](docs/iterm2-inline-images.md) for the wire
-format, sizing rules and a conformance checklist, and
-[`scripts/imgcat-e2e.sh`](scripts/imgcat-e2e.sh) for the headless end-to-end
-tests.
-
-### Kitty graphics (OpenCode, kitty, ghostty)
-
-The same VTE patch answers the Kitty capability probe (`a=q` →
-`ESC _ G i=31337;OK ESC \`), so clients that gate on it stop falling back to
-Unicode blocks. **OpenCode's image previews work without any OpenCode-side
-change** (make sure `session.image_preview` / `prompt.image_preview` are
-enabled in your OpenCode config).
-
-Implemented: direct transmission (`a=t`, `a=T`, `a=f`) with PNG (`f=100`),
-RGB (`f=24`), RGBA (`f=32`) and zlib (`o=z`), chunked with `m=1`; placements
-(`a=p`) with cell boxes, source crops, `C=1` and signed `z` (negative draws
-behind glyphs); deletion (`d=i`, `d=I`, `d=a`, `d=A`); `q=0/1/2` reply
-semantics. Kitty images share the scroll, cull, clear and memory-limiting
-lifecycle described above.
-
-Not implemented: file-based transports (`t=f`/`t=t`), animation/`a=f` frames,
-Unicode placeholders, and `d=p`/cell-intersection selectors. See
-[`docs/kitty-graphics-protocol.md`](docs/kitty-graphics-protocol.md) and
-[`scripts/kitty-e2e.sh`](scripts/kitty-e2e.sh).
-
----
-
-## How It Works (Agent-UI Interaction & Fallbacks)
-
-Ptyxis UI and `ptyxis-agent` communicate via D-Bus messages over a `socketpair()`.
-The agent handles PTY creation and container interaction. It's designed for
-portability (e.g., GLIBC symbol versioning for `x86_64`, targeting GLIBC 2.17)
-to run on older host systems.
-
-When Ptyxis UI is a Flatpak, it uses permissions like `org.freedesktop.Flatpak`
-(for `flatpak-spawn --host`) to access the host for its agent.
-
-**Fallback:** If host agent execution fails (e.g., incompatible GLIBC on Alpine,
-non-standard linkers on NixOS), Ptyxis attempts to run `ptyxis-agent` inside
-its own Flatpak sandbox. This ensures basic functionality, though some
-host-interaction features might be limited.
+If that fails, Ptyxis tries to run the agent inside the Flatpak. Host and
+container access may be limited in that case.
 
 ---
 
 ## Contributing: Feature Requests and Design Changes
 
-Ptyxis uses its GitLab issue tracker primarily for engineering defects. For new
-features or significant design changes:
+Use the [issue tracker](https://gitlab.gnome.org/chergert/ptyxis/-/issues) for
+bugs. Discuss larger changes on the
+[GNOME Design Whiteboards](https://gitlab.gnome.org/Teams/Design/whiteboards/)
+before filing an issue. A proposal should explain:
 
-1. **Initiate Discussion:** Start by discussing your idea or proposal, using the
-    [GNOME Design Whiteboards project](https://gitlab.gnome.org/Teams/Design/whiteboards/)
-2. **Develop a Specification:** For larger features, a detailed specification
-    is required. This should cover:
-    - How the feature should work and not work.
-    - Interaction with existing features.
-    - Any necessary migration strategies.
-    - UI mock-ups (if applicable).
-    - Testing strategy.
-    - Potential risks and security considerations.
-    - Ideally, an indication of who might implement it.
+- What the change would do.
+- How it fits with existing behavior.
+- Any migration or testing needed.
+- UI sketches, if the change affects the interface.
 
-Once a design is well-defined, an issue can be filed on the Ptyxis tracker
-referencing the design discussion/specification.
+Once the design is clear, file an issue linking to the discussion.
 
 ---
 
-## Troubleshooting Issues
+## Troubleshooting
 
-- **Notifications Don't Work (e.g., command completion):**
-  Ensure your shell (e.g., `~/.bashrc`, `~/.zshrc`) sources
-  `/etc/profile.d/vte.sh`. This script, provided by VTE packages, sets up shell hooks for VTE's terminal property
-  escape sequences used by Ptyxis.
+- **Command completion notifications:** Your shell may need to load
+  `/etc/profile.d/vte.sh` for VTE shell integration.
 
-  - Verify `vte.sh` exists and is sourced by your shell.
-  - If needed, manually add to your shell's rc file:
+  - Check that the file exists and that your shell loads it.
+  - If needed, add this to your shell's startup file:
     `if [ -f /etc/profile.d/vte.sh ]; then . /etc/profile.d/vte.sh; fi`
 
-- **GPU/Font Rendering Issues:**
-  Problems with GPU rendering or font rendering (especially with HiDPI
-  scaling) are often rooted in GTK, VTE, graphics drivers, or compositor
-  interactions.
+- **Rendering or font problems:** Record your Ptyxis, GTK, and VTE versions,
+  graphics driver, display scaling, and steps to reproduce the problem.
 
-  - Try different fonts or rendering settings.
-  - Report persistent issues to [GNOME/gtk Issues](https://gitlab.gnome.org/GNOME/gtk/-/issues)
-    or [GNOME/vte Issues](https://gitlab.gnome.org/GNOME/vte/-/issues),
-    providing Ptyxis/GTK/VTE versions, OS, GPU/driver, scaling factor,
-    and steps to reproduce.
+  - Try another font or rendering setting.
+  - Report reproducible problems to the relevant project:
+    [Ptyxis](https://gitlab.gnome.org/chergert/ptyxis/-/issues),
+    [GTK](https://gitlab.gnome.org/GNOME/gtk/-/issues), or
+    [VTE](https://gitlab.gnome.org/GNOME/vte/-/issues).
 
-- **Container Detection for `toolbox`, `podman`, `distrobox`:**
-  Reliable automatic container detection relies on these tools emitting VTE
-  escape sequences (like OSC 777).
-  - Use **recent versions** of container tools.
-  - Check tool/distribution documentation for VTE integration settings.
-  - If detection fails, create a Ptyxis profile to launch commands
-    explicitly in the target container.
+- **Current container is not shown:** Tracking a container entered from the
+  shell depends on the command emitting a terminal sequence such as OSC 777.
+  Check the container tool's shell integration. You can also open a tab in a
+  container from the container menu.
 
 ---
 
 ## License
 
-Ptyxis is licensed under the **GNU General Public License v3.0 or later**.
-The source code includes a copy of the license in the `COPYING` file.
+Ptyxis is licensed under the [GNU GPL, version 3 or later](COPYING).
 
 ---
 
 ## Acknowledgments
 
-Ptyxis is primarily developed by **Christian Hergert**. It evolves concepts
-from [GNOME Builder](https://apps.gnome.org/app/org.gnome.Builder/) and was
-motivated by VTE performance/feature enhancements for Wayland. The aim is a
-fast, feature-rich, container-aware terminal for GNOME.
+Ptyxis is developed by Christian Hergert. Some of its ideas came from
+creating [GNOME Builder](https://apps.gnome.org/app/org.gnome.Builder/).

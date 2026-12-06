@@ -1,5 +1,5 @@
 project('ptyxis', 'c',
-          version: '50.2',
+          version: '52.alpha',
     meson_version: '>= 1.0.0',
   default_options: [ 'warning_level=2', 'werror=false', 'c_std=gnu11', ],
 )
@@ -44,17 +44,37 @@ app_schema_profile_id = '@0@.Profile'.format(app_schema_id)
 app_schema_shortcuts_id = '@0@.Shortcuts'.format(app_schema_id)
 app_schema_shortcuts_path = '@0@Shortcuts/'.format(app_schema_path)
 
-glib_req_version = '2.80'
+glib_req_version = '2.90'
 gtk_req_version = '4.14'
 adwaita_req_version = '1.8'
 json_glib_req_version = '1.6'
 vte_req_version = '0.79'
+dex_req_version = '1.3'
+
+gtk_major_version = gtk_req_version.split('.')[0].to_int()
+gtk_minor_version = gtk_req_version.split('.')[1].to_int()
+if gtk_minor_version % 2 == 1
+  gtk_minor_version = gtk_minor_version + 1
+endif
+
+deprecated_c_args = [
+  '-DG_DISABLE_DEPRECATED',
+  '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_@0@'.format(glib_req_version.replace('.', '_')),
+  '-DGLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_@0@'.format(glib_req_version.replace('.', '_')),
+  '-DGDK_VERSION_MIN_REQUIRED=GDK_VERSION_@0@_@1@'.format(gtk_major_version, gtk_minor_version),
+  '-DGDK_VERSION_MAX_ALLOWED=GDK_VERSION_@0@_@1@'.format(gtk_major_version, gtk_minor_version),
+  '-DADW_VERSION_MIN_REQUIRED=ADW_VERSION_@0@'.format(adwaita_req_version.replace('.', '_')),
+  '-DADW_VERSION_MAX_ALLOWED=ADW_VERSION_@0@'.format(adwaita_req_version.replace('.', '_')),
+  '-DDEX_VERSION_MIN_REQUIRED=DEX_VERSION_@0@'.format(dex_req_version.replace('.', '_')),
+  '-DDEX_VERSION_MAX_ALLOWED=DEX_VERSION_@0@'.format(dex_req_version.replace('.', '_')),
+]
 
 glib_req = '>= @0@'.format(glib_req_version)
 gtk_req = '>= @0@'.format(gtk_req_version)
 adwaita_req = '>= @0@'.format(adwaita_req_version)
 json_glib_req = '>= @0@'.format(json_glib_req_version)
 vte_req = '>= @0@'.format(vte_req_version)
+dex_req = '>= @0@'.format(dex_req_version)
 
 # Various optimizations for non-debug builds including disabling of
 # cast checks, asserts, and additional link options.
@@ -73,6 +93,7 @@ if not get_option('buildtype').startswith('debug')
 endif
 
 config_h = configuration_data()
+config_h.set('HAVE_MALLOC_TRIM', cc.has_function('malloc_trim', prefix: '#include <malloc.h>'))
 config_h.set_quoted('APP_ID', app_id)
 config_h.set_quoted('APP_SCHEMA_ID', app_schema_id)
 config_h.set_quoted('APP_SCHEMA_PATH', app_schema_path)

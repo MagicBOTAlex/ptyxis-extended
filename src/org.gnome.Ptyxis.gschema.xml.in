@@ -126,6 +126,12 @@
       <description>If a visual bell should be used</description>
     </key>
 
+    <key name="blur-background" type="b">
+      <default>false</default>
+      <summary>Blur Background</summary>
+      <description>Blur the background visible through transparent windows</description>
+    </key>
+
     <key name="visual-process-leader" type="b">
       <default>true</default>
       <summary>Visual Process Leader</summary>
@@ -166,6 +172,12 @@
       <default>'system'</default>
       <summary>Scrollbar Policy</summary>
       <description>If scrollbars should be displayed</description>
+    </key>
+
+    <key name="show-window-size" type="b">
+      <default>true</default>
+      <summary>Show window size popup</summary>
+      <description>Show a popup with the terminal grid size when the window is resized</description>
     </key>
 
     <key name="tab-middle-click" enum="@APP_SCHEMA_ID@.TabMiddleClickBehavior">
@@ -250,6 +262,13 @@
       <summary>Ignore OSC Title</summary>
       <description>If OSC title should be ignored in tab titles.</description>
     </key>
+
+    <key name="disable-dynamic-title" type="b">
+      <default>false</default>
+      <summary>Disable Dynamic Title</summary>
+      <description>Disable dynamic title updates from running commands.</description>
+    </key>
+
 
     <key name="inhibit-logout" type="b">
       <default>true</default>

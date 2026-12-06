@@ -31,6 +31,23 @@
     ],
     "modules" : [
         {
+            "name" : "libdex",
+            "buildsystem" : "meson",
+            "config-opts" : [
+                "-Dgdbus=enabled",
+                "-Dexamples=false",
+                "-Dtests=false",
+                "-Ddocs=false"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://gitlab.gnome.org/GNOME/libdex.git",
+                    "branch" : "main"
+                }
+            ]
+        },
+        {
             "name" : "libportal",
             "config-opts" : [
                 "--buildtype=debugoptimized",
@@ -101,7 +118,8 @@
             "buildsystem" : "meson",
             "config-opts" : [
                 "-Ddevelopment=true",
-                "-Dlibc-compat=true"
+                "-Dlibc-compat=true",
+                "-Dsystemd=false"
             ],
             "sources" : [
                 {

@@ -1,7 +1,7 @@
 /*
  * ptyxis-user-palettes.h
  *
- * Copyright 2023 Christian Hergert <chergert@redhat.com>
+ * Copyright 2023 Christian Hergert <christian@sourceandstack.com>
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,8 +31,9 @@ G_BEGIN_DECLS
 
 G_DECLARE_FINAL_TYPE (PtyxisUserPalettes, ptyxis_user_palettes, PTYXIS, USER_PALETTES, GObject)
 
-PtyxisUserPalettes *ptyxis_user_palettes_new    (const char         *path);
+DexFuture          *ptyxis_user_palettes_load   (PtyxisUserPalettes *self) G_GNUC_WARN_UNUSED_RESULT;
 PtyxisPalette      *ptyxis_user_palettes_lookup (PtyxisUserPalettes *self,
                                                  const char         *id);
+PtyxisUserPalettes *ptyxis_user_palettes_new    (const char         *path);
 
 G_END_DECLS

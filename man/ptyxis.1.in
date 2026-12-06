@@ -2,7 +2,7 @@
 .\" First parameter, NAME, should be all caps
 .\" Second parameter, SECTION, should be 1-8, maybe w/ subsection
 .\" other parameters are allowed: see man(7), man(1)
-.TH Ptyxis 1 "16 January 2026"
+.TH Ptyxis 1 "11 November 2026"
 .\" Please adjust this date whenever revising the manpage.
 .\"
 .\" Some roff macros, for reference:
@@ -39,6 +39,7 @@ Show the version of the program.
 .TP
 .B \-\-preferences
 Show the preferences window.
+This option cannot be combined with terminal launch options.
 
 .TP
 .BR \-\-new\-window
@@ -91,12 +92,13 @@ options.
 .TP
 .BR \-d ", " \-\-working\-directory
 Set the current working directory for a new tab [\-\-tab],
-window [\-\-window], or custom command [\-\- COMMAND...].
+window [\-\-new\-window], or custom command [\-\- COMMAND...].
+When used alone, open a new window in this directory.
 
 .TP
 .BR \-\-title=TITLE
-Sets the title for a new terminal page created with either
-\-\-tab or \-\-new-window.
+Set the title for a new terminal page. When used alone, open a new window
+with this title.
 
 .TP
 .BR \-\-maximize
@@ -113,6 +115,7 @@ profile. The profile should be a
 .B UUID
 string which can be found in the profile editor of the
 preferences dialog.
+This option cannot be combined with \-\-tab or \-\-new\-window.
 
 .TP
 .BR \-s ", " \-\-standalone
@@ -320,6 +323,36 @@ Color12=#0000ff
 Color13=#ff00ff
 Color14=#00ffff
 Color15=#ffffff
+.fi
+
+.SH ENVIRONMENT
+Ptyxis sets the following variables in the environment of the
+command it runs in each tab.
+
+.TP
+.B PTYXIS_VERSION
+The version of Ptyxis that started the command.
+
+.TP
+.B PTYXIS_PROFILE
+The
+.B UUID
+of the profile used by the tab.
+
+.TP
+.B PTYXIS_TAB
+The
+.B UUID
+of the tab. It is the argument of the application's
+.B \%focus\-tab\-by\-uuid
+action, which selects the tab and presents its window, and which
+can be activated over D-Bus with:
+
+.nf
+gdbus call \-\-session \-\-dest @app_id@ \e
+    \-\-object\-path @app_path@ \e
+    \-\-method org.gtk.Actions.Activate \e
+    focus\-tab\-by\-uuid \(aq[<"\fIUUID\fR">]\(aq \(aq{}\(aq
 .fi
 
 .SH SEE ALSO

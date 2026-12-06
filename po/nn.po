@@ -2,14 +2,15 @@
 # Copyright (C) 2026 ptyxis's COPYRIGHT HOLDER
 # This file is distributed under the same license as the ptyxis package.
 # Bjørn Mørkedal <gnome@morkedal.com>, 2026.
+# Roy-Magne Mo <rmo@sunnmore.net>, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: ptyxis main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/chergert/ptyxis/issues\n"
-"POT-Creation-Date: 2026-03-17 00:25+0000\n"
-"PO-Revision-Date: 2026-04-02 13:08+0200\n"
-"Last-Translator: Bjørn Mørkedal <gnome@morkedal.com>\n"
+"POT-Creation-Date: 2026-07-31 22:53+0000\n"
+"PO-Revision-Date: 2026-10-10 00:30+0200\n"
+"Last-Translator: Roy-Magne Mo <rmo@sunnmore.net>\n"
 "Language-Team: Norwegian Nynorsk <nn@li.org>\n"
 "Language: nn\n"
 "MIME-Version: 1.0\n"
@@ -28,7 +29,7 @@ msgid "A container-oriented terminal for GNOME"
 msgstr "Ein container-orientert terminal for GNOME"
 
 #: data/org.gnome.Ptyxis.desktop.in.in:12 src/ptyxis-preferences-window.ui:669
-#: src/ptyxis-tab.c:1647 src/ptyxis-util.c:318
+#: src/ptyxis-tab.c:1647 src/ptyxis-util.c:328
 msgid "Terminal"
 msgstr "Terminal"
 
@@ -123,11 +124,6 @@ msgstr "Terminalfaner køyrer i eigne cgroups"
 #: data/org.gnome.Ptyxis.metainfo.xml.in.in:27
 msgid "Terminal inspector to help when writing terminal-based applications"
 msgstr "Terminalinspektør som hjelper når du skriv terminalbaserte program"
-
-#. developer_name tag deprecated with Appstream 1.0
-#: data/org.gnome.Ptyxis.metainfo.xml.in.in:32
-msgid "Christian Hergert"
-msgstr "Christian Hergert"
 
 #: data/org.gnome.Ptyxis.metainfo.xml.in.in:54
 msgid "A column and row size indicator is displayed when resizing the window"
@@ -364,13 +360,15 @@ msgstr ""
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:231
 msgid "Enable zoom on scroll holding the control key"
-msgstr ""
+msgstr "Forstørr ved rulling med Ctrl-tasten nede"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:232
 msgid ""
 "Enable to adjust the zoom level on scroll scroll while holding the control "
 "key."
 msgstr ""
+"Slå på for å justere forstørringa ved å rulle medan du held nede Ctrl-"
+"tasten."
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:237
 msgid "Disable Padding around Terminal Emulator"
@@ -645,7 +643,7 @@ msgstr "Tastatursnarvegar"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:443
 msgid "The shortcut to show the keyboard shortcuts configuration"
-msgstr "Snarveg for å vise faneoversikta"
+msgstr "Snarveg for å vise oppsettet for tastatursnarvegar"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:448 src/ptyxis-preferences-window.ui:936
 #: src/ptyxis-window.c:1522 src/ptyxis-window.c:1530
@@ -909,11 +907,11 @@ msgstr "Snarveg for å fokusere på fane 10"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:639
 msgid "Focus Last Tab"
-msgstr "Fokuser på førre fane"
+msgstr "Fokuser på siste fane"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:640
 msgid "Shortcut to focus the last tab"
-msgstr "Snarveg for å fokusere på førre fane"
+msgstr "Snarveg for å fokusere på siste fane"
 
 #: src/org.gnome.Ptyxis.gschema.xml.in:645 src/ptyxis-preferences-window.ui:807
 msgid "Undo Close Tab"
@@ -923,37 +921,37 @@ msgstr "Angre lukking av fane"
 msgid "Undo closing of last tab"
 msgstr "Angre lukking av siste fane"
 
-#: src/ptyxis-application.c:461
+#: src/ptyxis-application.c:462
 msgid "--tab, --tab-with-profile, or --new-window may not be used together"
 msgstr ""
 "--tab, --tab-with-profile eller --new-window kan ikkje brukast samtidig"
 
-#: src/ptyxis-application.c:507
+#: src/ptyxis-application.c:508
 #, c-format
 msgid "Cannot parse command: %s"
 msgstr "Kan ikkje tolke kommando: %s"
 
-#: src/ptyxis-application.c:1140
+#: src/ptyxis-application.c:1142
 msgid "Examples:"
 msgstr "Døme:"
 
-#: src/ptyxis-application.c:1142
+#: src/ptyxis-application.c:1144
 msgid "Show the application preferences"
 msgstr "Vis programinnstillingar"
 
 #. Used for new tabs/windows/etc when specified
-#: src/ptyxis-application.c:1145
+#: src/ptyxis-application.c:1147
 msgid "Use DIR for --tab, --tab-with-profile, --new-window, or -x"
 msgstr "Bruk DIR for --tab, --tab-with-profile, --new-window eller -x"
 
-#: src/ptyxis-application.c:1145
+#: src/ptyxis-application.c:1147
 msgid "DIR"
 msgstr "DIR"
 
 #. By default, this implies a new ptyxis instance unless the options
 #. * below are provided to override that.
 #.
-#: src/ptyxis-application.c:1150
+#: src/ptyxis-application.c:1152
 msgid "Command to execute in new window"
 msgstr "Kommando som skal køyrast i nytt vindauge"
 
@@ -961,69 +959,69 @@ msgstr "Kommando som skal køyrast i nytt vindauge"
 #. * short command options for these to make it easier to sniff them in early args
 #. * checking from `main.c`.
 #.
-#: src/ptyxis-application.c:1156
+#: src/ptyxis-application.c:1158
 msgid "New terminal window"
 msgstr "Nytt terminalvindauge"
 
-#: src/ptyxis-application.c:1157
+#: src/ptyxis-application.c:1159
 msgid "New terminal tab in active window"
 msgstr "Ny terminalfane i aktivt vindauge"
 
-#: src/ptyxis-application.c:1158
+#: src/ptyxis-application.c:1160
 msgid "New terminal tab in active window using the profile UUID"
 msgstr "Ny terminalfane i aktivt vindauge med profilens UUID"
 
-#: src/ptyxis-application.c:1158
+#: src/ptyxis-application.c:1160
 msgid "PROFILE_UUID"
 msgstr "PROFIL_UUID"
 
 #. Standalone (single instance mode)
-#: src/ptyxis-application.c:1161
+#: src/ptyxis-application.c:1163
 msgid "Start a new instance, ignoring existing instances"
 msgstr "Start ei ny instans og ignorer eksisterande instansar"
 
-#: src/ptyxis-application.c:1163
+#: src/ptyxis-application.c:1165
 msgid "Set title for new tab"
 msgstr "Set tittel for ny fane"
 
-#: src/ptyxis-application.c:1164
+#: src/ptyxis-application.c:1166
 msgid "Maximize a newly created window"
 msgstr "Maksimer eit nyoppretta vindauge"
 
-#: src/ptyxis-application.c:1165
+#: src/ptyxis-application.c:1167
 msgid "Fullscreen a newly created window"
 msgstr "Vis eit nyoppretta vindauge i fullskjerm"
 
 #. Import a custom .palette file. This works like dragging the file onto preferences
-#: src/ptyxis-application.c:1168
+#: src/ptyxis-application.c:1170
 msgid "Import a Ptyxis palette file"
 msgstr "Importer ei Ptyxis-palettfil"
 
-#: src/ptyxis-application.c:1168
+#: src/ptyxis-application.c:1170
 msgid "FILE"
 msgstr "FIL"
 
-#: src/ptyxis-application.c:1175
+#: src/ptyxis-application.c:1177
 msgid "Run Separate Instance"
 msgstr "Køyr separat instans"
 
-#: src/ptyxis-application.c:1179
+#: src/ptyxis-application.c:1181
 msgid "Open Preferences"
 msgstr "Opne innstillingar"
 
-#: src/ptyxis-application.c:1183
+#: src/ptyxis-application.c:1185
 msgid "Run Custom Command in New Window"
 msgstr "Køyr tilpassa kommando i nytt vindauge"
 
-#: src/ptyxis-application.c:1188
+#: src/ptyxis-application.c:1190
 msgid "Import a custom palette"
 msgstr "Importer tilpassa palett"
 
-#: src/ptyxis-application.c:1191
+#: src/ptyxis-application.c:1193
 msgid "[-- COMMAND ARGUMENTS]"
 msgstr "[-- KOMMANDOARGUMENT]"
 
-#: src/ptyxis-application.c:1432
+#: src/ptyxis-application.c:1434
 msgid "translator-credits"
 msgstr "Omsetjarar"
 
@@ -1593,7 +1591,7 @@ msgstr "Byt til fane 10"
 
 #: src/ptyxis-preferences-window.ui:919
 msgid "Switch to Last Tab"
-msgstr "Byt til førre fane"
+msgstr "Byt til siste fane"
 
 #: src/ptyxis-preferences-window.ui:927
 msgid "Zoom"
@@ -1629,7 +1627,7 @@ msgstr "Vis dette innstillingsvindauget"
 
 #: src/ptyxis-preferences-window.ui:986
 msgid "Show the keyboard shortcuts configuration"
-msgstr ""
+msgstr "Vis oppsettet for tastatursnarvegar"
 
 #: src/ptyxis-preferences-window.ui:996 src/ptyxis-preferences-window.ui:1000
 #: src/ptyxis-window.c:1735 src/ptyxis-window.c:1897
@@ -1670,7 +1668,7 @@ msgstr "Profil"
 
 #: src/ptyxis-profile-dialog.ui:43
 msgid "Select a profile to apply to this terminal"
-msgstr ""
+msgstr "Vel ein profil som skal brukast i denne terminalen"
 
 #: src/ptyxis-profile-editor.c:155 src/ptyxis-terminal.c:440
 #: src/ptyxis-terminal.c:472
@@ -1804,7 +1802,7 @@ msgstr "Avslutta"
 msgid "Failed"
 msgstr "Feila"
 
-#: src/ptyxis-tab.c:2237
+#: src/ptyxis-tab.c:2240
 msgid "Failed to open link"
 msgstr "Klarte ikkje å opna lenkje"
 
@@ -1909,11 +1907,11 @@ msgid "Append title from Shell application"
 msgstr "Legg til tittel frå skalprogrammet"
 
 #. translators: Builder Terminal means this is a terminal bundled with GNOME Builder
-#: src/ptyxis-util.c:316
+#: src/ptyxis-util.c:326
 msgid "Builder Terminal"
 msgstr "Builder-terminal"
 
-#: src/ptyxis-util.c:320
+#: src/ptyxis-util.c:330
 msgid "Ptyxis"
 msgstr "Ptyxis"
 
@@ -2004,3 +2002,6 @@ msgstr "Lukk _andre faner"
 #: src/ptyxis-window.ui:858
 msgid "_Close Tab"
 msgstr "_Lukk fane"
+
+#~ msgid "Christian Hergert"
+#~ msgstr "Christian Hergert"
